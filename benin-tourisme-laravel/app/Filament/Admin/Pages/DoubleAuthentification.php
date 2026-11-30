@@ -28,7 +28,24 @@ class DoubleAuthentification extends Page
 
     protected static ?string $slug = 'double-authentification';
 
-    protected static bool $shouldRegisterNavigation = false;
+    // Visible dans la barre de gauche (et dans le menu du compte, en haut à droite).
+    protected static ?string $navigationLabel = 'Double authentification';
+
+    protected static ?string $navigationGroup = 'Mon compte';
+
+    protected static ?int $navigationSort = 90;
+
+    public static function getNavigationBadge(): ?string
+    {
+        $u = \Filament\Facades\Filament::auth()->user();
+
+        return $u instanceof User && ! $u->hasTwoFactor() ? 'À activer' : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'warning';
+    }
 
     protected static string $view = 'filament.admin.pages.double-authentification';
 
