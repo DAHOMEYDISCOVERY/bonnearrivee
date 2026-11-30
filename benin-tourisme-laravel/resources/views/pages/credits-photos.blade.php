@@ -670,6 +670,140 @@
     </tbody>
   </table></div>
 
+  <h2>Organisez : Où sortir, Se déplacer, Se divertir — 18 visuels</h2>
+  <p>Photos des carnets d’adresses <a href="/sejourner/ou-sortir">Où sortir</a>, <a href="/sejourner/se-deplacer">Se déplacer</a> et <a href="/sejourner/se-divertir">Se divertir</a>. Les autres photos de ces pages figurent dans la photothèque ci-dessus.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>Visuel</th><th>Sujet</th><th>Auteur</th><th>Licence</th><th>Source</th></tr></thead>
+    <tbody>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/haie-vive.webp" alt="Haie Vive, la nuit, à Cotonou" loading="lazy"></td>
+      <td><strong>Haie Vive, la nuit, à Cotonou</strong><br><span class="file">File:Quartier haie vive Cotonou la nuit 19.jpg</span></td>
+      <td>Tohinde</td>
+      <td><span class="lic">CC BY 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Quartier_haie_vive_Cotonou_la_nuit_19.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/concert-musiciens.webp" alt="Musiciens béninois en concert" loading="lazy"></td>
+      <td><strong>Musiciens béninois en concert</strong><br><span class="file">File:Musicien en concert traditionnel au Bénin 01.jpg</span></td>
+      <td>Ksperentos</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Musicien_en_concert_traditionnel_au_B%C3%A9nin_01.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/musicien-tenue.webp" alt="Chanteur béninois sur scène" loading="lazy"></td>
+      <td><strong>Chanteur béninois sur scène</strong><br><span class="file">File:Musicien avec parue traditionnelle au Bénin.jpg</span></td>
+      <td>Ksperentos</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Musicien_avec_parue_traditionnelle_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/musicien-scene.webp" alt="Musicien béninois en concert" loading="lazy"></td>
+      <td><strong>Musicien béninois en concert</strong><br><span class="file">File:Musicien en concert traditionnel au Bénin 02.jpg</span></td>
+      <td>Ksperentos</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Musicien_en_concert_traditionnel_au_B%C3%A9nin_02.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/sofitel-marina.webp" alt="Le Sofitel Cotonou Marina" loading="lazy"></td>
+      <td><strong>Le Sofitel Cotonou Marina</strong><br><span class="file">File:Sofitel Cotonou Marina Hôtel &amp; Spa.jpg</span></td>
+      <td>Freed Armel</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Sofitel_Cotonou_Marina_H%C3%B4tel_%26_Spa.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/sofitel-benin.webp" alt="L’entrée du Sofitel Cotonou Marina" loading="lazy"></td>
+      <td><strong>L’entrée du Sofitel Cotonou Marina</strong><br><span class="file">File:Sofitel Bénin 01.jpg</span></td>
+      <td>Alex Ahdn</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Sofitel_B%C3%A9nin_01.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/songhai-boutique.webp" alt="Boutique du Centre Songhaï à Porto-Novo" loading="lazy"></td>
+      <td><strong>Boutique du Centre Songhaï à Porto-Novo</strong><br><span class="file">File:Shop at Songhai Center Porto Novo Benin.JPG</span></td>
+      <td>Sophie Graubert</td>
+      <td><span class="lic">CC BY-SA 3.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Shop_at_Songhai_Center_Porto_Novo_Benin.JPG" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/songhai-cultures.webp" alt="Cultures sous serre au Centre Songhaï" loading="lazy"></td>
+      <td><strong>Cultures sous serre au Centre Songhaï</strong><br><span class="file">File:Songhai farm (crop growing).jpg</span></td>
+      <td>Lovelyn Obiakor</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Songhai_farm_%28crop_growing%29.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/lagune-mangrove.webp" alt="Lagune et mangrove près de Cotonou" loading="lazy"></td>
+      <td><strong>Lagune et mangrove près de Cotonou</strong><br><span class="file">File:Lagune, mangrove et nuage.jpg</span></td>
+      <td>Padonou Dotou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Lagune%2C_mangrove_et_nuage.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/institut-francais.webp" alt="L’Institut français du Bénin à Cotonou" loading="lazy"></td>
+      <td><strong>L’Institut français du Bénin à Cotonou</strong><br><span class="file">File:Institut français du Bénin.jpg</span></td>
+      <td>FiossifrejusduBénin</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Institut_fran%C3%A7ais_du_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/canalolympia-wologuede.webp" alt="La salle de Wologuèdè à Cotonou" loading="lazy"></td>
+      <td><strong>La salle de Wologuèdè à Cotonou</strong><br><span class="file">File:Entré CanalOlympia Wologuèdé à Cotonou.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Entr%C3%A9_CanalOlympia_Wologu%C3%A8d%C3%A9_%C3%A0_Cotonou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/taxi-moto-cotonou.webp" alt="Taxis-motos sur le boulevard Saint-Michel à Cotonou" loading="lazy"></td>
+      <td><strong>Taxis-motos sur le boulevard Saint-Michel à Cotonou</strong><br><span class="file">File:Taxi moto et clients sur le boulevard Saint-Michel à Cotonou au Bénin.jpg</span></td>
+      <td>Saliousoft</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Taxi_moto_et_clients_sur_le_boulevard_Saint-Michel_%C3%A0_Cotonou_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/taxis-cotonou.webp" alt="Taxis dans une rue de Cotonou" loading="lazy"></td>
+      <td><strong>Taxis dans une rue de Cotonou</strong><br><span class="file">File:Les taxi voitures de Cotonou.jpg</span></td>
+      <td>Rachad sanoussi</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Les_taxi_voitures_de_Cotonou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/parc-auto-parakou.webp" alt="Bus au parc automobile de Parakou" loading="lazy"></td>
+      <td><strong>Bus au parc automobile de Parakou</strong><br><span class="file">File:Parc automobile de Parakou.jpg</span></td>
+      <td>Saliousoft</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Parc_automobile_de_Parakou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/gare-akassato.webp" alt="La gare routière d’Akassato" loading="lazy"></td>
+      <td><strong>La gare routière d’Akassato</strong><br><span class="file">File:Gare routière d&#x27;akassato.jpg</span></td>
+      <td>Saliousoft</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Gare_routi%C3%A8re_d%27akassato.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/gare-bohicon.webp" alt="La gare routière de Bohicon" loading="lazy"></td>
+      <td><strong>La gare routière de Bohicon</strong><br><span class="file">File:Gare routière de Bohicon.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Gare_routi%C3%A8re_de_Bohicon.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/dd-van-vip.webp" alt="Intérieur d’un van VIP Dahomey Discovery" loading="lazy"></td>
+      <td><strong>Intérieur d’un van VIP Dahomey Discovery</strong><br><span class="file">Photo fournie par Dahomey Discovery, partenaire</span></td>
+      <td>Dahomey Discovery</td>
+      <td><span class="lic">Avec autorisation</span></td>
+      <td><a href="https://dahomeydiscovery.com" target="_blank" rel="noopener noreferrer">Dahomey Discovery</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/dd-bus-50.webp" alt="Bus de 50 places Dahomey Discovery" loading="lazy"></td>
+      <td><strong>Bus de 50 places Dahomey Discovery</strong><br><span class="file">Photo fournie par Dahomey Discovery, partenaire</span></td>
+      <td>Dahomey Discovery</td>
+      <td><span class="lic">Avec autorisation</span></td>
+      <td><a href="https://dahomeydiscovery.com" target="_blank" rel="noopener noreferrer">Dahomey Discovery</a></td>
+    </tr>
+    </tbody>
+  </table></div>
+
   <h2>Carte interactive — 29 visuels</h2>
   <p style="color:var(--muted);margin-top:0">Les vingt-neuf lieux repérés sur la carte du Bénin.</p>
   <div class="wrap"><table>

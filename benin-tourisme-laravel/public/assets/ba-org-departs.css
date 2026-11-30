@@ -1,0 +1,150 @@
+/* Se déplacer — « Départs ». Aplats unis : sable, noir tableau, jaune signalisation, vert panneau. */
+.dp {
+    --sable: #f1ebdf; --encre: #121212; --jaune: #ffc72c; --vert: #0b5d33; --rouge: #d7261e; --blanc: #fff; --gris: #6b675f;
+    --g: "Space Grotesk", Montserrat, Helvetica, sans-serif; --m: "Space Mono", "Courier New", monospace;
+    background: var(--sable); color: var(--encre); font-family: var(--g);
+    overflow-x: clip;
+}
+.dp *, .dp *::before, .dp *::after { box-sizing: border-box; }
+.dp h2, .dp h3 { text-transform: none !important; letter-spacing: 0 !important; text-align: left !important; }
+.dp h2::before, .dp h2::after, .dp h3::before, .dp h3::after { display: none !important; }
+.dp a { text-decoration: none !important; }
+.dp ul { list-style: none; margin: 0; padding: 0; }
+.dp li::before { display: none !important; }
+.dp-in { max-width: 1240px; margin: 0 auto; padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2.5rem) clamp(3rem, 6vw, 5rem); }
+
+/* Rubriques : panneaux directionnels verts, le panneau courant en jaune */
+.dp-rub ul { display: flex; flex-wrap: wrap; gap: .6rem; }
+.dp-rub li { margin: 0; padding: 0; }
+.dp-rub a {
+    display: inline-flex; align-items: center; gap: .6rem; padding: .7rem .8rem .7rem 1rem;
+    background: var(--vert); color: var(--blanc) !important; border-radius: 6px;
+    box-shadow: inset 0 0 0 2px var(--vert), inset 0 0 0 4px var(--blanc);
+    font-weight: 700; font-size: .95rem; transition: transform .2s;
+}
+.dp-rub a:hover { transform: translateX(3px); }
+.dp-rub a em { font-style: normal; font-family: var(--m); font-size: .75rem; padding: .1rem .4rem; border-radius: 3px; background: var(--blanc); color: var(--vert); }
+.dp-rub a i { font-style: normal; font-size: 1.1rem; }
+.dp-rub a[aria-current] { background: var(--jaune); color: var(--encre) !important; box-shadow: inset 0 0 0 2px var(--jaune), inset 0 0 0 4px var(--encre); }
+.dp-rub a[aria-current] em { background: var(--encre); color: var(--jaune); }
+
+.dp-intro { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2.5rem; align-items: end; margin: clamp(2.5rem, 5vw, 3.5rem) 0 2rem; }
+.dp .dp-intro h2 { margin: 0 !important; font-family: var(--g) !important; font-weight: 700 !important; font-size: clamp(2.2rem, 5vw, 3.8rem) !important; line-height: .95 !important; color: var(--encre) !important; }
+.dp-intro p { margin: 0; font-size: 1.08rem; line-height: 1.7; color: #3b3832; }
+
+/* Tableau des départs */
+.dp-tableau { position: relative; margin: 0 0 3.5rem; background: var(--encre); color: var(--jaune); border-radius: 10px; overflow: hidden; }
+.dp-tableau-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; padding: 1rem 1.4rem; border-bottom: 2px solid #2a2a2a; }
+.dp-tableau-tete > span { font-family: var(--m); font-size: 1.2rem; letter-spacing: .3em; text-transform: uppercase; }
+.dp-tableau-tete label { display: inline-flex; align-items: center; gap: .6rem; margin: 0; font-family: var(--m); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: #bfbfbf; }
+.dp-tableau-tete select { margin: 0; width: auto; height: auto; padding: .5rem 2.2rem .5rem .8rem; border: 1px solid #3a3a3a; border-radius: 4px; background-color: #1f1f1f; color: var(--jaune); font: 700 .85rem var(--m); }
+.dp-lignes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dp-lignes button {
+    display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 1rem;
+    margin: 0; padding: .95rem 1.4rem; border: 0; border-bottom: 1px solid #262626; border-radius: 0;
+    background: transparent; color: var(--jaune); cursor: pointer; text-align: left;
+    font-family: var(--m); font-size: .95rem; transition: background .15s, color .15s;
+}
+.dp-lignes button:nth-child(odd) { border-right: 1px solid #262626; }
+.dp-lignes button b { font-weight: 700; color: var(--blanc); }
+.dp-lignes button span { text-transform: uppercase; letter-spacing: .04em; }
+.dp-lignes button em { font-style: normal; color: #9a9a9a; }
+.dp-lignes button:hover { background: #1d1d1d; }
+.dp-lignes button.est-actif { background: var(--jaune); color: var(--encre); }
+.dp-lignes button.est-actif b, .dp-lignes button.est-actif em { color: var(--encre); }
+
+/* Groupes */
+.dp-groupe { margin: 0 0 3rem; }
+.dp-groupe[hidden] { display: none; }
+.dp .dp-groupe-t { display: flex; align-items: center; gap: .8rem; margin: 0 0 1.2rem !important; font-family: var(--g) !important; font-weight: 700 !important; font-size: clamp(1.4rem, 2.6vw, 1.9rem) !important; color: var(--encre) !important; }
+.dp-code { display: inline-grid; place-items: center; min-width: 2.6rem; height: 2.6rem; padding: 0 .5rem; border-radius: 6px; background: var(--encre); color: var(--jaune); font-family: var(--m); font-size: 1rem; }
+.dp-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+
+/* Carte d'embarquement */
+.dp-pass { display: grid; grid-template-columns: minmax(0, 1fr) 190px; background: var(--blanc); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 0 rgba(0, 0, 0, .06), 0 18px 34px -26px rgba(0, 0, 0, .5); transition: transform .3s; }
+.dp-pass:hover { transform: translateY(-3px); }
+.dp-pass[hidden] { display: none; }
+.dp-pass-main { padding: 1.4rem 1.5rem; }
+.dp-photo { position: relative; margin: -1.4rem -1.5rem 1.2rem; height: 190px; overflow: hidden; background: var(--sable); }
+.dp-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.dp-pass:hover .dp-photo img { transform: scale(1.05); }
+.dp-pass-sur { display: flex; align-items: center; gap: .5rem; margin: 0 0 .7rem; font-family: var(--m); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gris); }
+.dp-pass-sur strong { margin-left: auto; padding: .15rem .45rem; border-radius: 3px; background: var(--jaune); color: var(--encre); font-size: .68rem; }
+.dp-ico { display: inline-flex; width: 22px; height: 22px; color: var(--vert); }
+.dp-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dp .dp-pass h3 { margin: 0 0 .45rem !important; font-family: var(--g) !important; font-weight: 700 !important; font-size: 1.3rem !important; line-height: 1.2 !important; color: var(--encre) !important; }
+.dp-trajet { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 .8rem; font-family: var(--m); font-size: .8rem; font-weight: 700; text-transform: uppercase; color: var(--vert); }
+.dp-trajet i { font-style: normal; font-family: Arial, sans-serif; color: var(--gris); }
+.dp-txt { margin: 0 0 .9rem; font-size: .95rem; line-height: 1.6; color: #3b3832; }
+.dp-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.dp-tags li { margin: 0; padding: .2rem .55rem; border-radius: 4px; background: var(--sable); font-size: .75rem; font-weight: 700; }
+
+/* Talon détachable : séparation pointillée et encoches */
+.dp-pass-talon {
+    position: relative; display: flex; flex-direction: column; gap: .5rem; justify-content: flex-end;
+    padding: 1.4rem 1.2rem; background: #faf7f1; border-left: 2px dashed #d6cfc2;
+}
+.dp-pass-talon::before, .dp-pass-talon::after { content: ""; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--sable); }
+.dp-pass-talon::before { top: -10px; }
+.dp-pass-talon::after { bottom: -10px; }
+.dp-talon-code { margin-top: 1.6rem; margin-bottom: auto; font-family: var(--m); font-size: 2.2rem; line-height: 1; color: var(--encre); }
+.dp-pass-talon a { display: block; padding: .55rem .7rem; border-radius: 6px; border: 1.5px solid var(--encre); color: var(--encre) !important; font-size: .8rem; font-weight: 700; text-align: center; transition: background .15s, color .15s; }
+.dp-pass-talon a:hover { background: var(--encre); color: var(--blanc) !important; }
+.dp-pass-talon a.dp-btn-plein { background: var(--vert); border-color: var(--vert); color: var(--blanc) !important; }
+.dp-pass-talon a.dp-btn-plein:hover { background: var(--encre); border-color: var(--encre); }
+.dp-pass.est-partenaire .dp-pass-talon { background: var(--jaune); border-left-color: var(--encre); }
+.dp-vide { padding: 2rem 0; color: var(--gris); font-style: italic; }
+
+/* Apparition */
+.dp.anim .dp-pass { opacity: 0; transform: translateY(16px); }
+.dp.anim .dp-pass.on { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1); }
+
+/* Conseils */
+.dp-conseils { margin-top: 1rem; }
+.dp .dp-conseils h2 { margin: 0 0 1.4rem !important; font-family: var(--g) !important; font-weight: 700 !important; font-size: clamp(1.5rem, 2.8vw, 2.1rem) !important; color: var(--encre) !important; }
+.dp-conseils-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.dp-conseil { padding: 1.5rem; border-radius: 14px; background: var(--blanc); }
+.dp-panneau { position: relative; display: block; width: 52px; height: 46px; margin-bottom: 1rem; background: var(--rouge); clip-path: polygon(50% 0, 100% 100%, 0 100%); font-size: 0; isolation: isolate; }
+.dp-panneau::before { content: ""; position: absolute; inset: 9px 9px 5px; background: var(--blanc); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.dp-panneau::after { content: "!"; position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 700 1.1rem/1 Arial, sans-serif; color: var(--encre); }
+.dp .dp-conseil h3 { margin: 0 0 .4rem !important; font-family: var(--g) !important; font-size: 1.08rem !important; font-weight: 700 !important; color: var(--encre) !important; }
+.dp-conseil p { margin: 0; font-size: .93rem; line-height: 1.6; color: #3b3832; }
+
+/* Partenaire : aplat vert */
+.dp-dd { background: var(--vert); color: var(--blanc); }
+.dp-dd-in { max-width: 1240px; margin: 0 auto; padding: clamp(2.5rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem); display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.dp-dd-sur { font-family: var(--m); font-size: .75rem; text-transform: uppercase; letter-spacing: .15em; color: var(--jaune); }
+.dp .dp-dd h2 { margin: .4rem 0 .5rem !important; font-family: var(--g) !important; font-weight: 700 !important; font-size: clamp(1.6rem, 3vw, 2.3rem) !important; color: var(--blanc) !important; }
+.dp-dd p { margin: 0; max-width: 62ch; line-height: 1.6; opacity: .92; }
+.dp-dd a { flex: 0 0 auto; padding: 1rem 1.5rem; border-radius: 8px; background: var(--jaune); color: var(--encre) !important; font-weight: 700; transition: background .2s; }
+.dp-dd a:hover { background: var(--blanc); }
+
+.dp-cta { max-width: 1240px; margin: clamp(2.5rem, 5vw, 4rem) auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+.dp-cta h2 { margin: 0 0 .4rem !important; font-family: "Space Grotesk", Montserrat, sans-serif !important; font-weight: 700 !important; font-size: clamp(1.4rem, 2.6vw, 1.9rem) !important; color: #121212 !important; text-align: left !important; text-transform: none !important; }
+.dp-cta h2::before, .dp-cta h2::after { display: none !important; }
+.dp-cta p { margin: 0 0 1rem; color: #555; }
+.dp-cta a { display: inline-block; padding: .9rem 1.4rem; border-radius: 8px; background: #121212; color: #ffc72c !important; font-weight: 700; text-decoration: none !important; }
+
+@media (max-width: 1000px) {
+    .dp-grille { grid-template-columns: 1fr; }
+    .dp-intro { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 700px) {
+    .dp-rub ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: .3rem; }
+    .dp-rub ul::-webkit-scrollbar { display: none; }
+    .dp-rub a { white-space: nowrap; }
+    .dp-lignes { grid-template-columns: 1fr; }
+    .dp-lignes button:nth-child(odd) { border-right: 0; }
+    .dp-tableau-tete label, .dp-tableau-tete select { width: 100%; }
+    .dp-tableau-tete select { flex: 1; }
+    .dp-pass { grid-template-columns: 1fr; }
+    .dp-pass-talon { border-left: 0; border-top: 2px dashed #d6cfc2; flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .dp-pass-talon::before, .dp-pass-talon::after { top: -11px; bottom: auto; }
+    .dp-pass-talon::before { left: -10px; }
+    .dp-pass-talon::after { left: auto; right: -10px; }
+    .dp-talon-code { margin: 0 auto 0 0; font-size: 1.5rem; }
+    .dp-pass-talon a { flex: 1 1 auto; }
+    .dp-conseils-g { grid-template-columns: 1fr; }
+    .dp-dd-in { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .dp.anim .dp-pass { opacity: 1; transform: none; } }

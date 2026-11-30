@@ -33,7 +33,7 @@ class Login extends BaseLogin
 
     public function getSubheading(): string | Htmlable | null
     {
-        return 'Connectez-vous pour gérer les pages, l’en-tête, le pied de page et les restaurants du site.';
+        return null;
     }
 
     public function hasLogo(): bool

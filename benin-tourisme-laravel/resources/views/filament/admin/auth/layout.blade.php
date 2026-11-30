@@ -7,6 +7,12 @@
 --}}
 @php
     $livewire ??= null;
+    // Sur le sous-domaine d'administration (gestion.bonnearrivee.bj), les liens vers le site
+    // public pointent vers le domaine principal ; sans sous-domaine, ils restent relatifs.
+    $baAdminDomaine = (string) config('admin.domain');
+    $baSite = $baAdminDomaine !== ''
+        ? 'https://'.preg_replace('/^[^.]+\./', '', $baAdminDomaine)
+        : '';
 @endphp
 
 <x-filament-panels::layout.base :livewire="$livewire">
@@ -58,8 +64,8 @@
                 {{ $slot }}
 
                 <nav class="ba-login__footer" aria-label="Liens">
-                    <a href="/">← Retour au site</a>
-                    <a href="/mentions-legales">Mentions légales</a>
+                    <a href="{{ $baSite }}/">← Retour au site</a>
+                    <a href="{{ $baSite }}/mentions-legales">Mentions légales</a>
                 </nav>
             </div>
         </main>
