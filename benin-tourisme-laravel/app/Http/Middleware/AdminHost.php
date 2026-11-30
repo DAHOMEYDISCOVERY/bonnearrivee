@@ -33,7 +33,13 @@ final class AdminHost
 
         if ($host === strtolower($admin)) {
             $nom = (string) optional($request->route())->getName();
-            if (str_starts_with($nom, 'admin.media.') || str_starts_with($nom, 'livewire.') || str_starts_with($nom, 'filament.')) {
+            // Livewire nomme sa route d'envoi « default.livewire.update » (ou « livewire.update »
+            // si elle est personnalisée) : on la reconnaît à « livewire. » n'importe où dans le nom,
+            // et à l'en-tête X-Livewire. Sans cela, les formulaires (connexion…) partaient vers le site public.
+            if (str_starts_with($nom, 'admin.media.')
+                || str_contains($nom, 'livewire.')
+                || str_starts_with($nom, 'filament.')
+                || $request->hasHeader('X-Livewire')) {
                 return $next($request);
             }
             $site = rtrim((string) config('app.url'), '/');
