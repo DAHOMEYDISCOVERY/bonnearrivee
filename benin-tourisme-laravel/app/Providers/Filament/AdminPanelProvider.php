@@ -6,6 +6,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\MenuItem;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -73,7 +74,22 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+                // ADMIN_2FA_OBLIGATOIRE=true : activation de la double authentification imposée.
+                \App\Http\Middleware\AdminTwoFactorRequired::class,
             ])
+            // Menu du compte (avatar) : double authentification Google Authenticator.
+            ->userMenuItems([
+                MenuItem::make()
+                    ->label('Double authentification')
+                    ->icon('heroicon-o-shield-check')
+                    ->url(fn (): string => \App\Filament\Admin\Pages\DoubleAuthentification::getUrl()),
+            ])
+            // Générateur de QR code (MIT, fichier local) : seulement sur la page d'activation.
+            ->renderHook(
+                PanelsRenderHook::HEAD_END,
+                fn (): string => '<script src="/assets/admin/qrcode.js"></script>',
+                scopes: \App\Filament\Admin\Pages\DoubleAuthentification::class,
+            )
             // Charge le JS du composant Alpine 'baHtmlEditor' avant tout DOM
             // qui en depend. Separe du Blade field pour ne pas se faire
             // echapper comme texte par le wrapper Filament/Livewire.

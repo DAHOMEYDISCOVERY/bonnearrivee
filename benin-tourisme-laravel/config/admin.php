@@ -10,4 +10,12 @@
  */
 return [
     'domain' => env('ADMIN_DOMAIN') ?: null,
+
+    /*
+     * Double authentification (Google Authenticator, Microsoft Authenticator…).
+     * Chaque compte l'active depuis « Mon compte → Double authentification ».
+     * ADMIN_2FA_OBLIGATOIRE=true : tout compte qui ne l'a pas encore activée est
+     * envoyé sur cette page tant qu'il ne l'a pas fait.
+     */
+    'two_factor_required' => (bool) env('ADMIN_2FA_OBLIGATOIRE', false),
 ];

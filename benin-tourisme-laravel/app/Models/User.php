@@ -13,7 +13,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['name', 'email', 'password', 'role'])]
-#[Hidden(['password', 'remember_token'])]
+#[Hidden(['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'])]
 class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<UserFactory> */
@@ -54,6 +54,34 @@ class User extends Authenticatable implements FilamentUser
         return $this->role === self::ROLE_VIEWER;
     }
 
+    /** Double authentification activée et confirmée par un premier code. */
+    public function hasTwoFactor(): bool
+    {
+        return $this->two_factor_confirmed_at !== null && filled($this->two_factor_secret);
+    }
+
+    /**
+     * Consomme un code de secours (usage unique). Renvoie true s'il était valide.
+     */
+    public function useRecoveryCode(string $saisi): bool
+    {
+        $saisi = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $saisi) ?? '');
+        if ($saisi === '') {
+            return false;
+        }
+        $codes = (array) ($this->two_factor_recovery_codes ?? []);
+        foreach ($codes as $i => $code) {
+            if (hash_equals(str_replace('-', '', (string) $code), $saisi)) {
+                unset($codes[$i]);
+                $this->forceFill(['two_factor_recovery_codes' => array_values($codes)])->save();
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /**
      * Get the attributes that should be cast.
      *
@@ -64,6 +92,9 @@ class User extends Authenticatable implements FilamentUser
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'two_factor_secret' => 'encrypted',
+            'two_factor_recovery_codes' => 'encrypted:array',
+            'two_factor_confirmed_at' => 'datetime',
         ];
     }
 }
