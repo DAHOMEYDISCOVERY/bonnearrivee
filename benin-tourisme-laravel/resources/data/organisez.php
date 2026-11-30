@@ -228,7 +228,7 @@ return [
             ['nom' => 'Taxis-brousse et minibus', 'image' => '/assets/img/organisez/gare-bohicon.webp', 'image_alt' => 'Gare routière de Bohicon', 'cat' => 'routes', 'ville' => 'Gares routières',
              'texte' => 'Ils partent quand ils sont pleins, depuis les gares routières. Économiques et authentiques, mais lents : à réserver aux voyageurs qui ont du temps.',
              'tags' => ['Économique', 'Départ au remplissage'], 'page' => '/sejourner/toutes-les-infos-pratiques/se-deplacer'],
-            ['nom' => 'Pirogues pour Ganvié', 'image' => '/assets/img/wikimedia/pirogue-taxi-a-ganvie-la-cite-lacustre-du-sud-du-benin.webp', 'image_alt' => 'Pirogue-taxi à Ganvié', 'cat' => 'eau', 'ville' => 'Abomey-Calavi', 'lieu' => 'Embarcadère',
+            ['nom' => 'Pirogues pour Ganvié', 'image' => '/assets/img/wikimedia/the-village-of-ganvie-on-lake-nokoue.webp', 'image_alt' => 'Pirogues et maisons sur pilotis à Ganvié, sur le lac Nokoué', 'cat' => 'eau', 'ville' => 'Abomey-Calavi', 'lieu' => 'Embarcadère',
              'texte' => 'Depuis l’embarcadère de Calavi, pirogues à moteur ou à rame traversent le lac Nokoué jusqu’à la cité lacustre. Tarifs affichés au guichet officiel.',
              'tags' => ['Lac Nokoué', 'Cité lacustre'], 'page' => '/explorez/le-littoral-et-les-lacs/ganvie', 'carte' => 'Embarcadère Abomey-Calavi Ganvié'],
             ['nom' => 'Barques du lac Ahémé', 'image' => '/assets/img/wikimedia/lac-aheme-a-guezin.webp', 'image_alt' => 'Le lac Ahémé à Guézin', 'cat' => 'eau', 'ville' => 'Possotomè',
