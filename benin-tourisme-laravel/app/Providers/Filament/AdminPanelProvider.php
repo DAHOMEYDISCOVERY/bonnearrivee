@@ -24,9 +24,17 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
+        // Sous-domaine d'administration (ADMIN_DOMAIN dans .env, voir config/admin.php) :
+        // l'administration est alors à la racine de ce sous-domaine. Sinon, /admin.
+        $domaine = config('admin.domain');
+        if (is_string($domaine) && $domaine !== '') {
+            $panel->domain($domaine)->path('');
+        } else {
+            $panel->path('admin');
+        }
+
         return $panel
             ->id('admin')
-            ->path('admin')
             // Connexion aux couleurs du site (photo + formulaire, en français) ;
             // « Mot de passe oublié ? » envoie un lien de réinitialisation.
             ->login(\App\Filament\Admin\Auth\Login::class)

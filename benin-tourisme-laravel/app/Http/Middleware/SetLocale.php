@@ -55,6 +55,14 @@ class SetLocale
     {
         $locale = self::DEFAULT;
 
+        // Sous-domaine d'administration : pas de langues (tout en français).
+        $admin = config('admin.domain');
+        if (is_string($admin) && $admin !== '' && strtolower($request->getHost()) === strtolower($admin)) {
+            app()->setLocale(self::DEFAULT);
+
+            return $next($request);
+        }
+
         try {
             $path = '/'.ltrim($request->getPathInfo(), '/');
 

@@ -22,6 +22,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // — laquelle n'existe pas ici, d'où un 500. On redirige vers /admin/login.
         $middleware->redirectGuestsTo(fn () => route('filament.admin.auth.login'));
 
+        // Administration sur son sous-domaine (si ADMIN_DOMAIN est renseigné) :
+        // /admin du site y renvoie, et le sous-domaine ne sert pas le site public.
+        $middleware->web(prepend: [\App\Http\Middleware\AdminHost::class]);
+
         // Une seule version, calculée, pour les CSS/JS du projet sur toutes les
         // pages (voir VersionProjectAssets).
         $middleware->web(append: [\App\Http\Middleware\VersionProjectAssets::class]);
