@@ -71,6 +71,34 @@ final class Locales
         return '/'.$code.($frPath === '/' ? '' : $frPath);
     }
 
+    /**
+     * Adresse absolue d'une page sur le domaine officiel (config app.url),
+     * quel que soit l'hôte de la requête (www., http://) : sert aux balises
+     * canonical et hreflang, comme dans le sitemap.
+     */
+    public static function absolute(string $code, string $frPath): string
+    {
+        $base = rtrim((string) config('app.url'), '/');
+        if ($base === '') {
+            $base = rtrim(url('/'), '/');
+        }
+
+        return $base.self::path($code, $frPath);
+    }
+
+    /**
+     * URL canonique de la page affichée : celle de SA langue (/en/… pour une
+     * page anglaise), et non la version française que le site sert en interne.
+     */
+    public static function canonical(): string
+    {
+        $shared = \Illuminate\Support\Facades\View::shared('baUrlFr');
+        $fr = is_string($shared) && $shared !== '' ? $shared : '/'.ltrim(request()->getPathInfo(), '/');
+        $code = app()->getLocale();
+
+        return self::absolute(self::supported($code) ? $code : self::SOURCE, $fr);
+    }
+
     /** Alternation regex des préfixes étrangers (« en|es|pt »). */
     public static function prefixPattern(): string
     {

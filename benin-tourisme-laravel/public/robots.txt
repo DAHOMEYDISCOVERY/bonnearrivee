@@ -1,6 +1,12 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /admin/*
+Disallow: /admin/
+Disallow: /langue/
+Disallow: /recherche
+Disallow: /en/recherche
+Disallow: /es/recherche
+Disallow: /pt/recherche
+Disallow: /livewire/
 
 Sitemap: https://bonnearrivee.bj/sitemap.xml

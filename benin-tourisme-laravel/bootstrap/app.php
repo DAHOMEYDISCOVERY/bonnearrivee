@@ -16,6 +16,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // donc exécuté AVANT le routage pour réécrire le chemin /en -> FR.
         $middleware->prepend(\App\Http\Middleware\SetLocale::class);
 
+        // Adresse unique pour le référencement : http → https, www → sans www,
+        // et « noindex » sur le sous-domaine d'administration. Placé avant la
+        // langue pour rediriger avant tout traitement (voir CanonicalHost).
+        $middleware->prepend(\App\Http\Middleware\CanonicalHost::class);
+
         // Le site est éditorial ; le seul espace authentifié est /admin (Filament).
         // Sans cette redirection, une visite non authentifiée sur /admin lève
         // AuthenticationException que Laravel tente de rediriger vers route('login')
