@@ -670,7 +670,7 @@
     </tbody>
   </table></div>
 
-  <h2>Organisez : Où sortir, Se déplacer, Se divertir — 18 visuels</h2>
+  <h2>Organisez : Où sortir, Se déplacer, Se divertir — 20 visuels</h2>
   <p>Photos des carnets d’adresses <a href="/sejourner/ou-sortir">Où sortir</a>, <a href="/sejourner/se-deplacer">Se déplacer</a> et <a href="/sejourner/se-divertir">Se divertir</a>. Les autres photos de ces pages figurent dans la photothèque ci-dessus.</p>
   <div class="wrap"><table>
     <thead><tr><th>Visuel</th><th>Sujet</th><th>Auteur</th><th>Licence</th><th>Source</th></tr></thead>
@@ -800,6 +800,20 @@
       <td>Dahomey Discovery</td>
       <td><span class="lic">Avec autorisation</span></td>
       <td><a href="https://dahomeydiscovery.com" target="_blank" rel="noopener noreferrer">Dahomey Discovery</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/palais-congres-cotonou.webp" alt="Palais des congrès de Cotonou" loading="lazy"></td>
+      <td><strong>Palais des congrès de Cotonou</strong><br><span class="file">File:Palais des congrès Cotonou.jpg</span></td>
+      <td>Yendifa</td>
+      <td><span class="lic">CC BY 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Palais_des_congr%C3%A8s_Cotonou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/hall-des-arts-cotonou.webp" alt="Hall des Arts, Loisirs et Sports de Cotonou" loading="lazy"></td>
+      <td><strong>Hall des Arts, Loisirs et Sports de Cotonou</strong><br><span class="file">File:Hall des arts de Cotonou angle 0.jpg</span></td>
+      <td>Victoire Chris</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Hall_des_arts_de_Cotonou_angle_0.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
     </tr>
     </tbody>
   </table></div>
