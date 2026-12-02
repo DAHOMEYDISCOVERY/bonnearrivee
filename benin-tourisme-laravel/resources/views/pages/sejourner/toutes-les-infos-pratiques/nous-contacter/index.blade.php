@@ -22,31 +22,42 @@
 
                                         
                                         
-                            <header class="page-teaser ba-teaser-hero" id="the-page-teaser"><img class="ba-teaser-hero__img" src="/assets/img/wikimedia/cotonou-boulevard-de-la-marina.webp" alt="Le boulevard de la Marina, à Cotonou" fetchpriority="high" decoding="async" width="960" height="545">
+                            <div class="woody-component woody-component-hero has-title has-pretitle   tpl_02 isRel bgimg-op100  bg-black has-bgimg">
+                    <div class="hero-bg backgroundMedia img">
+                        @endverbatim<x-media.figure
+    src="/assets/img/wikimedia/cotonou-boulevard-de-la-marina.webp"
+    alt="Le boulevard de la Marina, à Cotonou"
+    loading="eager"
+    caption="Le boulevard de la Marina, à Cotonou"
+    author="Wikimedia Commons"
+    :nosnippet="true"
+/>@verbatim
+                        </div>
+        <div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md">
+                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-pretitle has-title"><span class="hero-pretitle block-span">Toutes les infos pratiques</span><h1 class="hero-title">Nous contacter</h1></div></div>                </div>
+    </div>
+                            <header class="page-teaser" id="the-page-teaser">
                     <div class="woody-component woody-component-teaser trip-info-banner tpl_02     padd-bottom-md   content-center">
-        
-    <div class="grid-container isRel">
-        <div class="grid-x align-center">
-                        <div class="cell texts-wrapper has-title has-desc large-centered text-center xlarge-8">
-                
-    <div class="page-main-titles">
-                                    <div class="flex-container align-middle align-center">
-                <h1 class="page-main-title">
-                    Nous contacter
-                </h1>
-                            </div>
-                    </div>
-
-    <div class="page-main-description-wrapper">
-        <div class="page-main-description"><p><strong>Bonne Arrivée</strong> est le Portail du Tourisme et de l’Attractivité au Bénin. Une question sur le pays, une information à corriger, un projet de partenariat ou de presse&nbsp;? Écrivez-nous, appelez-nous, ou passez au bureau. Pour réserver un circuit, un hébergement ou un transport, adressez-vous directement aux partenaires de l’écosystème.</p>
+        <div class="woody-component-breadcrumb breadcrumb-wrapper padd-all-sm"><ol vocab="https://schema.org/" typeof="BreadcrumbList" class="flex-container align-middle wrap grid-container"><li property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/"><span property="name">Accueil</span></a><meta property="position" content="1"></li><span class="wicon wicon-034-fleche-suivant"></span><li property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/sejourner"><span property="name">Organisez</span></a><meta property="position" content="2"></li><span class="wicon wicon-034-fleche-suivant"></span><li property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/sejourner/toutes-les-infos-pratiques"><span property="name">Toutes les infos pratiques</span></a><meta property="position" content="3"></li><span class="wicon wicon-034-fleche-suivant"></span><li property="itemListElement" typeof="ListItem"><span property="item" typeof="WebPage" itemid="index.html"><span property="name">Nous contacter</span></span><meta property="position" content="4"></li></ol></div>
 </div>
-    </div>
-                                                    </div>
-    </div>
-</div>
-
                 </header>
-<div class="ba-teaser-crumb"><div class="woody-component-breadcrumb breadcrumb-wrapper padd-all-sm"><ol vocab="https://schema.org/" typeof="BreadcrumbList" class="flex-container align-middle wrap grid-container"><li property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/"><span property="name">Accueil</span></a><meta property="position" content="1"></li><span class="wicon wicon-034-fleche-suivant"></span><li property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/sejourner"><span property="name">Organisez</span></a><meta property="position" content="2"></li><span class="wicon wicon-034-fleche-suivant"></span><li property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/sejourner/toutes-les-infos-pratiques"><span property="name">Toutes les infos pratiques</span></a><meta property="position" content="3"></li><span class="wicon wicon-034-fleche-suivant"></span><li property="itemListElement" typeof="ListItem"><span property="item" typeof="WebPage" itemid="index.html"><span property="name">Nous contacter</span></span><meta property="position" content="4"></li></ol></div></div>
+@endverbatim<link rel="stylesheet" href="/assets/ba-contact.css?v={{ @filemtime(public_path('assets/ba-contact.css')) }}">@verbatim
+<section class="ctc-intro" aria-label="Bonne Arrivée vous répond">
+    <div class="ctc-intro-in">
+        <div class="ctc-intro-txt">
+            <span class="ctc-k">Bonne Arrivée vous répond</span>
+            <p class="ctc-intro-lead"><strong>Bonne Arrivée</strong> est le Portail du Tourisme et de l’Attractivité au Bénin.</p>
+            <p>Une question sur le pays, une information à corriger, un projet de partenariat ou de presse&nbsp;? Écrivez-nous, appelez-nous, ou passez au bureau. Pour réserver un circuit, un hébergement ou un transport, adressez-vous directement aux partenaires de l’écosystème.</p>
+            <p class="ctc-delai"><span aria-hidden="true">●</span> Réponse sous 48 h ouvrées</p>
+        </div>
+        <ul class="ctc-canaux">
+            <li><a href="#nous-ecrire"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></i><span><b>Écrire</b><em>Formulaire ou contact@bonnearrivee.bj</em></span></a></li>
+            <li><a href="tel:+2290167110220"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><b>Appeler</b><em>+229 01 67 11 02 20</em></span></a></li>
+            <li><a href="https://wa.me/2290154292929" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.4 1.8 2 3.6 3.9 4.4l1.2-1.1 1.9.8-.4 1.6c-3.6.4-7.4-3.4-7-7l1.6-.4.8 1.9z"/></svg></i><span><b>WhatsApp</b><em>+229 01 54 29 29 29</em></span></a></li>
+        </ul>
+    </div>
+</section>
+
             
                                         
             
@@ -55,7 +66,7 @@
                                         
                                         @endverbatim
 @verbatim
-<style>.ctc-x #qui-contacter .cell>div{border:0!important;border-radius:20px!important;box-shadow:inset 0 0 0 1px rgba(16,40,28,.08),0 18px 40px -28px rgba(16,40,28,.45);transition:transform .3s,box-shadow .3s}.ctc-x #qui-contacter .cell>div:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(0,132,77,.35),0 24px 46px -26px rgba(16,40,28,.5)}.ctc-x .contact-form input,.ctc-x .contact-form textarea,.ctc-x .contact-form select{border-radius:12px!important}</style><div class="ctc-x"><div class="page-section" id="qui-contacter"><section class="section padd-top-md padd-bottom-sm marg-top-none marg-bottom-none"><article class="section-layout-wrapper grid-container grid-default"><div class="generic-block-header marg-bottom-md"><div class="generic-block-titles flex-container flex-dir-column align-center align-middle text-center"><div class="generic-block-texts has-title has-subtitle"><h2 class="generic-block-title">Qui contacter&nbsp;?</h2><span class="generic-block-subtitle block-span">Selon votre demande, le bon interlocuteur.</span></div></div></div><div class="grid-x grid-padding-x grid-padding-y small-up-1 medium-up-2 large-up-4 align-stretch"><div class="cell"><div style="background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px 20px;height:100%"><strong style="display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;color:#00a05d;margin-bottom:6px">Voyage</strong><p class="h5" style="margin:0 0 8px">Réserver un séjour</p><p style="margin:0 0 10px;font-size:.95rem">Circuits, hébergements, véhicules, transferts&nbsp;: les partenaires de l’écosystème s’en chargent, de la réservation jusqu’à votre arrivée.</p><a href=\"/sejourner/toutes-les-infos-pratiques/les-liens-utiles\">Voir les agences agréées →</a></div></div><div class="cell"><div style="background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px 20px;height:100%"><strong style="display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;color:#00a05d;margin-bottom:6px">Presse &amp; partenaires</strong><p class="h5" style="margin:0 0 8px">Partenariats, presse, référencement</p><p style="margin:0 0 10px;font-size:.95rem">Vous êtes un professionnel du tourisme, un média ou une institution&nbsp;? Écrivez à l’équipe du portail.</p><a href="mailto:contact@bonnearrivee.bj">contact@bonnearrivee.bj</a></div></div><div class="cell"><div style="background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px 20px;height:100%"><strong style="display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;color:#00a05d;margin-bottom:6px">Le site</strong><p class="h5" style="margin:0 0 8px">Une erreur, une info à mettre à jour&nbsp;?</p><p style="margin:0 0 10px;font-size:.95rem">Horaires, tarif, lien cassé ou information dépassée&nbsp;: signalez-le, nous corrigeons rapidement.</p><a href="mailto:contact@bonnearrivee.bj?subject=Signalement%20sur%20bonnearrivee.bj">Signaler une erreur →</a></div></div><div class="cell"><div style="background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px 20px;height:100%"><strong style="display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;color:#00a05d;margin-bottom:6px">Sur place</strong><p class="h5" style="margin:0 0 8px">Une urgence au Bénin</p><p style="margin:0 0 10px;font-size:.95rem">Pour une urgence, appelez directement les secours&nbsp;: SAMU 112, police 117, pompiers 118.</p><a href="#numeros-utiles">Voir les numéros utiles →</a></div></div></div></article></section></div></div>
+<style>.ctc-x #qui-contacter .cell>div{border:0!important;border-radius:20px!important;box-shadow:inset 0 0 0 1px rgba(16,40,28,.08),0 18px 40px -28px rgba(16,40,28,.45);transition:transform .3s,box-shadow .3s}.ctc-x #qui-contacter .cell>div:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(0,132,77,.35),0 24px 46px -26px rgba(16,40,28,.5)}.ctc-x .contact-form input,.ctc-x .contact-form textarea,.ctc-x .contact-form select{border-radius:12px!important}</style><div class="ctc-x"><div class="page-section" id="qui-contacter"><section class="section padd-top-md padd-bottom-sm marg-top-none marg-bottom-none"><article class="section-layout-wrapper grid-container grid-default"><div class="generic-block-header marg-bottom-md"><div class="generic-block-titles flex-container flex-dir-column align-center align-middle text-center"><div class="generic-block-texts has-title has-subtitle"><h2 class="generic-block-title">Qui contacter&nbsp;?</h2><span class="generic-block-subtitle block-span">Selon votre demande, le bon interlocuteur.</span></div></div></div><div class="grid-x grid-padding-x grid-padding-y small-up-1 medium-up-3 large-up-3 align-stretch"><div class="cell"><div style="background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px 20px;height:100%"><strong style="display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;color:#00a05d;margin-bottom:6px">Voyage</strong><p class="h5" style="margin:0 0 8px">Réserver un séjour</p><p style="margin:0 0 10px;font-size:.95rem">Circuits, hébergements, véhicules, transferts&nbsp;: les partenaires de l’écosystème s’en chargent, de la réservation jusqu’à votre arrivée.</p><a href="/sejourner/toutes-les-infos-pratiques/les-liens-utiles">Voir les agences agréées →</a></div></div><div class="cell"><div style="background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px 20px;height:100%"><strong style="display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;color:#00a05d;margin-bottom:6px">Presse &amp; partenaires</strong><p class="h5" style="margin:0 0 8px">Partenariats, presse, référencement</p><p style="margin:0 0 10px;font-size:.95rem">Vous êtes un professionnel du tourisme, un média ou une institution&nbsp;? Écrivez à l’équipe du portail.</p><a href="mailto:contact@bonnearrivee.bj">contact@bonnearrivee.bj</a></div></div><div class="cell"><div style="background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px 20px;height:100%"><strong style="display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;color:#00a05d;margin-bottom:6px">Sur place</strong><p class="h5" style="margin:0 0 8px">Une urgence au Bénin</p><p style="margin:0 0 10px;font-size:.95rem">Pour une urgence, appelez directement les secours&nbsp;: SAMU 112, police 117, pompiers 118.</p><a href="#numeros-utiles">Voir les numéros utiles →</a></div></div></div></article></section></div></div>
 <div class="page-section page-section-0" id="pageSection-0">
             <section class="section padd-top-md padd-bottom-md marg-top-none marg-bottom-none">
                 <article class="section-layout-wrapper grid-container grid-default">

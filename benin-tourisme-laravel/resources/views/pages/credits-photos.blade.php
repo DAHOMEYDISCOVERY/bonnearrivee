@@ -818,7 +818,7 @@
     </tbody>
   </table></div>
 
-  <h2>Organisez : Se dépenser — 24 visuels</h2>
+  <h2>Organisez : Se dépenser — 31 visuels</h2>
   <p>Photos du carnet d’adresses <a href="/sejourner/se-depenser">Se dépenser</a>. Les autres photos de cette page figurent dans la photothèque ci-dessus.</p>
   <div class="wrap"><table>
     <thead><tr><th>Visuel</th><th>Sujet</th><th>Auteur</th><th>Licence</th><th>Source</th></tr></thead>
@@ -880,8 +880,8 @@
       <td><a href="https://commons.wikimedia.org/wiki/File:Echauffement_collectif_des_joueurs_au_Stade_Charles_de_Daules_Porto-Novo.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
     </tr>
     <tr>
-      <td class="thumb"><img src="/assets/img/organisez/tour-peloton.webp" alt="Grand Prix des Amazones, Tour cycliste du Bénin 2026 (fiche et carte du menu)" loading="lazy"></td>
-      <td><strong>Grand Prix des Amazones, Tour cycliste du Bénin 2026 (fiche et carte du menu)</strong><br><span class="file">File:Grand prix des Amazones - Tour cycliste du Bénin 2026 242.jpg</span></td>
+      <td class="thumb"><img src="/assets/img/organisez/tour-peloton.webp" alt="Grand Prix des Amazones, Tour cycliste du Bénin 2026" loading="lazy"></td>
+      <td><strong>Grand Prix des Amazones, Tour cycliste du Bénin 2026</strong><br><span class="file">File:Grand prix des Amazones - Tour cycliste du Bénin 2026 242.jpg</span></td>
       <td>Fawaz.tairou</td>
       <td><span class="lic">CC BY 4.0</span></td>
       <td><a href="https://commons.wikimedia.org/wiki/File:Grand_prix_des_Amazones_-_Tour_cycliste_du_B%C3%A9nin_2026_242.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
@@ -990,6 +990,55 @@
       <td>Lucodette Gym Club</td>
       <td><span class="lic">Avec autorisation</span></td>
       <td><a href="https://lucodettegym.com/" target="_blank" rel="noopener noreferrer">Site officiel</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/menu-se-depenser-640x320.webp" alt="Séance de sport collective au stade de Cotonou (carte du menu « Se dépenser »)" loading="lazy"></td>
+      <td><strong>Séance de sport collective au stade de Cotonou (carte du menu « Se dépenser »)</strong><br><span class="file">File:Sport collectif d'entretien en week end au Stade de Cotonou au Bénin.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Sport_collectif_d%27entretien_en_week_end_au_Stade_de_Cotonou_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/fitness-groupe.webp" alt="Séance de fitness collective (rubrique Salles de sport)" loading="lazy"></td>
+      <td><strong>Séance de fitness collective (rubrique Salles de sport)</strong><br><span class="file">File:Un groupe de personne en pleine activité sportive.jpg</span></td>
+      <td>Freed Armel</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Un_groupe_de_personne_en_pleine_activit%C3%A9_sportive.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/boxe-bandes.webp" alt="Combattant bandant ses mains (fiche MMA)" loading="lazy"></td>
+      <td><strong>Combattant bandant ses mains (fiche MMA)</strong><br><span class="file">File:Lhomme au K.O.jpg</span></td>
+      <td>Bienvenue Tognon</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Lhomme_au_K.O.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/tennis-amitie.webp" alt="Court au stade de l’Amitié (fiche pickleball)" loading="lazy"></td>
+      <td><strong>Court au stade de l’Amitié (fiche pickleball)</strong><br><span class="file">File:Homme et sport au tennis au stade de l'amitié.jpg</span></td>
+      <td>Davissilva846</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Homme_et_sport_au_tennis_au_stade_de_l%27amiti%C3%A9.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/tennis-club-amitie.webp" alt="Tennis club de l’Amitié (fiche Cotonou Padel Club)" loading="lazy"></td>
+      <td><strong>Tennis club de l’Amitié (fiche Cotonou Padel Club)</strong><br><span class="file">File:Homme et sport du tennis au tennis club de l'amitié.jpg</span></td>
+      <td>Davissilva846</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Homme_et_sport_du_tennis_au_tennis_club_de_l%27amiti%C3%A9.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/echauffement-stade.webp" alt="Échauffement au stade (fiche Marathon Be the Best)" loading="lazy"></td>
+      <td><strong>Échauffement au stade (fiche Marathon Be the Best)</strong><br><span class="file">File:Un groupe de femme en pleine séance de sport.jpg</span></td>
+      <td>Freed Armel</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Un_groupe_de_femme_en_pleine_s%C3%A9ance_de_sport.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/etirements-seniors.webp" alt="Séance de sport matinale (fiche Semi-marathon de Cotonou)" loading="lazy"></td>
+      <td><strong>Séance de sport matinale (fiche Semi-marathon de Cotonou)</strong><br><span class="file">File:Séance de sport matinale.jpg</span></td>
+      <td>Freed Armel</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:S%C3%A9ance_de_sport_matinale.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
     </tr>
     </tbody>
   </table></div>

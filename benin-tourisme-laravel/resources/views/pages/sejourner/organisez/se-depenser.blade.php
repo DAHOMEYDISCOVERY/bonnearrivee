@@ -83,7 +83,7 @@
                                 $cadres = ['hotel' => ['Dans les grands hôtels', 'Accès réservé aux clients ou sur pass journée selon l’établissement : demandez à la réception.'], 'club' => ['Clubs et salles indépendantes', 'Abonnements au mois, séances découverte et cours collectifs : idéal pour un séjour long.']];
                             @endphp
                             <div class="sp-fit-une">
-                                <figure><img src="/assets/img/organisez/fit-chez-gero.webp" alt="Salle de sport à Fidjrossè, Cotonou" loading="lazy" decoding="async" width="800" height="600"></figure>
+                                <figure><img src="/assets/img/organisez/fitness-groupe.webp" alt="Séance de fitness collective à Cotonou" loading="lazy" decoding="async" width="800" height="600"></figure>
                                 <div class="sp-fit-une-t">
                                     <span class="sp-k">Le vestiaire</span>
                                     <p>Grands hôtels de la Marina, clubs de quartier, CrossFit ou boxe : toutes les salles pour garder la forme pendant votre séjour, classées par type d’adresse.</p>

@@ -259,7 +259,7 @@ Cotonou — Bénin',
         'credit' => [
             'prefix' => 'Site web réalisé par',
             'label' => 'Wanilo Studio',
-            'url' => null, // renseigner l'adresse du site de Wanilo Studio pour en faire un lien
+            'url' => 'https://www.wanilo.studio/',
         ],
     ],
 ];
