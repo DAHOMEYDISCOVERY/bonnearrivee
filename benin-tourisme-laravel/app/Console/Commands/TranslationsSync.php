@@ -7,7 +7,7 @@ use Illuminate\Console\Command;
 
 /**
  * Synchronise les traductions : extraction -> traduction DeepL -> import, pour
- * chaque langue étrangère du site (en, es, pt — voir App\Support\Locales).
+ * chaque langue étrangère du site (en, es, pt, zh — voir App\Support\Locales).
  * Incrémental (seuls les nouveaux textes sont traduits). Lancée à la main
  * après un ajout de contenu, ou automatiquement chaque nuit (voir le
  * planificateur dans routes/console.php).
@@ -17,7 +17,7 @@ use Illuminate\Console\Command;
  */
 class TranslationsSync extends Command
 {
-    protected $signature = 'trad:sync {--locale=all : Langue cible (en, es, pt) ou « all »} {--target= : Variante DeepL (une seule langue)} {--force : Retraduire tous les segments (corrige les traductions existantes)} {--refaire= : Retraduire seulement les segments contenant ces mots (séparés par des virgules)}';
+    protected $signature = 'trad:sync {--locale=all : Langue cible (en, es, pt, zh) ou « all »} {--target= : Variante DeepL (une seule langue)} {--force : Retraduire tous les segments (corrige les traductions existantes)} {--refaire= : Retraduire seulement les segments contenant ces mots (séparés par des virgules)}';
     protected $description = 'Extrait, traduit (DeepL) puis importe les nouveaux contenus dans chaque langue étrangère.';
 
     public function handle(): int

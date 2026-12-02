@@ -992,7 +992,7 @@
       <td><a href="https://lucodettegym.com/" target="_blank" rel="noopener noreferrer">Site officiel</a></td>
     </tr>
     <tr>
-      <td class="thumb"><img src="/assets/img/menu-se-depenser-640x320.webp" alt="Séance de sport collective au stade de Cotonou (carte du menu « Se dépenser »)" loading="lazy"></td>
+      <td class="thumb"><img src="/assets/img/menu-se-depenser-stade-640x320.webp" alt="Séance de sport collective au stade de Cotonou (carte du menu « Se dépenser »)" loading="lazy"></td>
       <td><strong>Séance de sport collective au stade de Cotonou (carte du menu « Se dépenser »)</strong><br><span class="file">File:Sport collectif d'entretien en week end au Stade de Cotonou au Bénin.jpg</span></td>
       <td>Adoscam</td>
       <td><span class="lic">CC BY-SA 4.0</span></td>

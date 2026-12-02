@@ -47,6 +47,8 @@
                  'subs' => ['La agencia asociada: alojamiento, vehículos, circuitos y traslados en todo Benín.', 'Estudio de pódcast, vídeo y fotografía en Cotonú. Equipo profesional y personal dedicado.', 'La visita guiada de Cotonú, de la plaza de la Amazona a la Ruta de la Pesca.']],
         'pt' => ['nav' => 'Nosso ecossistema', 'bulle' => 'Precisa de outros serviços?', 'voir' => 'Ver nossas empresas', 'fermer' => 'Fechar', 'decouvrez' => 'Descubra', 'onglet' => ' (nova aba)',
                  'subs' => ['A agência parceira: hospedagem, veículos, circuitos e traslados em todo o Benin.', 'Estúdio de podcast, vídeo e foto em Cotonou. Equipamento profissional e equipe dedicada.', 'O passeio guiado por Cotonou, da Praça da Amazona à Rota da Pesca.']],
+        'zh' => ['nav' => '我们的生态体系', 'bulle' => '需要其他服务吗？', 'voir' => '查看我们的公司', 'fermer' => '关闭', 'decouvrez' => '了解', 'onglet' => '（新标签页）',
+                 'subs' => ['合作旅行社：贝宁全境的住宿、车辆、线路与接送服务。', '位于科托努的播客、视频与摄影工作室，专业设备，专属团队。', '科托努导览游，从亚马逊女战士广场到渔业之路。']],
     ][$ecoLoc] ?? null;
     $ecoT ??= ['nav' => 'Notre écosystème', 'bulle' => 'Besoin d’autres services ?', 'voir' => 'Voir nos sociétés', 'fermer' => 'Fermer', 'decouvrez' => 'Découvrez', 'onglet' => ' (nouvel onglet)', 'subs' => []];
     foreach ($ecoLinks as $i => $l) {

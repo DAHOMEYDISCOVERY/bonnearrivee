@@ -13,13 +13,13 @@ use Illuminate\Console\Command;
  * Chaîne : extraction des chaînes françaises -> traduction DeepL (via
  * trad:translate, mêmes glossaire et quota) -> écriture du dictionnaire
  * public/assets/benin-atlas.{langue}.json, chargé par la carte quand la page
- * est dans cette langue (en, es, pt).
+ * est dans cette langue (en, es, pt, zh).
  *
  *   php artisan trad:atlas --locale=es
  */
 class TranslationsAtlas extends Command
 {
-    protected $signature = 'trad:atlas {--locale=en : Langue cible (en, es, pt)} {--target= : Variante DeepL (par défaut celle de la langue)} {--force : Retraduire tout}';
+    protected $signature = 'trad:atlas {--locale=en : Langue cible (en, es, pt, zh)} {--target= : Variante DeepL (par défaut celle de la langue)} {--force : Retraduire tout}';
     protected $description = 'Traduit les textes de la carte interactive (benin-atlas.js) via DeepL.';
 
     /** Libellés d'interface (hors données) à traduire. */

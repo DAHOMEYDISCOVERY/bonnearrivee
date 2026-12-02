@@ -117,6 +117,13 @@ class SearchController extends Controller
             'fast_food'     => 'Fast-food',
             'international' => 'Internacional',
         ],
+        'zh' => [
+            'gastronomique' => '高级餐厅',
+            'maquis'        => '本地风味（maquis）',
+            'cafe_bar'      => '咖啡馆 / 酒吧',
+            'fast_food'     => '快餐',
+            'international' => '国际美食',
+        ],
     ];
 
     /** Petits libellés d'interface des résultats, par langue étrangère. */
@@ -124,6 +131,7 @@ class SearchController extends Controller
         'en' => ['top' => 'Top pick',             'event' => 'Event'],
         'es' => ['top' => 'Nuestra selección',    'event' => 'Evento'],
         'pt' => ['top' => 'Nossa seleção',        'event' => 'Evento'],
+        'zh' => ['top' => '编辑精选',              'event' => '活动'],
     ];
 
     private static function categorie(string $locale, string $code): string

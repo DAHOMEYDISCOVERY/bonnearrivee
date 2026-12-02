@@ -14,6 +14,7 @@
         'en' => ['a' => 'In Cotonou', 'h' => 'local time'],
         'es' => ['a' => 'En Cotonú', 'h' => 'hora local'],
         'pt' => ['a' => 'Em Cotonou', 'h' => 'hora local'],
+        'zh' => ['a' => '科托努', 'h' => '当地时间'],
     ][$__loc] ?? ['a' => 'À Cotonou', 'h' => 'heure locale'];
     $__titre = $__t['a'].' : '.($__m ? $__m['temp'].' °C, '.mb_strtolower(\App\Support\Meteo::libelle($__ico, $__loc)).' — ' : '').$__t['h'].' '.$__heure;
 @endphp

@@ -21,6 +21,11 @@
 html[lang^="en"] .woody-component-headnavs .tools .woody-component-esSearch-block .esSearch-button::before{content:"Search"}
 html[lang^="es"] .woody-component-headnavs .tools .woody-component-esSearch-block .esSearch-button::before{content:"Buscar"}
 html[lang^="pt"] .woody-component-headnavs .tools .woody-component-esSearch-block .esSearch-button::before{content:"Pesquisar"}
+html[lang^="zh"] .woody-component-headnavs .tools .woody-component-esSearch-block .esSearch-button::before{content:"搜索"}
+/* Chinois : polices système CJK en relais des polices latines du thème, sans capitales ni lettrage espacé forcés. */
+html[lang^="zh"] body{font-family:Montserrat,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif}
+html[lang^="zh"] :is(h1,h2,h3,h4,h5,h6,p,li,a,span,button,figcaption,blockquote){word-break:normal;overflow-wrap:anywhere;line-break:strict}
+html[lang^="zh"] :is(h1,h2,h3,h4,h5,h6){letter-spacing:normal}
 </style>
 <div class="ba-lang" data-ba-dynamique>
     <button type="button" class="ba-lang__toggle" aria-haspopup="true" aria-expanded="false" aria-label="{{ __('messages.language') }}">
@@ -63,7 +68,10 @@ html[lang^="pt"] .woody-component-headnavs .tools .woody-component-esSearch-bloc
          text:{'Voir tous les résultats sur la page recherche':'Ver todos los resultados en la página de búsqueda','Voir tous les résultats':'Ver todos los resultados','Aucun résultat':'Ningún resultado','Fermer':'Cerrar'}},
     pt: {close:'Fechar', ph:'O que o senhor procura?', search:'Pesquisar',
          attr:{'Fermer la recherche':'Fechar a pesquisa','Effacer':'Apagar','Lancer la recherche':'Pesquisar','Recherche':'Pesquisar'},
-         text:{'Voir tous les résultats sur la page recherche':'Ver todos os resultados na página de pesquisa','Voir tous les résultats':'Ver todos os resultados','Aucun résultat':'Nenhum resultado','Fermer':'Fechar'}}
+         text:{'Voir tous les résultats sur la page recherche':'Ver todos os resultados na página de pesquisa','Voir tous les résultats':'Ver todos os resultados','Aucun résultat':'Nenhum resultado','Fermer':'Fechar'}},
+    zh: {close:'关闭', ph:'您在寻找什么？', search:'搜索',
+         attr:{'Fermer la recherche':'关闭搜索','Effacer':'清除','Lancer la recherche':'搜索','Recherche':'搜索'},
+         text:{'Voir tous les résultats sur la page recherche':'在搜索页面查看全部结果','Voir tous les résultats':'查看全部结果','Aucun résultat':'没有结果','Fermer':'关闭'}}
   }[L.slice(0,2)];
   if(!I) return;
   // Libellés d'attributs (statiques).

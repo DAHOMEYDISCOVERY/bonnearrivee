@@ -23,8 +23,8 @@ use Illuminate\Support\Facades\Http;
 class TranslationsTranslate extends Command
 {
     protected $signature = 'trad:translate {file : Fichier JSON produit par trad:extract}
-        {--locale=en : Langue du site à remplir (en, es, pt)}
-        {--target= : Langue cible DeepL (par défaut celle de la langue : EN-GB, ES, PT-BR)}
+        {--locale=en : Langue du site à remplir (en, es, pt, zh)}
+        {--target= : Langue cible DeepL (par défaut celle de la langue : EN-GB, ES, PT-BR, ZH-HANS)}
         {--batch=40 : Nombre de segments par requête}
         {--force : Retraduire même les segments déjà remplis}
         {--refaire= : Retraduire seulement les segments dont le texte français contient ces mots (séparés par des virgules)}';

@@ -21,7 +21,7 @@ return [
         'ou-sortir' => ['titre' => 'Où sortir', 'url' => '/sejourner/ou-sortir', 'image' => '/assets/img/sunset-640x320.webp', 'sous' => 'Bars, live, plages au couchant'],
         'se-deplacer' => ['titre' => 'Se déplacer', 'url' => '/sejourner/se-deplacer', 'image' => '/assets/img/zemidjan-640x320.webp', 'sous' => 'Location, transferts, bus, pirogues'],
         'se-divertir' => ['titre' => 'Se divertir', 'url' => '/sejourner/se-divertir', 'image' => '/assets/img/danse-640x320.webp', 'sous' => 'Musées, art, cinéma, plein air'],
-        'se-depenser' => ['titre' => 'Se dépenser', 'url' => '/sejourner/se-depenser', 'image' => '/assets/img/menu-se-depenser-640x320.webp', 'sous' => 'Courses, vélo, golf, glisse, randonnée'],
+        'se-depenser' => ['titre' => 'Se dépenser', 'url' => '/sejourner/se-depenser', 'image' => '/assets/img/menu-se-depenser-stade-640x320.webp', 'sous' => 'Courses, vélo, golf, glisse, randonnée'],
     ],
 
     /* ------------------------------------------------------------------ */

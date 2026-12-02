@@ -31,7 +31,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class SetLocale
 {
     /** @var string[] */
-    public const SUPPORTED = ['fr', 'en', 'es', 'pt'];
+    public const SUPPORTED = ['fr', 'en', 'es', 'pt', 'zh'];
     public const DEFAULT = 'fr';
 
     /** Cookie de langue (1 an). */
@@ -45,7 +45,7 @@ class SetLocale
      * @var string[]
      */
     private const SKIP = [
-        'en', 'es', 'pt', 'langue', 'admin', 'livewire', 'filament', 'storage', 'build',
+        'en', 'es', 'pt', 'zh', 'langue', 'admin', 'livewire', 'filament', 'storage', 'build',
         'assets', 'css', 'js', 'img', 'images', 'fonts', 'media', 'vendor',
         'api', 'sanctum', 'up', 'mes-restos', 'restaurants',
         'sitemap.xml', 'robots.txt', 'favicon.ico',

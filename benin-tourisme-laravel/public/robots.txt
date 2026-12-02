@@ -7,6 +7,11 @@ Disallow: /recherche
 Disallow: /en/recherche
 Disallow: /es/recherche
 Disallow: /pt/recherche
+Disallow: /zh/recherche
 Disallow: /livewire/
+Disallow: /mes-restos/
+Disallow: /restaurants/order
+Disallow: /restaurants/paid/
+Disallow: /fiche-de-relecture
 
 Sitemap: https://bonnearrivee.bj/sitemap.xml

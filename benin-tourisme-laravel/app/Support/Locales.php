@@ -8,7 +8,7 @@ namespace App\Support;
  * Langues du site, en un seul endroit.
  *
  * Le français est la langue source (URLs sans préfixe). Chaque langue étrangère
- * est servie sous son préfixe (/en, /es, /pt) et traduite par DeepL.
+ * est servie sous son préfixe (/en, /es, /pt, /zh) et traduite par DeepL.
  *
  *  - deepl     : langue cible DeepL (EN-GB : anglais britannique ; ES : espagnol
  *                d'Espagne ; PT-BR : portugais du Brésil, choisi pour les liens
@@ -26,6 +26,8 @@ final class Locales
         'en' => ['name' => 'English',   'flag' => '🇬🇧', 'hreflang' => 'en', 'deepl' => 'EN-GB', 'formality' => null],
         'es' => ['name' => 'Español',   'flag' => '🇪🇸', 'hreflang' => 'es', 'deepl' => 'ES',    'formality' => 'prefer_more'],
         'pt' => ['name' => 'Português', 'flag' => '🇧🇷', 'hreflang' => 'pt', 'deepl' => 'PT-BR', 'formality' => 'prefer_more'],
+        // Chinois simplifié (Chine continentale) ; DeepL ne gère pas de registre pour le chinois.
+        'zh' => ['name' => '中文',      'flag' => '🇨🇳', 'hreflang' => 'zh-Hans', 'deepl' => 'ZH-HANS', 'formality' => null],
     ];
 
     /** @return list<string> toutes les langues, français compris */

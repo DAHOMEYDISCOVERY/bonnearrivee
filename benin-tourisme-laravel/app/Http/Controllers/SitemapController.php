@@ -11,7 +11,7 @@ use Illuminate\Http\Response;
  * Génère /sitemap.xml à partir du registre des pages.
  *
  * Sortie conforme au protocole sitemaps.org 0.9 : une <url> par page et par
- * langue (fr, en, es, pt), avec ses versions alternées (hreflang), chaque URL
+ * langue (fr, en, es, pt, zh), avec ses versions alternées (hreflang), chaque URL
  * construite en absolu à partir de APP_URL. Pas de lastmod
  * (les entrées du registre n'ont pas de date de modification stable)
  * ni de priority (Google les ignore).
@@ -38,6 +38,8 @@ final class SitemapController extends Controller
         // Routes publiées en dehors du registre (voir routes/web.php).
         foreach ([
             '/carte-du-benin', '/benin-en-fete', '/a-propos',
+            '/sejourner/restaurants', '/quand-partir', '/agenda', '/checklist',
+            '/guide-conversation', '/timeline-benin', '/convertisseur',
             '/explorez/la-vie-semerveille-au-benin',
             '/sejourner/ou-sortir', '/sejourner/se-deplacer', '/sejourner/se-divertir', '/sejourner/se-depenser',
             '/benin-en-fete/vodun-days',

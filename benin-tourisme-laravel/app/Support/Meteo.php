@@ -96,6 +96,7 @@ final class Meteo
             'en' => ['soleil' => 'Sunny', 'lune' => 'Clear sky', 'eclaircie' => 'Partly cloudy', 'nuage' => 'Cloudy', 'brume' => 'Mist', 'orage' => 'Thunderstorms', 'pluie' => 'Rain'],
             'es' => ['soleil' => 'Soleado', 'lune' => 'Cielo despejado', 'eclaircie' => 'Parcialmente nublado', 'nuage' => 'Nublado', 'brume' => 'Neblina', 'orage' => 'Tormentas', 'pluie' => 'Lluvia'],
             'pt' => ['soleil' => 'Ensolarado', 'lune' => 'Céu limpo', 'eclaircie' => 'Parcialmente nublado', 'nuage' => 'Nublado', 'brume' => 'Névoa', 'orage' => 'Trovoadas', 'pluie' => 'Chuva'],
+            'zh' => ['soleil' => '晴', 'lune' => '晴朗', 'eclaircie' => '多云间晴', 'nuage' => '多云', 'brume' => '薄雾', 'orage' => '雷雨', 'pluie' => '雨'],
         ];
 
         return $t[$locale][$icone] ?? $t['fr'][$icone] ?? '';

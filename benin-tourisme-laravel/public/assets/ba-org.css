@@ -309,3 +309,8 @@
 .bao .bao-crumbbar a{color:#3d4a43!important;text-decoration:none!important}
 .bao .bao-crumbbar a:hover{color:#00844d!important}
 .bao .bao-crumbbar [aria-current]{color:#00844d}
+
+/* Coordonnées (listes .benin-pratique) : le pictogramme suit exactement la pastille, centré ; aplats unis */
+.bao ul.benin-pratique[style] > li::after { left: 6px !important; top: 14px !important; }
+.benin-pratique li::before { background: #00804f !important; }
+.benin-pratique li:last-child:nth-child(5)::before { background: #e3a600 !important; }
