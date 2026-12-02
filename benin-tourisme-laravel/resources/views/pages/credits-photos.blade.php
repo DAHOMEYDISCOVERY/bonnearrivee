@@ -804,6 +804,63 @@
     </tbody>
   </table></div>
 
+  <h2>Organisez : Se dépenser — 7 visuels</h2>
+  <p>Photos du carnet d’adresses <a href="/sejourner/se-depenser">Se dépenser</a>. Les autres photos de cette page figurent dans la photothèque ci-dessus.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>Visuel</th><th>Sujet</th><th>Auteur</th><th>Licence</th><th>Source</th></tr></thead>
+    <tbody>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/stade-amitie.webp" alt="Le stade de l’Amitié à Kouhounou, Cotonou (fiche et bandeau de la page)" loading="lazy"></td>
+      <td><strong>Le stade de l’Amitié à Kouhounou, Cotonou (fiche et bandeau de la page)</strong><br><span class="file">File:Stade de l'amitié de Kouhounou vue de loin (Cotonou).jpg</span></td>
+      <td>Prudencio Bohoso</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Stade_de_l%27amiti%C3%A9_de_Kouhounou_vue_de_loin_(Cotonou).jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/velos-stade.webp" alt="Vélos au stade de l’Amitié de Kouhounou, Cotonou (fiche et carte du menu)" loading="lazy"></td>
+      <td><strong>Vélos au stade de l’Amitié de Kouhounou, Cotonou (fiche et carte du menu)</strong><br><span class="file">File:Vélos au stade de l'amitié de Kouhounoun à Cotonou au Bénin.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:V%C3%A9los_au_stade_de_l%27amiti%C3%A9_de_Kouhounoun_%C3%A0_Cotonou_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/foot-amical.webp" alt="Match de football amical" loading="lazy"></td>
+      <td><strong>Match de football amical</strong><br><span class="file">File:Match de foot amical.jpg</span></td>
+      <td>AGOUNDOTE Rolland patrick</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Match_de_foot_amical.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/basket-cotonou.webp" alt="Basket-ball à Cotonou" loading="lazy"></td>
+      <td><strong>Basket-ball à Cotonou</strong><br><span class="file">File:Cotonou Basket ball contre.jpg</span></td>
+      <td>Homo Anchorus</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Cotonou_Basket_ball_contre.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/plage-grand-popo-sport.webp" alt="Plage de Grand-Popo" loading="lazy"></td>
+      <td><strong>Plage de Grand-Popo</strong><br><span class="file">File:Plage de Grand-Popo (2).jpg</span></td>
+      <td>Ji-Elle</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Plage_de_Grand-Popo_(2).jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/pirogue-aheme.webp" alt="Pirogue sur le lac Ahémé à Possotomè" loading="lazy"></td>
+      <td><strong>Pirogue sur le lac Ahémé à Possotomè</strong><br><span class="file">File:Pirogue sur le lac Ahémé à Possotomé.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Pirogue_sur_le_lac_Ah%C3%A9m%C3%A9_%C3%A0_Possotom%C3%A9.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/chaine-atacora.webp" alt="Vue panoramique de la chaîne de l’Atacora" loading="lazy"></td>
+      <td><strong>Vue panoramique de la chaîne de l’Atacora</strong><br><span class="file">File:Vue panoramique de la chaîne de Atacora.jpg</span></td>
+      <td>Abdoul-Azize BOUKARY</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Vue_panoramique_de_la_cha%C3%AEne_de_Atacora.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    </tbody>
+  </table></div>
+
   <h2>Carte interactive — 29 visuels</h2>
   <p style="color:var(--muted);margin-top:0">Les vingt-neuf lieux repérés sur la carte du Bénin.</p>
   <div class="wrap"><table>

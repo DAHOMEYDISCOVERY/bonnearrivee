@@ -32,6 +32,8 @@
                 <p>{{ $r['chapo'] }}</p>
             </div>
 
+            <x-pub.banniere emplacement="ou-sortir-haut" page="Où sortir" ton="nuit" class="nt-pub" />
+
             {{-- Filtres --}}
             <div class="nt-filtres" data-filtres>
                 <div class="nt-puces" role="group" aria-label="Filtrer par catégorie">
@@ -103,6 +105,8 @@
     </div>
 
     <x-aggregator.vehicles-transfers-block pretitle="Pour rentrer sereinement" title="Un véhicule avec chauffeur pour vos soirées" :limit="3" />
+
+    <x-pub.banniere emplacement="ou-sortir-bas" page="Où sortir" ton="nuit" class="pub--section" />
 
     <section class="nt-cta">
         <h2>Vous tenez une adresse au Bénin ?</h2>

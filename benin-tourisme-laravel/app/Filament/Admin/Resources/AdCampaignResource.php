@@ -12,7 +12,8 @@ use Filament\Tables;
 use Filament\Tables\Table;
 
 /**
- * Gestion des campagnes publicitaires partenaires (carrousel Liens utiles).
+ * Gestion des campagnes publicitaires partenaires : carrousel Liens utiles et
+ * bannières propres à chaque page Organisez (un onglet par page dans la liste).
  *
  * Espace commercial, distinct du répertoire officiel des agences agréées :
  * une campagne ne vaut pas agrément.
@@ -72,12 +73,9 @@ class AdCampaignResource extends Resource
                     ->helperText('Laisser vide pour une diffusion sans date de fin.'),
                 Forms\Components\Select::make('placement')
                     ->label('Emplacement')
-                    ->options([
-                        'agences'    => 'Carrousel « Liens utiles » (agences agréées)',
-                        'compagnies' => 'Bannière latérale « Comment venir » (compagnies)',
-                        'restaurants' => 'Carrousel « Où manger » (restaurants)',
-                    ])
-                    ->default('agences')->required()->native(false),
+                    ->options(AdCampaign::EMPLACEMENTS)
+                    ->default('agences')->required()->native(false)->searchable()
+                    ->helperText('Chaque page a ses propres bannières : la campagne ne s’affiche qu’à l’emplacement choisi.'),
                 Forms\Components\Toggle::make('is_active')
                     ->label('Active')->default(true),
                 Forms\Components\TextInput::make('sort_order')
@@ -94,7 +92,7 @@ class AdCampaignResource extends Resource
                 Tables\Columns\TextColumn::make('title')->label('Titre')->searchable()->sortable()->wrap(),
                 Tables\Columns\TextColumn::make('advertiser')->label('Annonceur')->searchable()->toggleable(),
                 Tables\Columns\TextColumn::make('placement')->label('Emplacement')->badge()
-                    ->formatStateUsing(fn (string $state): string => match ($state) { 'compagnies' => 'Compagnies', 'restaurants' => 'Restaurants', default => 'Agences' }),
+                    ->formatStateUsing(fn (string $state): string => AdCampaign::libelleEmplacement($state))->wrap(),
                 Tables\Columns\TextColumn::make('starts_at')->label('Début')->date('d/m/Y')->placeholder('—'),
                 Tables\Columns\TextColumn::make('ends_at')->label('Fin')->date('d/m/Y')->placeholder('—'),
                 Tables\Columns\IconColumn::make('is_active')->label('Active')->boolean(),
@@ -102,6 +100,8 @@ class AdCampaignResource extends Resource
             ])
             ->defaultSort('sort_order')
             ->filters([
+                Tables\Filters\SelectFilter::make('placement')->label('Emplacement')
+                    ->options(AdCampaign::EMPLACEMENTS)->searchable(),
                 Tables\Filters\TernaryFilter::make('is_active')->label('Active'),
             ])
             ->actions([

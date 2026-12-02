@@ -152,7 +152,7 @@ Route::get('/sejourner/restaurants', function () {
 })->name('restaurants');
 
 /*
- * Rubriques « Organisez » : carnets d'adresses Où sortir, Se déplacer, Se divertir.
+ * Rubriques « Organisez » : carnets d'adresses Où sortir, Se déplacer, Se divertir, Se dépenser.
  * Une vue et un design propres à chaque rubrique (pages.sejourner.organisez.*),
  * contenus communs dans resources/data/organisez.php (lus par App\Support\Organisez).
  * Où dormir (/sejourner/hebergements) et Où manger (/sejourner/restaurants) restent
@@ -162,6 +162,7 @@ foreach ([
     'ou-sortir' => ['Où sortir au Bénin — bars, musique live, plages au couchant', 'Bars et terrasses, musique live, plages au coucher du soleil et scènes du Bénin : les adresses et les quartiers où sortir à Cotonou, Porto-Novo, Ouidah et Grand-Popo.'],
     'se-deplacer' => ['Se déplacer au Bénin — location de véhicules, transferts, bus', 'Location de voiture avec chauffeur et transferts aéroport avec Dahomey Discovery, zémidjans, applications, bus vers le Nord, pirogues : toutes les solutions pour circuler au Bénin.'],
     'se-divertir' => ['Se divertir au Bénin — musées, art, cinéma, sorties en famille', 'Musées et palais royaux, art contemporain, cinéma, nature et sorties en famille : les meilleures idées pour se divertir au Bénin.'],
+    'se-depenser' => ['Se dépenser au Bénin — marathons, vélo, golf, surf, randonnée', 'Marathons de Cotonou et Parakou, Tour cycliste du Bénin, golf à Ouidah, padel, surf, pagaie sur le lac Ahémé et randonnée dans l’Atacora : où faire du sport au Bénin.'],
 ] as $__slug => [$__titre, $__desc]) {
     Route::view('/sejourner/'.$__slug, 'pages.sejourner.organisez.'.$__slug, [
         'title' => $__titre.' | Bonne Arrivée',

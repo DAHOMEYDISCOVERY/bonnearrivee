@@ -36,6 +36,8 @@
                 <p>{{ $r['chapo'] }}</p>
             </div>
 
+            <x-pub.banniere emplacement="se-divertir-haut" page="Se divertir" ton="galerie" class="gl-pub" />
+
             {{-- Plan de visite : une case par salle --}}
             <div class="gl-plan" data-filtres>
                 <div class="gl-plan-tete">
@@ -108,6 +110,8 @@
     </div>
 
     <x-aggregator.petit-train-block title="Découvrir Cotonou en petit train" />
+
+    <x-pub.banniere emplacement="se-divertir-bas" page="Se divertir" ton="galerie" class="pub--section" />
 
     <section class="gl-cta">
         <h2>Vous tenez un lieu culturel ou de loisirs ?</h2>

@@ -39,7 +39,7 @@ final class SitemapController extends Controller
         foreach ([
             '/carte-du-benin', '/benin-en-fete', '/a-propos',
             '/explorez/la-vie-semerveille-au-benin',
-            '/sejourner/ou-sortir', '/sejourner/se-deplacer', '/sejourner/se-divertir',
+            '/sejourner/ou-sortir', '/sejourner/se-deplacer', '/sejourner/se-divertir', '/sejourner/se-depenser',
             '/benin-en-fete/vodun-days',
             '/benin-en-fete/weloveya',
             '/benin-en-fete/festival-des-masques',

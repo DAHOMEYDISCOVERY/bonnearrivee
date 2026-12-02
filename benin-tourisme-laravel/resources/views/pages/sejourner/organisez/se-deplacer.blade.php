@@ -35,6 +35,8 @@
                 <p>{{ $r['chapo'] }}</p>
             </div>
 
+            <x-pub.banniere emplacement="se-deplacer-haut" page="Se déplacer" ton="departs" class="dp-pub" />
+
             {{-- Tableau des départs : chaque ligne filtre les fiches --}}
             <div class="dp-tableau" data-filtres>
                 <div class="dp-tableau-tete"><span>Départs</span><label><span>Ville</span>
@@ -105,6 +107,8 @@
 
     <x-aggregator.vehicles-transfers-block pretitle="Dahomey Discovery" title="Véhicules et transferts à réserver" description="Les offres de location et de transfert de notre partenaire, mises à jour en continu." :limit="6" />
     <x-aggregator.petit-train-block title="Découvrir Cotonou en petit train" />
+
+    <x-pub.banniere emplacement="se-deplacer-bas" page="Se déplacer" ton="departs" class="pub--section" />
 
     <section class="dp-cta">
         <h2>Vous êtes loueur ou transporteur ?</h2>

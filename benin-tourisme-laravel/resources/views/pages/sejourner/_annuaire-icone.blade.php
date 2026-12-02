@@ -17,6 +17,14 @@
         'moto' => '<circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17l4-6h5l4 6"/><path d="M13 6h3l2.5 5"/><path d="M8 11h4"/>',
         'bus' => '<rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 3v8M16 3v8"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><path d="M6 18v3M18 18v3"/>',
         'pirogue' => '<path d="M2 14c3 3 17 3 20 0"/><path d="M12 3v11"/><path d="M12 4l6 7h-6"/><path d="M2 20c2.5-1.5 4.5-1.5 7 0s4.5 1.5 7 0 4.5-1.5 6 0"/>',
+        'course' => '<circle cx="14.5" cy="4" r="2"/><path d="M7 21l3.5-6 3 2.5V21"/><path d="M5 11.5l3.5-3.5 4.5.5 2.5 4h3.5"/><path d="M10.5 15l2.5-6.5"/>',
+        'velo' => '<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5L9 9h6.5l3 7.5"/><path d="M9 9l3.5 7.5H5.5"/><path d="M14 5.5h3l-1.5 3.5"/>',
+        'ballon' => '<circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/><path d="M12 3v4.5M16 10.4l4.3-1.5M14.5 15l2.6 3.8M9.5 15l-2.6 3.8M8 10.4L3.7 8.9"/>',
+        'raquette' => '<ellipse cx="9.5" cy="9.5" rx="5.5" ry="6.5" transform="rotate(-45 9.5 9.5)"/><path d="M13.5 13.5L20.5 20.5"/><circle cx="19" cy="5" r="1.8"/>',
+        'golf' => '<path d="M8 21V3l9 3.5L8 10"/><path d="M3.5 21h11"/><circle cx="18.5" cy="19.5" r="1.5"/>',
+        'surf' => '<path d="M5 18.5C7 11 12 5.5 19.5 3.5 18.5 10.5 13 16.5 5 18.5z"/><path d="M8.5 15l6-6"/><path d="M2 21.5c2.5-1.5 4.5-1.5 7 0s4.5 1.5 7 0 4.5-1.5 6 0"/>',
+        'montagne' => '<path d="M2 20L9 8l4 6.5 3-4.5 6 10z"/><path d="M7.2 11l1.8 1.6 1.8-1.6"/><path d="M17 4.5v3M15.5 6h3"/>',
+        'cheval' => '<path d="M5 21v-5.5L3 12l3.5-6.5L11 3l1 2.5 3.5 1.5 3 4.5-2 2-3.5-2-1 4.5 2 5"/><circle cx="9.5" cy="7.5" r=".6"/>',
         'train' => '<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M8 16l-3 5M16 16l3 5M7 19h10"/>',
     ];
 @endphp

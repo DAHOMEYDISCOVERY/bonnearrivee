@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Support;
 
 /**
- * Données des carnets d'adresses « Organisez » (Où sortir, Se déplacer, Se divertir),
+ * Données des carnets d'adresses « Organisez » (Où sortir, Se déplacer, Se divertir, Se dépenser),
  * lues dans resources/data/organisez.php et préparées pour les vues de chaque rubrique.
  */
 final class Organisez
@@ -20,8 +20,8 @@ final class Organisez
         $r = $data[$rubrique];
 
         $compte = [];
-        foreach (['ou-sortir', 'se-deplacer', 'se-divertir'] as $k) {
-            $compte[$k] = count($data[$k]['adresses']);
+        foreach (['ou-sortir', 'se-deplacer', 'se-divertir', 'se-depenser'] as $k) {
+            $compte[$k] = isset($data[$k]) ? count($data[$k]['adresses']) : null;
         }
         try {
             $compte['ou-manger'] = \App\Models\Restaurant::published()->count() ?: null;

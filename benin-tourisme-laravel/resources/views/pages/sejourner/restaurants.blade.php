@@ -594,6 +594,8 @@
     </div>
   </section>
 
+  <x-pub.banniere emplacement="ou-manger-bas" page="Où manger" ton="manger" class="pub--section" />
+
   {{-- ================= RESTAURATEURS ================= --}}
   <section class="rs-pro" aria-labelledby="rs-pro-title">
     <div class="rs-wrap">

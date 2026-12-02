@@ -1,0 +1,96 @@
+/* Bannières publicitaires réservables (composant x-pub.banniere).
+   Aplats unis uniquement ; chaque page fournit ses couleurs via la classe pub--<ton>. */
+.pub {
+    --pf: transparent;            /* fond autour de la bannière */
+    --pc: #111;                   /* fond de la carte */
+    --pe: #fff;                   /* texte */
+    --pg: rgba(255,255,255,.66);  /* texte secondaire */
+    --pa: #d7ff3a;                /* accent */
+    --pae: #111;                  /* texte sur l'accent */
+    --pt: rgba(255,255,255,.18);  /* traits */
+    --ptitre: Montserrat, Helvetica, Arial, sans-serif;
+    display: block; background: var(--pf); margin: 0; padding: 0;
+    font-family: Montserrat, Helvetica, Arial, sans-serif;
+}
+.pub *, .pub *::before, .pub *::after { box-sizing: border-box; }
+.pub-in { max-width: 1240px; margin: 0 auto; padding: 0; }
+.pub.pub--section .pub-in { padding: clamp(2.2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem); }
+.pub h3 { text-transform: none !important; letter-spacing: -.01em !important; text-align: left !important; }
+.pub h3::before, .pub h3::after { display: none !important; }
+.pub a { text-decoration: none !important; }
+
+.pub-mention { display: flex; align-items: center; gap: .8rem; margin: 0 0 .7rem; font-size: .66rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--pmention, currentColor); opacity: .75; }
+.pub-mention::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .3; }
+.pub-mention em { font-style: normal; letter-spacing: .1em; order: 2; }
+
+/* Carte annonce : visuel + panneau uni */
+.pub-annonce, .pub-libre {
+    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    background: var(--pc); color: var(--pe); border-radius: 6px; overflow: hidden; min-height: 260px;
+    box-shadow: 0 24px 50px -34px rgba(0,0,0,.55);
+}
+.pub-annonce[hidden] { display: none; }
+.pub-visuel { margin: 0; position: relative; min-height: 240px; background: var(--pt); }
+.pub-visuel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pub-texte { padding: clamp(1.5rem, 3.5vw, 2.6rem); display: flex; flex-direction: column; justify-content: center; gap: .7rem; }
+.pub-annonceur { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--pa); }
+.pub .pub-texte h3 { margin: 0 !important; font-family: var(--ptitre) !important; font-size: clamp(1.35rem, 2.4vw, 1.95rem) !important; line-height: 1.12 !important; color: var(--pe) !important; font-weight: 700 !important; }
+.pub-desc { margin: 0; font-size: .95rem; line-height: 1.6; color: var(--pg); }
+.pub-btn {
+    align-self: flex-start; margin-top: .5rem; display: inline-flex; align-items: center; gap: .55rem;
+    background: var(--pa); color: var(--pae) !important; font-weight: 800; font-size: .9rem;
+    padding: .85rem 1.35rem; border-radius: 999px; transition: transform .2s, box-shadow .2s;
+}
+.pub-btn:hover, .pub-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px -12px var(--pa); }
+
+/* Rotation */
+.pub-nav { display: flex; justify-content: flex-end; gap: .4rem; margin-top: .6rem; }
+.pub-nav button { appearance: none; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor; background: transparent; color: inherit; font: 700 1rem Arial, sans-serif; opacity: .7; }
+.pub-nav button:hover { opacity: 1; }
+
+/* Emplacement libre : cadre de mise en page avec repères de coupe */
+.pub-cadre {
+    position: relative; margin: 1.1rem; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
+    border: 1px dashed var(--pt); border-radius: 4px; text-align: center; padding: 1.5rem;
+}
+.pub-cadre b { font-family: var(--ptitre); font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1; color: var(--pe); letter-spacing: -.02em; }
+.pub-cadre small { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pg); }
+.pub-coin { position: absolute; width: 18px; height: 18px; border-color: var(--pa); border-style: solid; border-width: 0; }
+.pub-coin.a { top: -1px; left: -1px; border-top-width: 3px; border-left-width: 3px; }
+.pub-coin.b { top: -1px; right: -1px; border-top-width: 3px; border-right-width: 3px; }
+.pub-coin.c { bottom: -1px; left: -1px; border-bottom-width: 3px; border-left-width: 3px; }
+.pub-coin.d { bottom: -1px; right: -1px; border-bottom-width: 3px; border-right-width: 3px; }
+
+/* Format compact (bannière au milieu d'une liste) */
+.pub--compact .pub-annonce, .pub--compact .pub-libre { min-height: 180px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.pub--compact .pub-cadre { min-height: 150px; }
+.pub--compact .pub-visuel { min-height: 170px; }
+
+@media (max-width: 760px) {
+    .pub-annonce, .pub-libre, .pub--compact .pub-annonce, .pub--compact .pub-libre { grid-template-columns: 1fr; }
+    .pub-visuel { min-height: 0; aspect-ratio: 16 / 9; }
+    .pub-cadre { min-height: 160px; }
+}
+@media (prefers-reduced-motion: reduce) { .pub-btn { transition: none; } }
+
+/* ---- Tons par page (aplats unis) ---- */
+.pub--nuit    { --pc: #201d3b; --pe: #f4efe6; --pg: #aaa4c2; --pa: #ff5a3c; --pae: #15132a; --pt: #4a4578; --pmention: #aaa4c2; --ptitre: "Oswald", "Arial Narrow", Arial, sans-serif; }
+.pub--nuit.pub--section { --pf: #15132a; }
+.pub--departs { --pc: #121212; --pe: #fff; --pg: #bfbfbf; --pa: #ffc72c; --pae: #121212; --pt: #3b3832; --pmention: #3b3832; --ptitre: "Space Grotesk", Montserrat, sans-serif; }
+.pub--departs.pub--section { --pf: #f1ebdf; }
+.pub--galerie { --pc: #1f2b55; --pe: #fff; --pg: #c9cde0; --pa: #f6f1ea; --pae: #1f2b55; --pt: #47558a; --pmention: #75706a; --ptitre: "Cormorant Garamond", Georgia, serif; }
+.pub--galerie.pub--section { --pf: #f6f1ea; }
+.pub--galerie .pub-texte h3, .pub--galerie .pub-cadre b { font-weight: 600 !important; font-size: clamp(1.6rem, 2.8vw, 2.3rem) !important; }
+.pub--dormir  { --pc: #141a2e; --pe: #efe8da; --pg: rgba(239,232,218,.72); --pa: #c9a24a; --pae: #141a2e; --pt: #3a4366; --pmention: #8a7f66; --ptitre: "Cormorant Garamond", Georgia, serif; }
+.pub--dormir.pub--section { --pf: #f4efe6; }
+.pub--dormir .pub-texte h3, .pub--dormir .pub-cadre b { font-weight: 600 !important; font-size: clamp(1.6rem, 2.8vw, 2.3rem) !important; }
+.pub--manger  { --pc: #0b3d2c; --pe: #fff; --pg: rgba(255,255,255,.72); --pa: #ffd166; --pae: #0b3d2c; --pt: #2c6b54; --pmention: #4b5550; --ptitre: "Playfair Display", Georgia, serif; }
+.pub--manger.pub--section { --pf: #f7f6f1; }
+.pub--sport   { --pc: #0e1116; --pe: #fff; --pg: #9aa3ad; --pa: #c6f432; --pae: #0e1116; --pt: #2a3039; --pmention: #9aa3ad; --ptitre: "Barlow Condensed", "Arial Narrow", Arial, sans-serif; }
+.pub--sport .pub-texte h3, .pub--sport .pub-cadre b { text-transform: uppercase !important; font-weight: 800 !important; letter-spacing: .01em !important; font-size: clamp(1.7rem, 3vw, 2.5rem) !important; }
+.pub--sport.pub--section { --pf: #0e1116; }
+.pub--sport.pub--clair { --pc: #fff; --pe: #0e1116; --pg: #4d5560; --pt: #c9cdd2; --pmention: #4d5560; --pae: #0e1116; }
+.pub--sport.pub--clair.pub--section { --pf: #eef0e8; }
+
+/* Bannière principale placée dans le contenu des pages Organisez */
+.nt-pub, .dp-pub, .gl-pub { margin: clamp(1.8rem, 4vw, 2.8rem) 0; }
