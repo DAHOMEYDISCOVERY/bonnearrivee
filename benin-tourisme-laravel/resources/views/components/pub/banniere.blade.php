@@ -36,12 +36,8 @@
             @endif
         @else
             <div class="pub-libre">
-                <div class="pub-cadre" aria-hidden="true"><span class="pub-coin a"></span><span class="pub-coin b"></span><span class="pub-coin c"></span><span class="pub-coin d"></span><b>Votre marque ici</b><small>{{ $format === 'large' ? 'Visuel paysage · 1600 × 900 px' : 'Visuel · 1200 × 900 px' }}</small></div>
-                <div class="pub-texte">
-                    <h3>Cet emplacement est à réserver</h3>
-                    <p class="pub-desc">Présentez votre marque aux voyageurs qui préparent leur séjour{{ $page ? ' sur la page « '.$page.' »' : '' }}. Diffusion à la période de votre choix, visuel et lien vers votre site.</p>
-                    <a class="pub-btn" href="/sejourner/toutes-les-infos-pratiques/nous-contacter">Réserver cet espace <span aria-hidden="true">→</span></a>
-                </div>
+                <div class="pub-cadre" aria-hidden="true"><span class="pub-coin a"></span><span class="pub-coin b"></span><span class="pub-coin c"></span><span class="pub-coin d"></span><b>Votre marque ici</b><small>{{ $format === 'large' ? 'Bannière pleine largeur · visuel 1920 × 600 px' : 'Bannière pleine largeur · visuel 1920 × 400 px' }}</small></div>
+                <a class="pub-btn" href="/sejourner/toutes-les-infos-pratiques/nous-contacter" aria-label="Réserver cet espace publicitaire{{ $page ? ' sur la page '.$page : '' }}">Réserver cet espace <span aria-hidden="true">→</span></a>
             </div>
         @endif
     </div>

@@ -804,7 +804,7 @@
     </tbody>
   </table></div>
 
-  <h2>Organisez : Se dépenser — 7 visuels</h2>
+  <h2>Organisez : Se dépenser — 13 visuels</h2>
   <p>Photos du carnet d’adresses <a href="/sejourner/se-depenser">Se dépenser</a>. Les autres photos de cette page figurent dans la photothèque ci-dessus.</p>
   <div class="wrap"><table>
     <thead><tr><th>Visuel</th><th>Sujet</th><th>Auteur</th><th>Licence</th><th>Source</th></tr></thead>
@@ -857,6 +857,48 @@
       <td>Abdoul-Azize BOUKARY</td>
       <td><span class="lic">CC BY-SA 4.0</span></td>
       <td><a href="https://commons.wikimedia.org/wiki/File:Vue_panoramique_de_la_cha%C3%AEne_de_Atacora.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/marathon-arrivee.webp" alt="Arrivée du Lagos City Marathon 2026 (fiche Marathon Be the Best)" loading="lazy"></td>
+      <td><strong>Arrivée du Lagos City Marathon 2026 (fiche Marathon Be the Best)</strong><br><span class="file">File:Access Bank Lagos City Marathon 2026.jpg</span></td>
+      <td>Avi Salam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Access_Bank_Lagos_City_Marathon_2026.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/coureurs-boulevard.webp" alt="Coureurs sur un boulevard (fiche Semi-marathon de Cotonou)" loading="lazy"></td>
+      <td><strong>Coureurs sur un boulevard (fiche Semi-marathon de Cotonou)</strong><br><span class="file">File:The front runners (11487247013).jpg</span></td>
+      <td>Bosc d’Anjou</td>
+      <td><span class="lic">CC BY 2.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:The_front_runners_(11487247013).jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/padel-terrain.webp" alt="Terrains de padel couverts" loading="lazy"></td>
+      <td><strong>Terrains de padel couverts</strong><br><span class="file">File:Padel court.jpg</span></td>
+      <td>Samson Ssemakadde</td>
+      <td><span class="lic">CC0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Padel_court.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/pickleball-terrains.webp" alt="Terrains de pickleball" loading="lazy"></td>
+      <td><strong>Terrains de pickleball</strong><br><span class="file">File:Harry B. Anderson Tennis Center - Pickleball Courts 4-6.jpg</span></td>
+      <td>GA Kevin</td>
+      <td><span class="lic">CC0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_4-6.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/golf-ouidah.webp" alt="Ouidah Golf Club" loading="lazy"></td>
+      <td><strong>Ouidah Golf Club</strong><br><span class="file">File:Ouidah Golf Club - 2.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Ouidah_Golf_Club_-_2.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/golf-palmiers.webp" alt="Ouidah Golf Club, vue depuis la route (fiche Golf du Benin Marina Hotel)" loading="lazy"></td>
+      <td><strong>Ouidah Golf Club, vue depuis la route (fiche Golf du Benin Marina Hotel)</strong><br><span class="file">File:Ouidah Golf Club - 1.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Ouidah_Golf_Club_-_1.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
     </tr>
     </tbody>
   </table></div>

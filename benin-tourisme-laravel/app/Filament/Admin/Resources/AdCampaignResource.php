@@ -46,7 +46,7 @@ class AdCampaignResource extends Resource
                     ->image()->imageEditor()
                     ->disk('public')->directory('campagnes')
                     ->required()
-                    ->helperText('Format paysage large recommandé, au moins 1600 × 900 px.')
+                    ->helperText('Bannières des pages Organisez : visuel pleine largeur, idéalement 1920 × 600 px (rognage centré). Carrousels : au moins 1600 × 900 px.')
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('image_alt')
                     ->label("Texte alternatif de l'image")

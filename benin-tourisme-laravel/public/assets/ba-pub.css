@@ -24,13 +24,17 @@
 .pub-mention em { font-style: normal; letter-spacing: .1em; order: 2; }
 
 /* Carte annonce : visuel + panneau uni */
-.pub-annonce, .pub-libre {
-    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    background: var(--pc); color: var(--pe); border-radius: 6px; overflow: hidden; min-height: 260px;
+.pub-annonce {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "visuel visuel" "texte texte";
+    background: var(--pc); color: var(--pe); border-radius: 6px; overflow: hidden;
     box-shadow: 0 24px 50px -34px rgba(0,0,0,.55);
 }
 .pub-annonce[hidden] { display: none; }
-.pub-visuel { margin: 0; position: relative; min-height: 240px; background: var(--pt); }
+.pub-visuel { grid-area: visuel; margin: 0; position: relative; aspect-ratio: 16 / 5; background: var(--pt); }
+.pub--compact .pub-visuel { aspect-ratio: 24 / 5; }
+.pub-annonce .pub-texte { grid-area: texte; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .3rem 2rem; padding: clamp(1.1rem, 2.5vw, 1.6rem) clamp(1.2rem, 3vw, 2rem); }
+.pub-annonce .pub-texte > * { grid-column: 1; }
+.pub-annonce .pub-btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; }
 .pub-visuel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .pub-texte { padding: clamp(1.5rem, 3.5vw, 2.6rem); display: flex; flex-direction: column; justify-content: center; gap: .7rem; }
 .pub-annonceur { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--pa); }
@@ -48,9 +52,16 @@
 .pub-nav button { appearance: none; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor; background: transparent; color: inherit; font: 700 1rem Arial, sans-serif; opacity: .7; }
 .pub-nav button:hover { opacity: 1; }
 
-/* Emplacement libre : cadre de mise en page avec repères de coupe */
+/* Emplacement libre : bannière pleine largeur avec repères de coupe, bouton dessous */
+.pub-libre {
+    display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+    background: var(--pc); color: var(--pe); border-radius: 6px; padding: clamp(1rem, 2.5vw, 1.5rem);
+    box-shadow: 0 24px 50px -34px rgba(0,0,0,.55);
+}
+.pub-libre .pub-cadre { align-self: stretch; margin: 0; }
+.pub-libre .pub-btn { align-self: center; margin-top: 0; }
 .pub-cadre {
-    position: relative; margin: 1.1rem; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
+    position: relative; margin: 1.1rem; min-height: clamp(200px, 24vw, 300px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
     border: 1px dashed var(--pt); border-radius: 4px; text-align: center; padding: 1.5rem;
 }
 .pub-cadre b { font-family: var(--ptitre); font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1; color: var(--pe); letter-spacing: -.02em; }
@@ -62,14 +73,14 @@
 .pub-coin.d { bottom: -1px; right: -1px; border-bottom-width: 3px; border-right-width: 3px; }
 
 /* Format compact (bannière au milieu d'une liste) */
-.pub--compact .pub-annonce, .pub--compact .pub-libre { min-height: 180px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
-.pub--compact .pub-cadre { min-height: 150px; }
-.pub--compact .pub-visuel { min-height: 170px; }
+.pub--compact .pub-cadre { min-height: 170px; }
 
 @media (max-width: 760px) {
-    .pub-annonce, .pub-libre, .pub--compact .pub-annonce, .pub--compact .pub-libre { grid-template-columns: 1fr; }
-    .pub-visuel { min-height: 0; aspect-ratio: 16 / 9; }
-    .pub-cadre { min-height: 160px; }
+    .pub-visuel, .pub--compact .pub-visuel { aspect-ratio: 16 / 7; }
+    .pub-annonce .pub-texte { grid-template-columns: 1fr; }
+    .pub-annonce .pub-btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .4rem; }
+    .pub-cadre { min-height: 170px; }
+    .pub-libre .pub-btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .pub-btn { transition: none; } }
 
