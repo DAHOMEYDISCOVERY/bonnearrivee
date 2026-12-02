@@ -120,6 +120,77 @@
 .sp-act .sp-btn:hover { background: var(--brique); color: var(--blanc) !important; }
 .sp-vide { margin: 0 0 3rem; padding: 1.4rem; border-radius: 8px; background: var(--blanc); font-weight: 600; text-align: center; }
 
+/* ===== Salles de sport : annuaire hôtels / clubs ===== */
+.sp-fit-une { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); background: var(--noir); color: var(--blanc); border-radius: 12px; overflow: hidden; margin-bottom: 1.4rem; }
+.sp-fit-une figure { margin: 0; min-height: 300px; position: relative; }
+.sp-fit-une img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sp-fit-une-t { padding: clamp(1.6rem, 3.5vw, 2.6rem); display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
+.sp-fit-une-t p { margin: 0; color: #c8cdd3; line-height: 1.7; font-size: 1.02rem; }
+.sp-fit-cpt { display: flex; gap: 3px; background: var(--trait); border-radius: 8px; overflow: hidden; align-self: flex-start; }
+.sp-fit-cpt li { margin: 0; padding: .75rem 1.1rem; background: var(--noir2); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gris); display: flex; align-items: baseline; gap: .55rem; }
+.sp-fit-cpt b { font-family: var(--cond); font-weight: 800; font-size: 2.2rem; line-height: 1; color: var(--lime); letter-spacing: 0; }
+.sp-fit-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; align-items: start; }
+.sp-fit-col { background: var(--blanc); border-radius: 12px; padding: clamp(1.3rem, 2.8vw, 1.9rem); box-shadow: 0 22px 40px -32px rgba(14,17,22,.45); }
+.sp-fit-hotel { background: var(--noir); color: var(--blanc); }
+.sp .sp-fit-h { margin: 0 !important; font-family: var(--cond) !important; font-weight: 800 !important; text-transform: uppercase !important; font-size: 1.7rem !important; line-height: 1 !important; color: inherit !important; }
+.sp-fit-n { margin: .5rem 0 1.1rem; font-size: .9rem; line-height: 1.55; color: var(--gris2); }
+.sp-fit-hotel .sp-fit-n { color: var(--gris); }
+.sp-fit-col ol { display: grid; gap: 3px; background: var(--clair); border-radius: 8px; overflow: hidden; }
+.sp-fit-hotel ol { background: var(--trait); }
+.sp-salle { margin: 0; display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 1rem; align-items: start; padding: .9rem; background: var(--blanc); }
+.sp-salle-p { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--noir); }
+.sp-salle-p img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.sp-salle:hover .sp-salle-p img { transform: scale(1.06); }
+.sp-salle-mono { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; background: var(--brique); color: var(--blanc); }
+.sp-fit-hotel .sp-salle-mono { background: var(--trait); }
+.sp-salle-mono b { font-family: var(--cond); font-weight: 800; font-size: 2rem; line-height: 1; letter-spacing: .02em; }
+.sp-salle-mono i { display: block; width: 1.4rem; height: 1.4rem; opacity: .8; }
+.sp-fit-hotel .sp-salle { background: var(--noir2); }
+.sp-salle[hidden] { display: none; }
+.sp-salle-n { position: absolute; left: .4rem; top: .4rem; padding: .15rem .4rem; border-radius: 4px; background: var(--blanc); font-family: var(--cond); font-weight: 800; font-size: .95rem; line-height: 1; color: var(--noir); }
+.sp-fit-hotel .sp-salle-n { background: var(--lime); color: var(--noir); }
+.sp .sp-salle h4 { margin: 0 0 .2rem !important; font-family: var(--cond) !important; font-weight: 800 !important; text-transform: uppercase !important; font-size: 1.25rem !important; line-height: 1.05 !important; color: var(--noir) !important; letter-spacing: 0 !important; }
+.sp-fit-hotel .sp-salle h4 { color: var(--blanc) !important; }
+.sp-salle .sp-lieu { font-size: .68rem; }
+.sp-fit-hotel .sp-lieu { color: var(--lime); }
+.sp-salle .sp-txt { font-size: .9rem; margin-top: .35rem; }
+.sp-fit-hotel .sp-txt { color: #c8cdd3; }
+.sp-salle .sp-tags { margin-top: .55rem !important; }
+.sp-fit-hotel .sp-tags li { background: var(--trait); color: var(--blanc); }
+.sp-salle-a { display: flex; flex-direction: column; gap: .35rem; align-items: flex-end; }
+.sp-salle-a a { font-size: .78rem; font-weight: 700; color: var(--noir) !important; white-space: nowrap; padding: .3rem .65rem; border-radius: 999px; background: var(--clair); }
+.sp-salle-a a:hover { background: var(--lime); }
+.sp-fit-hotel .sp-salle-a a { background: var(--trait); color: var(--blanc) !important; }
+.sp-fit-hotel .sp-salle-a a:hover { background: var(--lime); color: var(--noir) !important; }
+
+/* ===== Le championnat ===== */
+.sp-ligue { background: var(--blanc); padding: 0 0 clamp(3rem, 6vw, 4.5rem); }
+.sp-ligue-bandeau { margin: 0; height: clamp(200px, 26vw, 340px); overflow: hidden; background: var(--noir); }
+.sp-ligue-bandeau img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sp-ligue-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: end; margin: calc(-1 * clamp(3rem, 6vw, 4.5rem)) 0 2rem; position: relative; }
+.sp-ligue-tete > div:first-child { background: var(--noir); color: var(--blanc); border-radius: 12px; padding: clamp(1.5rem, 3vw, 2.2rem); }
+.sp .sp-ligue-tete h2 { margin: .4rem 0 .7rem !important; font-family: var(--cond) !important; font-weight: 800 !important; font-style: italic; text-transform: uppercase !important; font-size: clamp(2.2rem, 4.6vw, 3.4rem) !important; line-height: .92 !important; color: var(--blanc) !important; }
+.sp-ligue-tete p { margin: 0; color: #c8cdd3; line-height: 1.65; }
+.sp-ligue-faits { margin: 0; display: grid; grid-template-columns: .7fr 1fr 1fr; gap: 3px; background: var(--noir); border-radius: 10px; overflow: hidden; }
+.sp-ligue-faits > div { background: var(--clair); padding: 1rem 1.1rem; }
+.sp-ligue-faits > div:first-child { background: var(--lime); }
+.sp-ligue-faits dt { font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gris2); }
+.sp-ligue-faits dd { margin: .3rem 0 0; font-family: var(--cond); font-weight: 800; font-size: 1.45rem; line-height: 1.02; text-transform: uppercase; color: var(--noir); }
+.sp-ligue-faits > div:first-child dd { font-size: 3rem; line-height: .9; }
+.sp-ligue-faits small { display: block; margin-top: .3rem; font-size: .78rem; color: var(--gris2); line-height: 1.4; }
+.sp-clubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 3px; background: var(--clair); border-radius: 10px; overflow: hidden; }
+.sp-clubs li { margin: 0; position: relative; display: grid; grid-template-columns: 2.7rem minmax(0, 1fr); grid-template-rows: auto auto; column-gap: .8rem; align-items: center; padding: .9rem 1rem; background: var(--blanc); transition: background .2s; }
+.sp-clubs li:hover { background: #f7f8f3; }
+.sp-blason { grid-row: 1 / -1; display: flex; align-items: center; justify-content: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--noir); color: var(--lime); font-family: var(--cond); font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; }
+.sp-clubs b { font-family: var(--cond); font-weight: 800; font-size: 1.15rem; line-height: 1.05; text-transform: uppercase; color: var(--noir); }
+.sp-clubs em { font-style: normal; font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brique); }
+.sp-clubs li.est-champion { background: var(--noir); }
+.sp-clubs li.est-champion b { color: var(--blanc); }
+.sp-clubs li.est-champion em { color: var(--gris); }
+.sp-clubs li.est-champion .sp-blason { background: var(--lime); color: var(--noir); }
+.sp-clubs li i { grid-column: 2; justify-self: start; margin-top: .35rem; font-style: normal; font-size: .6rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: .2rem .45rem; border-radius: 4px; background: var(--lime); color: var(--noir); }
+.sp-ligue-n { margin: 1.1rem 0 0; font-weight: 600; color: var(--gris2); }
+
 /* Apparition */
 .sp.anim [data-fiche] { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
 .sp.anim [data-fiche].on { opacity: 1; transform: none; }
@@ -164,6 +235,9 @@
 
 @media (max-width: 900px) {
     .sp-tete { grid-template-columns: 1fr; align-items: start; }
+    .sp-fit-une, .sp-fit-cols, .sp-ligue-tete { grid-template-columns: 1fr; }
+    .sp-fit-une figure { min-height: 220px; }
+    .sp-ligue-tete { margin-top: -2.5rem; }
     .sp-conseils-g { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
@@ -175,6 +249,9 @@
     .sp-agenda-l li { grid-template-columns: 1fr; gap: .3rem; }
     .sp-agenda-l em { justify-self: start; }
     .sp-score dd { font-size: 2.4rem; }
+    .sp-ligue-faits { grid-template-columns: 1fr; }
+    .sp-salle { grid-template-columns: 96px minmax(0, 1fr); }
+    .sp-salle-a { grid-column: 2; flex-direction: row; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
     .sp-fiche, .sp-photo img, .sp.anim [data-fiche] { transition: none; }

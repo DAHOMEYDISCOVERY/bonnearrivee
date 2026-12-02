@@ -17,6 +17,8 @@
         'moto' => '<circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17l4-6h5l4 6"/><path d="M13 6h3l2.5 5"/><path d="M8 11h4"/>',
         'bus' => '<rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 3v8M16 3v8"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><path d="M6 18v3M18 18v3"/>',
         'pirogue' => '<path d="M2 14c3 3 17 3 20 0"/><path d="M12 3v11"/><path d="M12 4l6 7h-6"/><path d="M2 20c2.5-1.5 4.5-1.5 7 0s4.5 1.5 7 0 4.5-1.5 6 0"/>',
+        'gant' => '<path d="M7 10V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v5a5 5 0 0 1-5 5H9a3 3 0 0 1-3-3v-1.5"/><path d="M7 10H5.5A1.5 1.5 0 0 0 4 11.5v1A1.5 1.5 0 0 0 5.5 14H7"/><path d="M8 17v4h8v-4"/><path d="M11 3v5h7"/>',
+        'haltere' => '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
         'course' => '<circle cx="14.5" cy="4" r="2"/><path d="M7 21l3.5-6 3 2.5V21"/><path d="M5 11.5l3.5-3.5 4.5.5 2.5 4h3.5"/><path d="M10.5 15l2.5-6.5"/>',
         'velo' => '<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5L9 9h6.5l3 7.5"/><path d="M9 9l3.5 7.5H5.5"/><path d="M14 5.5h3l-1.5 3.5"/>',
         'ballon' => '<circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/><path d="M12 3v4.5M16 10.4l4.3-1.5M14.5 15l2.6 3.8M9.5 15l-2.6 3.8M8 10.4L3.7 8.9"/>',

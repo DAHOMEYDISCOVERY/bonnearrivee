@@ -818,7 +818,7 @@
     </tbody>
   </table></div>
 
-  <h2>Organisez : Se dépenser — 13 visuels</h2>
+  <h2>Organisez : Se dépenser — 24 visuels</h2>
   <p>Photos du carnet d’adresses <a href="/sejourner/se-depenser">Se dépenser</a>. Les autres photos de cette page figurent dans la photothèque ci-dessus.</p>
   <div class="wrap"><table>
     <thead><tr><th>Visuel</th><th>Sujet</th><th>Auteur</th><th>Licence</th><th>Source</th></tr></thead>
@@ -829,13 +829,6 @@
       <td>Prudencio Bohoso</td>
       <td><span class="lic">CC BY-SA 4.0</span></td>
       <td><a href="https://commons.wikimedia.org/wiki/File:Stade_de_l%27amiti%C3%A9_de_Kouhounou_vue_de_loin_(Cotonou).jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
-    </tr>
-    <tr>
-      <td class="thumb"><img src="/assets/img/organisez/velos-stade.webp" alt="Vélos au stade de l’Amitié de Kouhounou, Cotonou (fiche et carte du menu)" loading="lazy"></td>
-      <td><strong>Vélos au stade de l’Amitié de Kouhounou, Cotonou (fiche et carte du menu)</strong><br><span class="file">File:Vélos au stade de l'amitié de Kouhounoun à Cotonou au Bénin.jpg</span></td>
-      <td>Fawaz.tairou</td>
-      <td><span class="lic">CC BY-SA 4.0</span></td>
-      <td><a href="https://commons.wikimedia.org/wiki/File:V%C3%A9los_au_stade_de_l%27amiti%C3%A9_de_Kouhounoun_%C3%A0_Cotonou_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
     </tr>
     <tr>
       <td class="thumb"><img src="/assets/img/organisez/foot-amical.webp" alt="Match de football amical" loading="lazy"></td>
@@ -873,34 +866,6 @@
       <td><a href="https://commons.wikimedia.org/wiki/File:Vue_panoramique_de_la_cha%C3%AEne_de_Atacora.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
     </tr>
     <tr>
-      <td class="thumb"><img src="/assets/img/organisez/marathon-arrivee.webp" alt="Arrivée du Lagos City Marathon 2026 (fiche Marathon Be the Best)" loading="lazy"></td>
-      <td><strong>Arrivée du Lagos City Marathon 2026 (fiche Marathon Be the Best)</strong><br><span class="file">File:Access Bank Lagos City Marathon 2026.jpg</span></td>
-      <td>Avi Salam</td>
-      <td><span class="lic">CC BY-SA 4.0</span></td>
-      <td><a href="https://commons.wikimedia.org/wiki/File:Access_Bank_Lagos_City_Marathon_2026.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
-    </tr>
-    <tr>
-      <td class="thumb"><img src="/assets/img/organisez/coureurs-boulevard.webp" alt="Coureurs sur un boulevard (fiche Semi-marathon de Cotonou)" loading="lazy"></td>
-      <td><strong>Coureurs sur un boulevard (fiche Semi-marathon de Cotonou)</strong><br><span class="file">File:The front runners (11487247013).jpg</span></td>
-      <td>Bosc d’Anjou</td>
-      <td><span class="lic">CC BY 2.0</span></td>
-      <td><a href="https://commons.wikimedia.org/wiki/File:The_front_runners_(11487247013).jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
-    </tr>
-    <tr>
-      <td class="thumb"><img src="/assets/img/organisez/padel-terrain.webp" alt="Terrains de padel couverts" loading="lazy"></td>
-      <td><strong>Terrains de padel couverts</strong><br><span class="file">File:Padel court.jpg</span></td>
-      <td>Samson Ssemakadde</td>
-      <td><span class="lic">CC0</span></td>
-      <td><a href="https://commons.wikimedia.org/wiki/File:Padel_court.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
-    </tr>
-    <tr>
-      <td class="thumb"><img src="/assets/img/organisez/pickleball-terrains.webp" alt="Terrains de pickleball" loading="lazy"></td>
-      <td><strong>Terrains de pickleball</strong><br><span class="file">File:Harry B. Anderson Tennis Center - Pickleball Courts 4-6.jpg</span></td>
-      <td>GA Kevin</td>
-      <td><span class="lic">CC0</span></td>
-      <td><a href="https://commons.wikimedia.org/wiki/File:Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_4-6.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
-    </tr>
-    <tr>
       <td class="thumb"><img src="/assets/img/organisez/golf-ouidah.webp" alt="Ouidah Golf Club" loading="lazy"></td>
       <td><strong>Ouidah Golf Club</strong><br><span class="file">File:Ouidah Golf Club - 2.jpg</span></td>
       <td>Fawaz.tairou</td>
@@ -908,11 +873,123 @@
       <td><a href="https://commons.wikimedia.org/wiki/File:Ouidah_Golf_Club_-_2.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
     </tr>
     <tr>
-      <td class="thumb"><img src="/assets/img/organisez/golf-palmiers.webp" alt="Ouidah Golf Club, vue depuis la route (fiche Golf du Benin Marina Hotel)" loading="lazy"></td>
-      <td><strong>Ouidah Golf Club, vue depuis la route (fiche Golf du Benin Marina Hotel)</strong><br><span class="file">File:Ouidah Golf Club - 1.jpg</span></td>
+      <td class="thumb"><img src="/assets/img/organisez/stade-charles-de-gaulle.webp" alt="Échauffement des joueurs au stade Charles-de-Gaulle, Porto-Novo" loading="lazy"></td>
+      <td><strong>Échauffement des joueurs au stade Charles-de-Gaulle, Porto-Novo</strong><br><span class="file">File:Echauffement collectif des joueurs au Stade Charles de Daules Porto-Novo.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Echauffement_collectif_des_joueurs_au_Stade_Charles_de_Daules_Porto-Novo.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/tour-peloton.webp" alt="Grand Prix des Amazones, Tour cycliste du Bénin 2026 (fiche et carte du menu)" loading="lazy"></td>
+      <td><strong>Grand Prix des Amazones, Tour cycliste du Bénin 2026 (fiche et carte du menu)</strong><br><span class="file">File:Grand prix des Amazones - Tour cycliste du Bénin 2026 242.jpg</span></td>
       <td>Fawaz.tairou</td>
       <td><span class="lic">CC BY 4.0</span></td>
-      <td><a href="https://commons.wikimedia.org/wiki/File:Ouidah_Golf_Club_-_1.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Grand_prix_des_Amazones_-_Tour_cycliste_du_B%C3%A9nin_2026_242.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/bouche-du-roy.webp" alt="Barque à la Bouche du Roy sur le fleuve Mono, Grand-Popo" loading="lazy"></td>
+      <td><strong>Barque à la Bouche du Roy sur le fleuve Mono, Grand-Popo</strong><br><span class="file">File:Barque motorisée à la bouche du Roy sur le fleuve Mono.jpg</span></td>
+      <td>Minyimin</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Barque_motoris%C3%A9e_%C3%A0_la_bouche_du_Roy_sur_le_fleuve_Mono.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/cheval-plage.webp" alt="Cavalier sur une plage de Cotonou" loading="lazy"></td>
+      <td><strong>Cavalier sur une plage de Cotonou</strong><br><span class="file">File:Le cheval du jeune homme.jpg</span></td>
+      <td>Oloudare king</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Le_cheval_du_jeune_homme.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/golf-ouidah-parcours.webp" alt="Ouidah Golf Club (fiche Golf du Benin Marina Hotel)" loading="lazy"></td>
+      <td><strong>Ouidah Golf Club (fiche Golf du Benin Marina Hotel)</strong><br><span class="file">File:Ouidah Golf Club - 3.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Ouidah_Golf_Club_-_3.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/badminton-palais-sports.webp" alt="Badminton féminin au Palais des sports du stade Général Mathieu Kérékou" loading="lazy"></td>
+      <td><strong>Badminton féminin au Palais des sports du stade Général Mathieu Kérékou</strong><br><span class="file">File:Badminton féminin au palais du sport de Général Mathieu KEREKOU.jpg</span></td>
+      <td>Joelflorentinpereira</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Badminton_f%C3%A9minin_au_palais_du_sport_de_G%C3%A9n%C3%A9ral_Mathieu_KEREKOU.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/badminton-air.webp" alt="Double de badminton à Cotonou (fiches AirBadminton et pickleball)" loading="lazy"></td>
+      <td><strong>Double de badminton à Cotonou (fiches AirBadminton et pickleball)</strong><br><span class="file">File:Le jeu de double au badminton.jpg</span></td>
+      <td>Joelflorentinpereira</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Le_jeu_de_double_au_badminton.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/taekwondo-cotonou.webp" alt="Lancement de saison de la Fédération béninoise de taekwondo" loading="lazy"></td>
+      <td><strong>Lancement de saison de la Fédération béninoise de taekwondo</strong><br><span class="file">File:Lancement saison TAEKWONDO Cotonou Bénin.jpg</span></td>
+      <td>Mah3110</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Lancement_saison_TAEKWONDO_Cotonou_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/handball-cotonou.webp" alt="Match de handball à Cotonou" loading="lazy"></td>
+      <td><strong>Match de handball à Cotonou</strong><br><span class="file">File:Cotonou Confrontation handball.jpg</span></td>
+      <td>Homo Anchorus</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Cotonou_Confrontation_handball.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/fit-sofitel.webp" alt="Sofitel Cotonou Marina Hotel & Spa" loading="lazy"></td>
+      <td><strong>Sofitel Cotonou Marina Hotel & Spa</strong><br><span class="file">Photo officielle de l’établissement</span></td>
+      <td>Sofitel Cotonou Marina Hotel & Spa</td>
+      <td><span class="lic">Avec autorisation</span></td>
+      <td><a href="https://all.accor.com/hotel/B845/index.fr.shtml" target="_blank" rel="noopener noreferrer">Site officiel</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/fit-novotel.webp" alt="Novotel Cotonou Orisha" loading="lazy"></td>
+      <td><strong>Novotel Cotonou Orisha</strong><br><span class="file">Photo officielle de l’établissement</span></td>
+      <td>Novotel Cotonou Orisha</td>
+      <td><span class="lic">Avec autorisation</span></td>
+      <td><a href="https://all.accor.com/hotel/1826/index.fr.shtml" target="_blank" rel="noopener noreferrer">Site officiel</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/fit-azalai.webp" alt="Azalaï Hôtel Cotonou" loading="lazy"></td>
+      <td><strong>Azalaï Hôtel Cotonou</strong><br><span class="file">Photo officielle de l’établissement</span></td>
+      <td>Azalaï Hôtel Cotonou</td>
+      <td><span class="lic">Avec autorisation</span></td>
+      <td><a href="https://www.azalai.com/azalai-hotel-cotonou" target="_blank" rel="noopener noreferrer">Site officiel</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/fit-golden-tulip.webp" alt="Golden Tulip Le Diplomate Cotonou" loading="lazy"></td>
+      <td><strong>Golden Tulip Le Diplomate Cotonou</strong><br><span class="file">Photo officielle de l’établissement</span></td>
+      <td>Golden Tulip Le Diplomate Cotonou</td>
+      <td><span class="lic">Avec autorisation</span></td>
+      <td><a href="https://diplomate-cotonou.goldentulip.com/" target="_blank" rel="noopener noreferrer">Site officiel</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/fit-benin-royal.webp" alt="Benin Royal Hotel" loading="lazy"></td>
+      <td><strong>Benin Royal Hotel</strong><br><span class="file">Photo officielle de l’établissement</span></td>
+      <td>Benin Royal Hotel</td>
+      <td><span class="lic">Avec autorisation</span></td>
+      <td><a href="https://www.beninroyalhotel.com/" target="_blank" rel="noopener noreferrer">Site officiel</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/fit-chez-gero.webp" alt="Chez Géro, Fidjrossè" loading="lazy"></td>
+      <td><strong>Chez Géro, Fidjrossè</strong><br><span class="file">Photo officielle de l’établissement</span></td>
+      <td>Chez Géro, Fidjrossè</td>
+      <td><span class="lic">Avec autorisation</span></td>
+      <td><a href="https://chezgero.com/salle-de-sport" target="_blank" rel="noopener noreferrer">Site officiel</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/fit-flex.webp" alt="Flex Fitness" loading="lazy"></td>
+      <td><strong>Flex Fitness</strong><br><span class="file">Photo officielle de l’établissement</span></td>
+      <td>Flex Fitness</td>
+      <td><span class="lic">Avec autorisation</span></td>
+      <td><a href="https://www.facebook.com/flexfitnessfidjrosse" target="_blank" rel="noopener noreferrer">Site officiel</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/organisez/fit-lucodette.webp" alt="Lucodette Gym Club" loading="lazy"></td>
+      <td><strong>Lucodette Gym Club</strong><br><span class="file">Photo officielle de l’établissement</span></td>
+      <td>Lucodette Gym Club</td>
+      <td><span class="lic">Avec autorisation</span></td>
+      <td><a href="https://lucodettegym.com/" target="_blank" rel="noopener noreferrer">Site officiel</a></td>
     </tr>
     </tbody>
   </table></div>

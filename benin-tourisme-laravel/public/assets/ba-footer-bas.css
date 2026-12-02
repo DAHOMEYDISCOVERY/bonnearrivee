@@ -1,0 +1,22 @@
+/* Barre du bas du pied de page : liens légaux + crédit de réalisation. Aplat uni. */
+.site-footer .footer-bas { background: #00573a; color: rgba(255,255,255,.72); font-family: Montserrat, Helvetica, Arial, sans-serif; }
+.site-footer .footer-bas-in {
+    max-width: 1240px; margin: 0 auto; padding: 1.05rem clamp(1.25rem, 4vw, 2.5rem);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 2.2rem;
+    min-height: 64px;
+}
+.site-footer .footer-bas-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 2rem; list-style: none; margin: 0; padding: 0; }
+.site-footer .footer-bas-liens li { margin: 0; padding: 0; }
+.site-footer .footer-bas-liens li::before { display: none !important; }
+.site-footer .footer-bas a { color: rgba(255,255,255,.72) !important; text-decoration: none !important; font-size: .92rem; font-weight: 500; letter-spacing: .005em; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color .2s; }
+.site-footer .footer-bas a:hover, .site-footer .footer-bas a:focus-visible { color: #fff !important; text-decoration: underline !important; }
+.site-footer .footer-bas a:focus-visible { outline: 2px solid #fcd116; outline-offset: 3px; border-radius: 2px; }
+.site-footer .footer-bas-credit { margin: 0; font-size: .92rem; font-weight: 500; color: rgba(255,255,255,.72); }
+.site-footer .footer-bas-credit strong, .site-footer .footer-bas-credit a { color: #fff !important; font-weight: 700; }
+@media (min-width: 900px) {
+    .site-footer .footer-bas-credit { padding-left: 2.2rem; position: relative; }
+    .site-footer .footer-bas-credit::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 1.1em; transform: translateY(-50%); background: rgba(255,255,255,.28); }
+}
+@media (max-width: 899px) {
+    .site-footer .footer-bas-in { flex-direction: column; padding-bottom: 5.5rem; } /* place pour les boutons flottants */
+}

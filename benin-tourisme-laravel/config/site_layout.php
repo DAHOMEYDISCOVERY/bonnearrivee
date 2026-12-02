@@ -252,5 +252,14 @@ Cotonou — Bénin',
                 'title' => 'Mentions légales',
             ],
         ],
+        // Barre du bas : liens légaux (retirés de la colonne de boutons s'ils y figurent)
+        'legal' => [
+            ['label' => 'Mentions légales', 'url' => '/mentions-legales'],
+        ],
+        'credit' => [
+            'prefix' => 'Site web réalisé par',
+            'label' => 'Wanilo Studio',
+            'url' => null, // renseigner l'adresse du site de Wanilo Studio pour en faire un lien
+        ],
     ],
 ];

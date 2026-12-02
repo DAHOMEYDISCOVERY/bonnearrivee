@@ -7,7 +7,14 @@
       back-office (page « En-tête et pied de page ») si elle existe, sinon les
       valeurs par défaut de config/site_layout.php.
 --}}
-@php($__footer = \App\Support\SiteLayout::footer())
+@php
+    $__footer = \App\Support\SiteLayout::footer();
+    $__legal = $__footer['legal'] ?? (array) config('site_layout.footer.legal', []);
+    $__credit = $__footer['credit'] ?? (array) config('site_layout.footer.credit', []);
+    $__legalUrls = array_map(fn ($l) => rtrim((string) ($l['url'] ?? ''), '/'), $__legal);
+    // Les liens légaux passent dans la barre du bas : on les retire de la colonne de boutons.
+    $__buttons = array_values(array_filter($__footer['buttons'] ?? [], fn ($b) => ! in_array(rtrim((string) ($b['url'] ?? ''), '/'), $__legalUrls, true)));
+@endphp
 <footer role="contentinfo" class="site-footer">
         <div class="woody_footer grid-x">
     <div class="brand-block align-middle align-center grid-y small-12 medium-6 large-3 padd-all-md">
@@ -50,7 +57,7 @@
     </div>
 
     <div class="buttons-block bg-primary small-12 large-3 padd-all-lg flex-container flex-dir-column align-center align-middle">
-@foreach ($__footer['buttons'] ?? [] as $__button)
+@foreach ($__buttons as $__button)
                                     <a class="button primary" href="{{ $__button['url'] }}" title="{{ $__button['title'] ?? $__button['label'] }}" target="_self">
                     {{ $__button['label'] }}
                 </a>
@@ -61,4 +68,19 @@
         <img src="/assets/img/world-benin.svg" alt="Localisation du Bénin sur la carte du monde" class="world-map-footer"/>
     </div>
 </div>
+@if (! empty($__legal) || ! empty($__credit['label']))
+    <div class="footer-bas">
+        <nav class="footer-bas-in" aria-label="Informations légales">
+            <ul class="footer-bas-liens">
+@foreach ($__legal as $__l)
+                <li><a href="{{ $__l['url'] }}">{{ $__l['label'] }}</a></li>
+@endforeach
+            </ul>
+@if (! empty($__credit['label']))
+            <p class="footer-bas-credit">{{ $__credit['prefix'] ?? 'Site web réalisé par' }} @if (! empty($__credit['url']))<a href="{{ $__credit['url'] }}" target="_blank" rel="noopener">{{ $__credit['label'] }}</a>@else<strong>{{ $__credit['label'] }}</strong>@endif</p>
+@endif
+        </nav>
+    </div>
+    <link rel="stylesheet" href="/assets/ba-footer-bas.css?v={{ @filemtime(public_path('assets/ba-footer-bas.css')) }}">
+@endif
     </footer>
