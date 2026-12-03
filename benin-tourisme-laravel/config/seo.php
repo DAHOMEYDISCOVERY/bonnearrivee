@@ -13,6 +13,8 @@
  */
 
 return [
+    // Les textes ci-dessous passent devant ceux de l'écran « Pages » du back-office.
+    'imposer' => true,
     'suffixe' => ' | Bonne Arrivée',
     'max_title' => 60,
     'max_description' => 155,

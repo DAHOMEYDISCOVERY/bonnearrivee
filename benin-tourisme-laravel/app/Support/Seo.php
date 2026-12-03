@@ -7,9 +7,9 @@ namespace App\Support;
 /**
  * Title et meta description des pages (audit SEO, décembre 2026).
  *
- * Les textes visés sont dans config/seo.php. Ils remplacent le texte d'origine
- * seulement : un title ou une description modifiés au back-office (table
- * `pages`) restent ceux du back-office. Toute description de plus de 155
+ * Les textes visés sont dans config/seo.php. Avec seo.imposer (par défaut),
+ * ils passent devant le title et la description de l'écran « Pages » ; sinon
+ * ils ne remplacent que le texte d'origine. Toute description de plus de 155
  * caractères est raccourcie au dernier mot entier.
  */
 final class Seo
@@ -28,11 +28,16 @@ final class Seo
         $cible = (array) (config('seo.pages')[$path] ?? []);
         $origine = self::origine()[$path] ?? null;
 
-        if (! empty($cible['title']) && self::nonModifie($title, $origine['title'] ?? null)) {
+        // Textes de l'audit prioritaires sur ceux de l'écran « Pages » (décision du
+        // 3 décembre 2026). « Textes et images » reste appliqué après, et
+        // `php artisan seo:appliquer` y inscrit ces mêmes textes.
+        $imposer = (bool) config('seo.imposer', true);
+
+        if (! empty($cible['title']) && ($imposer || self::nonModifie($title, $origine['title'] ?? null))) {
             $title = self::titre((string) $cible['title']);
         }
 
-        if (! empty($cible['description']) && self::nonModifie($description, $origine['description'] ?? null)) {
+        if (! empty($cible['description']) && ($imposer || self::nonModifie($description, $origine['description'] ?? null))) {
             $description = (string) $cible['description'];
         }
 

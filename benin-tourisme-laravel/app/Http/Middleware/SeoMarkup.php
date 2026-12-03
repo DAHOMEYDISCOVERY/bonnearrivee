@@ -89,6 +89,21 @@ final class SeoMarkup
             $html
         );
 
+        // 2 bis. Descriptions de plus de 155 caractères (saisies au back-office) :
+        // raccourcies au dernier mot entier, comme Google les couperait.
+        $html = (string) preg_replace_callback(
+            '#(<meta\s+(?:name|property)="(?:description|og:description|twitter:description)"\s+content=")([^"]*)(")#i',
+            static function ($m) {
+                $texte = html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                if (mb_strlen($texte) <= 155) {
+                    return $m[0];
+                }
+
+                return $m[1].htmlspecialchars((string) \App\Support\Seo::court($texte), ENT_QUOTES | ENT_HTML5, 'UTF-8').$m[3];
+            },
+            $html
+        );
+
         // 3. Graphe calculé.
         $titre = self::texte((string) (preg_match('#<title>(.*?)</title>#is', $html, $t) ? $t[1] : ''));
         $description = preg_match('#<meta\s+name="description"\s+content="([^"]*)"#i', $html, $d) ? self::texte($d[1]) : '';
