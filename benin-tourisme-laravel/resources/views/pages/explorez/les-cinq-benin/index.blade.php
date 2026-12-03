@@ -33,7 +33,7 @@
             </nav>
             <div class="emerv-hero__center">
                 <p class="emerv-hero__eyebrow">Explorer · Comprendre · Choisir</p>
-                <h1 class="emerv-hero__title">Les cinq visages du Bénin</h1>
+                <h1 class="emerv-hero__title">Les cinq Bénin, du golfe à l’Atacora</h1>
                 <p class="emerv-hero__lead">Un pays étroit et long, cinq ensembles bien distincts. Choisissez votre point cardinal — chaque région raconte une histoire différente.</p>
             </div>
         </div>

@@ -35,7 +35,7 @@
             
             
         <div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md">
-                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-title"><h1 class="hero-title">Sur les traces de l’Histoire</h1></div></div>                </div>
+                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-title"><h1 class="hero-title">Circuits historiques au Bénin</h1></div></div>                </div>
     
     
                     
@@ -54,7 +54,7 @@
                 
 
     <div class="page-main-description-wrapper">
-        <div class="page-main-description"><p>Découvrez la beauté de <strong>Bénin</strong> depuis les airs en embarquant dans un circuit mémoriel ou un minibus avec nos professionnels. Admirez le berceau du Vodun avec sa <strong>Chenal de la Bouche du Roy</strong>, la côte mémorielle et ses lagunes pour une expérience unique. Prenez le temps de contempler les paysages époustouflants du Bénin et ses eaux couleur d’ocre. Une découverte inoubliable qui v</p>
+        <div class="page-main-description"><p>Ouidah et la Route de l’Esclave, les palais royaux d’<strong>Abomey</strong>, <strong>Porto-Novo</strong> et ses maisons afro-brésiliennes : des circuits pour découvrir l’histoire du <strong>Bénin</strong> sur les lieux mêmes où elle s’est écrite.</p>
 </div>
     </div>
                                                     </div>

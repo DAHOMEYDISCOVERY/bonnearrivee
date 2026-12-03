@@ -51,7 +51,7 @@
                             <div class="benin-agg-heb__media">
                                 @if($item->image)
                                     <img src="{{ $item->image }}"
-                                         alt="{{ $item->title }}"
+                                         alt="{{ \Illuminate\Support\Str::ucfirst(mb_strtolower($item->title)) }}{{ $item->city ? ' à '.$item->city : ' au Bénin' }} — hébergement de la sélection Dahomey Discovery"
                                          loading="lazy" decoding="async"
                                          referrerpolicy="no-referrer">
                                 @else

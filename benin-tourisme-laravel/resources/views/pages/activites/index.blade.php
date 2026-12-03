@@ -31,7 +31,7 @@
             </nav>
             <div class="emerv-hero__center">
                 <p class="emerv-hero__eyebrow">Vivre · Pratiquer · Rencontrer</p>
-                <h1 class="emerv-hero__title">Vivez le Bénin</h1>
+                <h1 class="emerv-hero__title">Que faire au Bénin</h1>
                 <p class="emerv-hero__lead">Safari dans la savane du nord, pirogue sur les lacs du sud, marche mémorielle à Ouidah, randonnée dans l'Atacora. Choisissez la façon qui vous ressemble.</p>
             </div>
         </div>

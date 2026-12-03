@@ -61,7 +61,7 @@
 />@verbatim
     </div>
     <div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md">
-      <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-title has-pretitle"><span class="hero-pretitle block-span">Vivez · Sur terre</span><h1 class="hero-title">Le safari et la randonnée</h1></div></div>
+      <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-title has-pretitle"><span class="hero-pretitle block-span">Vivez · Sur terre</span><h1 class="hero-title">Safari et randonnée au Bénin</h1></div></div>
     </div>
   </div>
 

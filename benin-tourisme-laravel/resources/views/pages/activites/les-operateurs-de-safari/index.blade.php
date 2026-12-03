@@ -38,7 +38,7 @@
             
             
         <div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md">
-                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-title"><h1 class="hero-title">Les opérateurs de safari</h1></div></div>                </div>
+                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-title"><h1 class="hero-title">Les opérateurs de safari au Bénin</h1></div></div>                </div>
     
     
                     

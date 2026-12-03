@@ -39,6 +39,7 @@ final class SitemapController extends Controller
         foreach ([
             '/carte-du-benin', '/benin-en-fete', '/a-propos',
             '/sejourner/restaurants', '/quand-partir', '/agenda', '/checklist', '/ambassades-au-benin', '/regie-publicitaire',
+            '/explorez/que-voir-au-benin', '/explorez/cotonou', '/sejourner/toutes-les-infos-pratiques/budget', '/activites/sur-les-traces-de-lhistoire/retour-aux-racines',
             '/guide-conversation', '/timeline-benin', '/convertisseur',
             '/explorez/la-vie-semerveille-au-benin',
             '/sejourner/ou-sortir', '/sejourner/se-deplacer', '/sejourner/se-divertir', '/sejourner/se-depenser',

@@ -35,7 +35,7 @@
             
             
         <div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md">
-                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-pretitle has-title"><span class="hero-pretitle block-span">Hôtels, gîtes et chambres d’hôtes</span><h1 class="hero-title">Trouver son hébergement</h1></div></div>                </div>
+                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-pretitle has-title"><span class="hero-pretitle block-span">Hôtels, gîtes et chambres d’hôtes</span><h1 class="hero-title">Où dormir au Bénin</h1></div></div>                </div>
     
     
                     

@@ -55,7 +55,7 @@
     <div class="page-main-titles">
                                     <div class="flex-container align-middle align-center">
                 <h1 class="page-main-title show-for-sr">
-                    Les traditions locales
+                    Les traditions locales du Bénin
                 </h1>
                             </div>
                     </div>

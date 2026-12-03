@@ -29,7 +29,8 @@
     @param bool        ariaHidden   masque la figure aux lecteurs d'écran
     @param bool        focusable    rend la figure atteignable au clavier
     @param string|null published    date de publication (schema.org)
-    @param string|null description  description longue, masquée à l'affichage
+    @param string|null description  description longue, masquée à l'affichage (omise quand elle
+                                    répète la légende ou le texte alternatif : texte dupliqué)
     @param string|null caption      légende visible au survol
     @param string|null author       crédit photographique
     @param bool        captionHidden  la légende n'apparaît qu'au survol
@@ -60,7 +61,7 @@
 @if ($__hv && $__hv['mobile'])<picture style="display:contents"><source media="(max-width: 767.98px)" srcset="{{ $__hv['mobile'] }}">@endif<img class="imageObject-img img-responsive a42-ac-replace-img" src="{{ $__hsrc }}" alt="{{ $alt }}" @if ($__hset) srcset="{{ $__hset }}" sizes="100vw" @endif @if ($__hv) data-ba-hero="1" @if ($__hv['mobile']) data-ba-hero-mobile="{{ $__hv['mobile'] }}" @endif @endif fetchpriority="high" decoding="async" itemprop="thumbnail">@if ($__hv && $__hv['mobile'])</picture>@endif
 @endif
 @if ($published)<meta itemprop="datePublished" content="{{ $published }}">@endif
-@if ($description !== null)<p class="hide imageObject-description spanned" itemprop="description" aria-hidden="true" data-nosnippet>{{ $description }}</p>@endif
+@if ($description !== null && trim((string) $description) !== trim((string) $caption) && trim((string) $description) !== trim((string) $alt))<p class="hide imageObject-description spanned" itemprop="description" aria-hidden="true" data-nosnippet>{{ $description }}</p>@endif
 @if ($caption !== null || $author !== null)
     <figcaption class="imageObject-caption flex-container align-middle isAbs bottom left{{ $captionHidden ? ' hide' : '' }}" @if ($nosnippet) data-nosnippet @endif>
         <span class="imageObject-icon {{ $instagram ? 'wicon wicon-011-instagram' : 'copyright-icon' }} flex-container align-center align-middle">{{ $instagram ? '' : '©' }}</span>

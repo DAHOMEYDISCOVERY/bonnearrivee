@@ -55,7 +55,7 @@
     <div class="page-main-titles">
                                     <div class="flex-container align-middle">
                 <h1 class="page-main-title show-for-sr">
-                    Vie pratique
+                    Vie pratique au Bénin
                 </h1>
                             </div>
                     </div>

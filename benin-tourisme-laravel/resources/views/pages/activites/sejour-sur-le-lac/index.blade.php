@@ -38,7 +38,7 @@
             
             
         <div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md">
-                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-title has-subtitle"><h1 class="hero-title">Séjour sur le lac</h1><span class="hero-subtitle block-span">Les activités nautiques</span></div></div>                </div>
+                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-title has-subtitle"><h1 class="hero-title">Séjour sur le lac Nokoué</h1><span class="hero-subtitle block-span">Les activités nautiques</span></div></div>                </div>
     
     
                     
@@ -57,7 +57,7 @@
                 
 
     <div class="page-main-description-wrapper">
-        <div class="page-main-description"><p>Outre la safari, le littoral du Bénin vous réserve également de nombreuses activités. Balades en bateau, sports extrêmes… Vous y trouverez forcément votre compte !</p>
+        <div class="page-main-description"><p>Balades en pirogue, villages sur pilotis, marchés flottants : les lacs et les lagunes du sud du Bénin se vivent au fil de l’eau, de Ganvié au lac Ahémé.</p>
 </div>
     </div>
                                                     </div>

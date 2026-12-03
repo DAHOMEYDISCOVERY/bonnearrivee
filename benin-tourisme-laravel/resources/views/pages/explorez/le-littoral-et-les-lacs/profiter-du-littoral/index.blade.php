@@ -54,7 +54,7 @@
     <div class="page-main-titles">
                                     <div class="flex-container align-middle align-center">
                 <h1 class="page-main-title show-for-sr">
-                    Profiter du littoral
+                    Profiter du littoral béninois
                 </h1>
                             </div>
                     </div>

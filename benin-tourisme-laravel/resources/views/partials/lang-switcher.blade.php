@@ -3,8 +3,11 @@
     $__fr   = $baUrlFr ?? '/';
     $__langs = \App\Support\Locales::ALL;
     $__cur  = $__langs[$__loc] ?? $__langs['fr'];
-    // On passe par /langue/{code} : le cookie de langue est (re)positionné, donc
-    // le choix est conservé sur tout le site et on peut revenir au français.
+    // Chaque lien pointe vers la vraie adresse de la page dans la langue (/en/…,
+    // /es/…) : c'est elle que les moteurs suivent. Au clic, on passe par
+    // /langue/{code} (data-ba-bascule) : le cookie de langue est (re)positionné,
+    // donc le choix est conservé sur tout le site et on peut revenir au français.
+    // Attribut href entre apostrophes : SetLocale ne préfixe pas ces liens.
 @endphp
 <style>
 /* Dans les outils de l'en-tête : même style transparent que la météo (texte posé sur la
@@ -35,13 +38,14 @@ html[lang^="zh"] :is(h1,h2,h3,h4,h5,h6){letter-spacing:normal}
     </button>
     <ul class="ba-lang__menu" role="menu">
 @foreach ($__langs as $__code => $__l)
-        <li role="none"><a role="menuitem" href="{{ '/langue/' . $__code . '?to=' . rawurlencode($__fr) }}" hreflang="{{ $__l['hreflang'] }}" lang="{{ $__l['hreflang'] }}" class="ba-lang__item{{ $__loc === $__code ? ' is-active' : '' }}"><span aria-hidden="true">{{ $__l['flag'] }}</span> {{ $__l['name'] }}</a></li>
+        <li role="none"><a role="menuitem" href='{{ \App\Support\Locales::path($__code, $__fr) }}' data-ba-bascule="{{ '/langue/' . $__code . '?to=' . rawurlencode($__fr) }}" hreflang="{{ $__l['hreflang'] }}" lang="{{ $__l['hreflang'] }}" class="ba-lang__item{{ $__loc === $__code ? ' is-active' : '' }}"><span aria-hidden="true">{{ $__l['flag'] }}</span> {{ $__l['name'] }}</a></li>
 @endforeach
     </ul>
 </div>
 <script>
 (function(){
   var w=document.querySelector('.ba-lang'); if(!w) return;
+  w.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-ba-bascule]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();location.href=a.getAttribute('data-ba-bascule');});
   // Placer le sélecteur à côté de l'outil Recherche quand c'est possible.
   try{
     var tools=document.querySelector('.woody-component-headnavs .tools');

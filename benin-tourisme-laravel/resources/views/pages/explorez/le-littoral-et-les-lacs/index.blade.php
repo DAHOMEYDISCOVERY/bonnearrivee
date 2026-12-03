@@ -34,7 +34,7 @@
             
             
         <div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md">
-                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-title has-subtitle"><h1 class="hero-title">Le littoral</h1><span class="hero-subtitle block-span">Un terrain de jeu unique</span></div></div>                </div>
+                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-title has-subtitle"><h1 class="hero-title">Le littoral et les lacs du Bénin</h1><span class="hero-subtitle block-span">Un terrain de jeu unique</span></div></div>                </div>
     
     
                     
@@ -53,7 +53,7 @@
                 
 
     <div class="page-main-description-wrapper">
-        <div class="page-main-description"><p>Où que vous alliez à <strong>Bénin</strong>, le <strong>littoral</strong> vous suit et vous poursuit. <strong>Safari, Pêche et baignade</strong> ou encore <strong>farniente</strong> sur les plages sont autant d’activités auxquelles s’adonner sur son immense étendue de 1 100 km2.</p>
+        <div class="page-main-description"><p>Du lac Nokoué à l’embouchure du Mono, le <strong>littoral</strong> du <strong>Bénin</strong> se vit sur l’eau comme sur le sable : pêche, baignade, balades en pirogue ou farniente sur les plages.</p>
 </div>
     </div>
                                                     </div>

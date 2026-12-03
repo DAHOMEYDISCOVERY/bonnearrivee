@@ -25,14 +25,14 @@
     <div class="ba-consent-modal__backdrop" data-close></div>
     <div class="ba-consent-modal__panel" role="document">
         <button type="button" class="ba-consent-modal__close" data-close aria-label="Fermer">&times;</button>
-        <h2 id="ba-consent-title" class="ba-consent-modal__title">Vos préférences de confidentialité</h2>
+        <p id="ba-consent-title" class="ba-consent-modal__title" role="heading" aria-level="2">Vos préférences de confidentialité</p>
         <p class="ba-consent-modal__lead">Bonne Arrivée utilise des cookies pour améliorer votre expérience, mesurer la fréquentation du site et vous proposer des contenus adaptés. Vous pouvez accepter, refuser ou personnaliser à tout moment.</p>
 
         <div class="ba-consent-cats">
             <div class="ba-consent-cat">
                 <div class="ba-consent-cat__head">
                     <div>
-                        <h3 class="ba-consent-cat__titre">Cookies essentiels</h3>
+                        <p class="ba-consent-cat__titre">Cookies essentiels</p>
                         <p class="ba-consent-cat__desc">Nécessaires au fonctionnement du site (navigation, langue). Toujours actifs.</p>
                     </div>
                     <span class="ba-consent-cat__lock" aria-label="Toujours actif">Toujours actif</span>
@@ -41,7 +41,7 @@
             <div class="ba-consent-cat">
                 <div class="ba-consent-cat__head">
                     <div>
-                        <h3 class="ba-consent-cat__titre">Mesure d'audience</h3>
+                        <p class="ba-consent-cat__titre">Mesure d'audience</p>
                         <p class="ba-consent-cat__desc">Statistiques anonymes de fréquentation pour améliorer les pages les plus consultées.</p>
                     </div>
                     <label class="ba-consent-toggle">
@@ -53,7 +53,7 @@
             <div class="ba-consent-cat">
                 <div class="ba-consent-cat__head">
                     <div>
-                        <h3 class="ba-consent-cat__titre">Contenus tiers</h3>
+                        <p class="ba-consent-cat__titre">Contenus tiers</p>
                         <p class="ba-consent-cat__desc">Vidéos, cartes, publications réseaux sociaux intégrées depuis des services externes.</p>
                     </div>
                     <label class="ba-consent-toggle">

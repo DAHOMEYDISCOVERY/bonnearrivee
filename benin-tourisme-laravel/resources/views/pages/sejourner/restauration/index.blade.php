@@ -58,7 +58,7 @@
     <div class="page-main-titles">
                                     <div class="flex-container align-middle align-center">
                 <h1 class="page-main-title show-for-sr">
-                    Restauration
+                    Manger au Bénin : maquis, restaurants, traiteurs
                 </h1>
                             </div>
                     </div>

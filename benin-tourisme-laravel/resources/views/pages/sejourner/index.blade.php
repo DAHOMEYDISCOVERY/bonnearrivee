@@ -31,7 +31,7 @@
             </nav>
             <div class="emerv-hero__center">
                 <p class="emerv-hero__eyebrow">Préparer · Réserver · Partir</p>
-                <h1 class="emerv-hero__title">Organisez votre séjour</h1>
+                <h1 class="emerv-hero__title">Organisez votre voyage au Bénin</h1>
                 <p class="emerv-hero__lead">Où dormir, où manger, comment circuler, quand venir, quelles formalités. Tout ce qu'il faut régler avant de partir — et savoir une fois sur place.</p>
             </div>
         </div>

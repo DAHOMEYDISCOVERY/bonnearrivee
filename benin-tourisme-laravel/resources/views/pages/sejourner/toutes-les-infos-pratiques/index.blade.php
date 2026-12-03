@@ -55,7 +55,7 @@
     <div class="page-main-titles">
                                     <div class="flex-container align-middle align-center">
                 <h1 class="page-main-title show-for-sr">
-                    Toutes les infos pratiques
+                    Infos pratiques pour voyager au Bénin
                 </h1>
                             </div>
                     </div>

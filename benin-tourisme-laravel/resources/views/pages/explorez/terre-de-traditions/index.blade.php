@@ -35,7 +35,7 @@
             
             
         <div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md">
-                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-pretitle has-title"><span class="hero-pretitle block-span">Bénin aux mille visages</span><h1 class="hero-title">Terre de traditions</h1></div></div>                </div>
+                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-pretitle has-title"><span class="hero-pretitle block-span">Bénin aux mille visages</span><h1 class="hero-title">Vaudou et traditions du Bénin</h1></div></div>                </div>
     
     
                     
@@ -54,7 +54,7 @@
                 
 
     <div class="page-main-description-wrapper">
-        <div class="page-main-description"><p><strong>Bénin</strong> est un mélange de <strong>cultures</strong> pour le moins détonnant. Impossible, lors de <strong>votre séjour</strong> dans le pays, de ne pas vous retrouver au cœur des <strong>traditions</strong>, partie intégrante de la vie quotidienne des <strong>Béninois</strong>. Sans oublier la <strong>cuisine locale</strong> et ses <strong>divines épices</strong>, qui s’occupent de convaincre vos papilles.</p>
+        <div class="page-main-description"><p>Le <strong>Bénin</strong> est un mélange de <strong>cultures</strong> pour le moins détonnant. Impossible, lors de <strong>votre séjour</strong> dans le pays, de ne pas vous retrouver au cœur des <strong>traditions</strong>, partie intégrante de la vie quotidienne des <strong>Béninois</strong>. Sans oublier la <strong>cuisine locale</strong> et ses <strong>divines épices</strong>, qui s’occupent de convaincre vos papilles.</p>
 </div>
     </div>
                                                     </div>

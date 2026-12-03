@@ -36,6 +36,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // (voir HoistStylesheets). Placé en tête pour traiter la page finale.
         $middleware->web(prepend: [\App\Http\Middleware\HoistStylesheets::class]);
 
+        // Référencement : JSON-LD calculé (WebSite, WebPage, fil d'Ariane, lieux),
+        // og:locale par langue (voir SeoMarkup). Traite la page finale, traduite.
+        $middleware->web(prepend: [\App\Http\Middleware\SeoMarkup::class]);
+
         // Une seule version, calculée, pour les CSS/JS du projet sur toutes les
         // pages (voir VersionProjectAssets).
         $middleware->web(append: [\App\Http\Middleware\VersionProjectAssets::class]);

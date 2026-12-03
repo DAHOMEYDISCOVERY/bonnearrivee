@@ -86,7 +86,7 @@
             </nav>
             <div class="emerv-hero__center">
                 <p class="emerv-hero__eyebrow">Les événements à découvrir au Bénin</p>
-                <h1 class="emerv-hero__title">L'agenda qui rythme la destination</h1>
+                <h1 class="emerv-hero__title">Fêtes et festivals au Bénin</h1>
                 <p class="emerv-hero__lead">Fêtes traditionnelles, grands rendez-vous : la saison culturelle du Bénin ne s'arrête jamais.</p>
             </div>
         </div>

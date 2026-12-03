@@ -1,6 +1,6 @@
 {{-- Généré par tools/convert.py — ne pas modifier à la main. --}}
 @verbatim
-                     <h1 class="frontpage-htitle page-htitle show-for-sr">Bonne Arrivée</h1>
+                     <h1 class="frontpage-htitle page-htitle show-for-sr">Tourisme au Bénin : le guide écrit sur place</h1>
                         <div class="content-wrapper no-terms">
                                                     
                         

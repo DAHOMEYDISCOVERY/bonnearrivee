@@ -187,6 +187,26 @@ Route::view('/ambassades-au-benin', 'pages.ambassades', [
 ])->name('ambassades');
 
 /*
+ * Guides pratiques (audit SEO, décembre 2026) : une vue commune, contenus dans
+ * resources/data/guides.php. Title et description : config/seo.php.
+ */
+foreach ([
+    '/explorez/que-voir-au-benin' => ['que-voir-au-benin', 'Que voir au Bénin : les incontournables', 'guide.que-voir'],
+    '/explorez/cotonou' => ['cotonou', 'Que faire à Cotonou ? Visites, marchés, sorties', 'guide.cotonou'],
+    '/sejourner/toutes-les-infos-pratiques/budget' => ['budget', 'Budget voyage au Bénin : combien prévoir ?', 'guide.budget'],
+    '/activites/sur-les-traces-de-lhistoire/retour-aux-racines' => ['retour-aux-racines', 'Retour aux racines : tourisme de mémoire au Bénin', 'guide.racines'],
+] as $__chemin => [$__guide, $__titre, $__nom]) {
+    Route::view($__chemin, 'pages.guides.guide', [
+        'title' => $__titre,
+        'description' => null,
+        'activeMenu' => null,
+        'headProfile' => 'standard',
+        'customContent' => null,
+        'guide' => $__guide,
+    ])->name($__nom);
+}
+
+/*
  * Régie publicitaire : offre, emplacements, tarifs (App\Support\Regie, prix
  * modifiables dans l'admin) et demande de réservation. Lien dans le pied de page.
  */

@@ -44,7 +44,7 @@
                 
     <div class="page-main-titles">
                              <h1 class="page-main-title page-htitle show-for-sr">
-                10 plus belles plages du Bénin
+                Les 10 plus belles plages du Bénin
             </h1>
                                     <span class="page-main-subtitle">Le top 10, d’ouest en est</span>
             </div>

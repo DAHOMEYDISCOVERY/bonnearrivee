@@ -60,7 +60,29 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Référencement : title et meta description visés par page (config/seo.php,
+        // voir App\Support\Seo), appliqués aux trois gabarits de <head>.
+        \Illuminate\Support\Facades\View::composer(
+            ['partials.head.standard', 'partials.head.listing', 'partials.head.offre'],
+            static function (\Illuminate\View\View $view): void {
+                try {
+                    $data = $view->getData();
+                    $partage = \Illuminate\Support\Facades\View::shared('baUrlFr');
+                    $chemin = is_string($partage) && $partage !== '' ? $partage : request()->getPathInfo();
+                    $seo = \App\Support\Seo::pour(
+                        $chemin,
+                        isset($data['title']) ? (string) $data['title'] : null,
+                        isset($data['description']) ? (string) $data['description'] : null,
+                    );
+                    if ($seo['title'] !== null) {
+                        $view->with('title', $seo['title']);
+                    }
+                    $view->with('description', $seo['description']);
+                } catch (\Throwable $e) {
+                    report($e);
+                }
+            }
+        );
     }
 
     /**
