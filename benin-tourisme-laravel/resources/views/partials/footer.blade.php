@@ -22,6 +22,13 @@
             $__buttons[] = $__p;
         }
     }
+    // « À propos » puis « Nous contacter » toujours en bas de la colonne de boutons.
+    $__enBas = ['/a-propos', '/sejourner/toutes-les-infos-pratiques/nous-contacter'];
+    $__rang = fn ($b) => array_search(rtrim((string) ($b['url'] ?? ''), '/'), $__enBas, true);
+    $__buttons = array_merge(
+        array_values(array_filter($__buttons, fn ($b) => $__rang($b) === false)),
+        collect($__buttons)->filter(fn ($b) => $__rang($b) !== false)->sortBy($__rang)->values()->all()
+    );
 @endphp
 <footer role="contentinfo" class="site-footer">
         <div class="woody_footer grid-x">
