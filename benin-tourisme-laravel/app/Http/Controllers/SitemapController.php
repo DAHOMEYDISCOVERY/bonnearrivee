@@ -38,7 +38,7 @@ final class SitemapController extends Controller
         // Routes publiées en dehors du registre (voir routes/web.php).
         foreach ([
             '/carte-du-benin', '/benin-en-fete', '/a-propos',
-            '/sejourner/restaurants', '/quand-partir', '/agenda', '/checklist',
+            '/sejourner/restaurants', '/quand-partir', '/agenda', '/checklist', '/ambassades-au-benin', '/regie-publicitaire',
             '/guide-conversation', '/timeline-benin', '/convertisseur',
             '/explorez/la-vie-semerveille-au-benin',
             '/sejourner/ou-sortir', '/sejourner/se-deplacer', '/sejourner/se-divertir', '/sejourner/se-depenser',

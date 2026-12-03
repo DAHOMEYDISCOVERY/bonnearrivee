@@ -56,7 +56,9 @@
 <figure itemscope itemtype="http://schema.org/ImageObject" @if ($ariaHidden) aria-hidden="true" @endif class="{{ $classes }}" @if ($focusable) tabindex="0" @endif>
 @if ($loading === 'lazy')<img class="imageObject-img img-responsive a42-ac-replace-img" src="{{ $src }}" @if ($srcset) srcset="{{ $srcset }}" sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 33vw" @endif alt="{{ $alt }}" loading="lazy" decoding="async" itemprop="thumbnail">@endif
 @if ($loading === 'native')<img class="imageObject-img img-responsive" src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async" itemprop="thumbnail">@endif
-@if ($loading === 'eager')<img class="imageObject-img img-responsive a42-ac-replace-img" src="{{ $src }}" alt="{{ $alt }}" @if ($srcset) srcset="{{ $srcset }}" sizes="100vw" @endif fetchpriority="high" decoding="async" itemprop="thumbnail">@endif
+@if ($loading === 'eager')@php $__hv = \App\Support\HeroImage::variantes((string) $src); $__hsrc = ($__hv && $__hv['srcset']) ? $__hv['src'] : $src; $__hset = ($__hv && $__hv['srcset']) ? $__hv['srcset'] : $srcset; @endphp
+@if ($__hv && $__hv['mobile'])<picture style="display:contents"><source media="(max-width: 767.98px)" srcset="{{ $__hv['mobile'] }}">@endif<img class="imageObject-img img-responsive a42-ac-replace-img" src="{{ $__hsrc }}" alt="{{ $alt }}" @if ($__hset) srcset="{{ $__hset }}" sizes="100vw" @endif @if ($__hv) data-ba-hero="1" @if ($__hv['mobile']) data-ba-hero-mobile="{{ $__hv['mobile'] }}" @endif @endif fetchpriority="high" decoding="async" itemprop="thumbnail">@if ($__hv && $__hv['mobile'])</picture>@endif
+@endif
 @if ($published)<meta itemprop="datePublished" content="{{ $published }}">@endif
 @if ($description !== null)<p class="hide imageObject-description spanned" itemprop="description" aria-hidden="true" data-nosnippet>{{ $description }}</p>@endif
 @if ($caption !== null || $author !== null)

@@ -218,8 +218,21 @@ return [
         'company' => 'Bonne Arrivée',
         'address' => 'Rond-point Akpakpa, Ciné Concorde
 Cotonou — Bénin',
-        'phone' => '+229 01 67 11 02 20',
+        'phone' => '+229 01 67 11 01 10',
         'email' => 'contact@bonnearrivee.bj',
+        // Boutons toujours présents dans le pied de page (ajoutés après ceux de l'admin).
+        'pinned' => [
+            [
+                'label' => 'Ambassades au Bénin',
+                'url' => '/ambassades-au-benin',
+                'title' => 'Les ambassades et représentations diplomatiques au Bénin',
+            ],
+            [
+                'label' => 'Régie publicitaire',
+                'url' => '/regie-publicitaire',
+                'title' => 'Annoncer sur Bonne Arrivée : emplacements et tarifs',
+            ],
+        ],
         'buttons' => [
             [
                 'label' => 'Comment venir',

@@ -418,6 +418,7 @@
     'use strict';
     var BANDEAU = /^(.*\/assets\/img\/.+)-(\d+)x(\d+)\.(webp|jpe?g|png)$/i;
     function plusHaut(img) {
+        if (img.hasAttribute('data-ba-hero')) return; /* format déjà choisi par le serveur (App\Support\HeroImage) */
         var m = (img.getAttribute('src') || '').match(BANDEAU);
         if (!m || Number(m[2]) < Number(m[3]) * 3) return;
         var besoin = Math.min((window.innerWidth || 1366) * (window.devicePixelRatio || 1), 1920);
@@ -640,7 +641,7 @@ html:not(#ba) body:not(#ba) main .home-slider .landswprMediaWrapper img{width:10
         var mq = window.matchMedia('(max-width: 767.98px)');
         /* En plein écran vertical, une photo en 2:1 est trop étirée : on prend le même cliché en format carré ou portrait s'il existe. */
         var img = h.querySelector('.hero-bg img,.emerv-hero__img');  /* le carrousel d'accueil garde ses propres images */
-        var m = img && mq.matches && (img.currentSrc || img.src).match(/^(.*\/assets\/img\/.+?)-\d+x\d+\.(webp|jpe?g|png)$/i);
+        var m = img && !img.hasAttribute('data-ba-hero') && mq.matches && (img.currentSrc || img.src).match(/^(.*\/assets\/img\/.+?)-\d+x\d+\.(webp|jpe?g|png)$/i);
         if (m) {
             var f = ['1200x1200', '1920x1440', '1200x900', '640x854'], i = 0;
             (function essai() {
@@ -1109,10 +1110,7 @@ html:not(#ba) body:not(#ba) main .bar-manifeste .bar-roles .ba-lp-mini{margin-to
              'Terre de traditions': 'Tierra de tradiciones', 'Lire aussi': 'Descubrir la sección'},
         pt: {'Lire la suite': 'Ler mais', 'Réduire': 'Ver menos', 'Voir plus': 'Ver mais', 'À lire': 'Para ler', 'Fermer': 'Fechar',
              'Lire le texte complet': 'Ler o texto completo', 'Découvrir la rubrique': 'Descobrir a seção', 'Art de vivre': 'Arte de viver',
-             'Terre de traditions': 'Terra de tradições', 'Lire aussi': 'Descobrir a seção'},
-        zh: {'Lire la suite': '阅读全文', 'Réduire': '收起', 'Voir plus': '查看更多', 'À lire': '阅读', 'Fermer': '关闭',
-             'Lire le texte complet': '阅读完整内容', 'Découvrir la rubrique': '浏览栏目', 'Art de vivre': '生活艺术',
-             'Terre de traditions': '传统之地', 'Lire aussi': '浏览栏目'}
+             'Terre de traditions': 'Terra de tradições', 'Lire aussi': 'Descobrir a seção'}
     }[L];
     if (!D) return;
     var SEL = '.ba-intro-more, .ba-cl-plus, .ba-lp-plus, .ba-lp-mini, .ttx-plus, .ttx-lien, .ttx-num, .ba-read__k, .ba-read__close, .ba-read__x';

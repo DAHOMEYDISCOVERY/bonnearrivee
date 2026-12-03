@@ -31,6 +31,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // /admin du site y renvoie, et le sous-domaine ne sert pas le site public.
         $middleware->web(prepend: [\App\Http\Middleware\AdminHost::class]);
 
+        // Feuilles de style déclarées dans le contenu remontées dans le <head> : la
+        // page s'affiche directement mise en forme, sans « saut » au chargement
+        // (voir HoistStylesheets). Placé en tête pour traiter la page finale.
+        $middleware->web(prepend: [\App\Http\Middleware\HoistStylesheets::class]);
+
         // Une seule version, calculée, pour les CSS/JS du projet sur toutes les
         // pages (voir VersionProjectAssets).
         $middleware->web(append: [\App\Http\Middleware\VersionProjectAssets::class]);

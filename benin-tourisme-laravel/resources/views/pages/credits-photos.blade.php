@@ -1043,6 +1043,120 @@
     </tbody>
   </table></div>
 
+  <h2>Ambassades au Bénin — 13 visuels et 40 drapeaux</h2>
+  <p>Photos de la page <a href="/ambassades-au-benin">Ambassades au Bénin</a>. Les drapeaux proviennent de Wikimedia Commons et relèvent du domaine public.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>Visuel</th><th>Sujet</th><th>Auteur</th><th>Licence</th><th>Source</th></tr></thead>
+    <tbody>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/ambassades-hero-1920x480.webp" alt="Haie Vive, la nuit (bandeau de la page)" loading="lazy"></td>
+      <td><strong>Haie Vive, la nuit (bandeau de la page)</strong><br><span class="file">File:Quartier haie vive Cotonou la nuit 23.jpg</span></td>
+      <td>Tohinde</td>
+      <td><span class="lic">CC BY 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Quartier_haie_vive_Cotonou_la_nuit_23.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/quartier-haie-vive.webp" alt="Rue du quartier Les Cocotiers, la nuit" loading="lazy"></td>
+      <td><strong>Rue du quartier Les Cocotiers, la nuit</strong><br><span class="file">File:Rue du quartier Les cocotiers de Cotonou la nuit 03.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Rue_du_quartier_Les_cocotiers_de_Cotonou_la_nuit_03.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/quartier-marina.webp" alt="Le boulevard de la Marina vu du ciel" loading="lazy"></td>
+      <td><strong>Le boulevard de la Marina vu du ciel</strong><br><span class="file">File:Boulevard de la Marina.jpg</span></td>
+      <td>Osia ZANNOU</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Boulevard_de_la_Marina.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/quartier-jean-paul-ii.webp" alt="L’avenue Jean-Paul II pavoisée pour la fête de l’Indépendance" loading="lazy"></td>
+      <td><strong>L’avenue Jean-Paul II pavoisée pour la fête de l’Indépendance</strong><br><span class="file">File:Célébration du 64e anniversaire de l'indépendance du Bénin en 2024 vue sur le boulevard Avenue Jean-Paul II à Cotonou 02.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:C%C3%A9l%C3%A9bration_du_64e_anniversaire_de_l%27ind%C3%A9pendance_du_B%C3%A9nin_en_2024_vue_sur_le_boulevard_Avenue_Jean-Paul_II_%C3%A0_Cotonou_02.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/quartier-djomehountin.webp" alt="Vue sur le quartier de Cadjèhoun" loading="lazy"></td>
+      <td><strong>Vue sur le quartier de Cadjèhoun</strong><br><span class="file">File:Vue panoramique quartier cadjéhoun-Cotonou au Bénin.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Vue_panoramique_quartier_cadj%C3%A9houn-Cotonou_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/quartier-aeroport.webp" alt="L’aéroport international Cardinal-Bernardin-Gantin" loading="lazy"></td>
+      <td><strong>L’aéroport international Cardinal-Bernardin-Gantin</strong><br><span class="file">File:Façade principale de l'aéroport international de Cotonou.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_principale_de_l%27a%C3%A9roport_international_de_Cotonou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/quartier-ganhi.webp" alt="Le marché de Ganhi, avenue Clozel" loading="lazy"></td>
+      <td><strong>Le marché de Ganhi, avenue Clozel</strong><br><span class="file">File:Marché Ganhi, avenue Clozel et rue de la Poste.jpg</span></td>
+      <td>Alacoolwiki</td>
+      <td><span class="lic">CC BY 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:March%C3%A9_Ganhi%2C_avenue_Clozel_et_rue_de_la_Poste.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/quartier-zongo.webp" alt="Vue sur le quartier de Zongo" loading="lazy"></td>
+      <td><strong>Vue sur le quartier de Zongo</strong><br><span class="file">File:Vue panoramique du quartier Zongo à Cotonou au Bénin.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Vue_panoramique_du_quartier_Zongo_%C3%A0_Cotonou_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/chancellerie-france.webp" alt="L’entrée de l’ambassade de France" loading="lazy"></td>
+      <td><strong>L’entrée de l’ambassade de France</strong><br><span class="file">File:Ambassade de France près du Bénin.jpg</span></td>
+      <td>Charbel1719</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Ambassade_de_France_pr%C3%A8s_du_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/chancellerie-niger.webp" alt="La chancellerie du Niger à Cotonou" loading="lazy"></td>
+      <td><strong>La chancellerie du Niger à Cotonou</strong><br><span class="file">File:Cotonou - ambassade du Niger 20251006.jpg</span></td>
+      <td>Pymouss</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Cotonou_-_ambassade_du_Niger_20251006.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/residence-nigeria.webp" alt="« Nigeria House », la résidence de l’ambassadeur du Nigeria" loading="lazy"></td>
+      <td><strong>« Nigeria House », la résidence de l’ambassadeur du Nigeria</strong><br><span class="file">File:Nigeria House Cotonou.jpg</span></td>
+      <td>Dvermeirre</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Nigeria_House_Cotonou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/immeuble-mtn-canada.webp" alt="Le siège de MTN Bénin, qui accueille l’ambassade du Canada" loading="lazy"></td>
+      <td><strong>Le siège de MTN Bénin, qui accueille l’ambassade du Canada</strong><br><span class="file">File:Vue partielle du siège du Mtn Bénin.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Vue_partielle_du_si%C3%A8ge_du_Mtn_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/ambassades/palais-de-la-marina.webp" alt="Le Palais de la Marina, siège de la présidence" loading="lazy"></td>
+      <td><strong>Le Palais de la Marina, siège de la présidence</strong><br><span class="file">File:Palais de la Marina ou Présidence de la République du Bénin 01.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Palais_de_la_Marina_ou_Pr%C3%A9sidence_de_la_R%C3%A9publique_du_B%C3%A9nin_01.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    </tbody>
+  </table></div>
+
+  <h2>À propos — 1 visuel</h2>
+  <p>Photo du héros de la page <a href="/a-propos">À propos</a>.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>Visuel</th><th>Sujet</th><th>Auteur</th><th>Licence</th><th>Source</th></tr></thead>
+    <tbody>
+    <tr>
+      <td class="thumb"><img src="/assets/img/apropos-porto-novo-640x320.webp" alt="La Grande Mosquée de Porto-Novo" loading="lazy"></td>
+      <td><strong>La Grande Mosquée de Porto-Novo, architecture afro-brésilienne</strong><br><span class="file">File:Grande Mosquee Porto-Novo Benin Joseph Herve Ahissou.jpg</span></td>
+      <td>Gbetongninougbo Joseph Hervé Ahissou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Grande_Mosquee_Porto-Novo_Benin_Joseph_Herve_Ahissou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    </tbody>
+  </table></div>
+
   <h2>Carte interactive — 29 visuels</h2>
   <p style="color:var(--muted);margin-top:0">Les vingt-neuf lieux repérés sur la carte du Bénin.</p>
   <div class="wrap"><table>

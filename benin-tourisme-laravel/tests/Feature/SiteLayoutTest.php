@@ -38,7 +38,7 @@ final class SiteLayoutTest extends TestCase
         }
         $this->assertStringContainsString('aria-label="Gîtes et lodges"', $html);
         $this->assertStringContainsString('data-srcset="/assets/img/menu-ou-dormir-360x180.webp 360w', $html);
-        $this->assertStringContainsString('<a href="tel:+2290167110220"', $html);
+        $this->assertStringContainsString('<a href="tel:+2290167110110"', $html);
         $this->assertStringContainsString('contact@bonnearrivee.bj', $html);
         $this->assertStringNotContainsString('{{', $html);
     }
@@ -95,7 +95,7 @@ final class SiteLayoutTest extends TestCase
         $this->assertTrue($done['footer']);
         $footer = SiteLayout::footer();
         $this->assertSame('BONNE ARRIVEE', $footer['company']);
-        $this->assertSame('+229 01 67 11 02 20', $footer['phone']);
+        $this->assertSame('+229 01 67 11 01 10', $footer['phone']);
         $this->assertSame('contact@bonnearrivee.bj', $footer['email']);
     }
 

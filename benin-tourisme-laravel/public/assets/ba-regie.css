@@ -1,0 +1,174 @@
+/* Régie publicitaire — kit média : vert profond du Bénin, sable, jaune des bannières, rouge des prix ; aplats unis. */
+.rg{--vert:#1d3b2c;--vert-2:#2a5a40;--sable:#f4efe6;--sable-2:#ebe3d3;--jaune:#f2d23a;--rouge:#c2452f;--encre:#18231f;--doux:#4b5650;--trait:#ddd4c3;--site:#00754a;
+  background:var(--sable);color:var(--encre);font-size:1rem}
+.rg *{box-sizing:border-box}
+.rg-in{max-width:1240px;margin:0 auto;padding:0 24px}
+.rg h2,.rg h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;color:var(--encre);margin:0}
+.rg h2{font-size:clamp(2rem,3.8vw,2.9rem)}
+.rg h3{font-size:1.65rem}
+.rg p{line-height:1.7}
+.rg a{color:var(--site)}
+.rg .anim{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rg .anim.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rg .anim{opacity:1;transform:none;transition:none}}
+.rg-sur{font:700 .74rem/1 Montserrat,Helvetica,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--jaune);margin:0 0 14px}
+
+/* Sommaire */
+.rg-sommaire{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 34px;padding:26px 16px 0;font:italic 500 1.5rem "Cormorant Garamond",Georgia,serif}
+.rg .rg-sommaire a{color:var(--doux);text-decoration:none;padding:4px 0}
+.rg .rg-sommaire a:hover,.rg .rg-sommaire a:focus-visible{color:var(--rouge)}
+
+.rg-band{padding:clamp(40px,5vw,76px) 0}
+.rg-band-serre{padding-top:0}
+.rg-note{color:var(--doux);margin:10px 0 0}
+
+/* Le site */
+.rg-portail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+.rg-portail h2{font-size:clamp(2.2rem,4.6vw,3.6rem);margin-bottom:18px}
+.rg-portail p{margin:0 0 12px;color:var(--doux)}
+.rg-ecran{margin:0;background:#fff;border:1px solid var(--trait);border-radius:16px;overflow:hidden;box-shadow:0 26px 50px -36px rgba(24,35,31,.55)}
+.rg-ecran img{display:block;width:100%;height:auto}
+.rg-ecran figcaption{padding:12px 16px;font-size:.9rem;color:var(--doux)}
+.rg-ecran figcaption b{color:var(--encre)}
+.rg-barre{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--trait);background:#fff}
+.rg-barre i{width:11px;height:11px;border-radius:50%;background:var(--sable-2)}
+.rg-barre code{margin-left:10px;font:.82rem Montserrat,Helvetica,sans-serif;color:var(--doux);background:var(--sable);padding:4px 12px;border-radius:20px;overflow-wrap:anywhere}
+.rg-trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.rg-quatre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
+.rg-carte{background:#fff;border:1px solid var(--trait);border-radius:16px;padding:24px}
+.rg-carte h3{margin-bottom:8px}
+.rg-carte p{margin:0;font-size:.95rem;color:var(--doux)}
+.rg-carte-or{background:var(--jaune);border-color:var(--jaune)}
+.rg-carte-or p{color:var(--encre)}
+.rg-num{display:block;font:700 .8rem/1 Montserrat,Helvetica,sans-serif;letter-spacing:.14em;color:var(--rouge);margin-bottom:12px}
+
+/* Offre */
+.rg-offre{background:var(--vert);color:#f3efe4;padding:clamp(48px,6vw,84px) 0 0}
+.rg-offre h2{color:#fff}
+.rg-offre-tete{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:end}
+.rg-lead{font-size:1.15rem;color:#cfe0d6;margin:16px 0 0;max-width:62ch}
+.rg-dispo{display:inline-flex;align-items:center;gap:10px;margin:18px 0 0;font-weight:600;color:#fff;background:var(--vert-2);padding:8px 14px;border-radius:999px;font-size:.9rem}
+.rg-dispo span{width:9px;height:9px;border-radius:50%;background:var(--jaune);box-shadow:0 0 0 4px rgba(242,210,58,.25)}
+.rg-prix{background:var(--jaune);color:var(--encre);border-radius:16px;padding:22px 26px}
+.rg-prix table{border-collapse:collapse;margin:0;width:100%;background:none}
+.rg-prix tbody,.rg-prix tr,.rg-prix tr:nth-child(2n),.rg-prix td{background:transparent!important;border:0}
+.rg-prix td{padding:5px 0;font-size:1.05rem;color:var(--encre)}
+.rg-prix td+td{padding-left:24px;text-align:right;white-space:nowrap;font:700 1.7rem/1.2 "Cormorant Garamond",Georgia,serif}
+.rg-prix>span{display:block;margin-top:8px;font-weight:600}
+.rg-onglets{display:flex;gap:6px;margin-top:42px;overflow-x:auto;scrollbar-width:thin}
+.rg-onglets button{flex:none;font:600 .95rem Montserrat,Helvetica,sans-serif;min-height:46px;padding:10px 20px;border:0;border-radius:10px 10px 0 0;background:var(--vert-2);color:#e6efe9;cursor:pointer;transition:background .2s}
+.rg-onglets button:hover{background:#346b4d}
+.rg-onglets button[aria-selected=true]{background:var(--sable);color:var(--encre)}
+.rg-onglets button:focus-visible{outline:3px solid var(--jaune);outline-offset:-3px}
+
+/* Scène : maquette et détail */
+.rg-scene{padding:32px 0 clamp(40px,5vw,64px)}
+.rg-scene-grille{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.rg-scene-grille[hidden]{display:none}
+.rg-navigateur{background:#fff;border:1px solid var(--trait);border-radius:14px;overflow:hidden;box-shadow:0 26px 50px -38px rgba(24,35,31,.6)}
+.rg-maquette{display:flex;flex-direction:column;gap:7px;padding:14px}
+.rg-blk{background:var(--sable);border-radius:6px;padding:9px 14px;font-size:.85rem;color:var(--doux)}
+.rg-blk-hd{background:var(--sable-2)}
+.rg-blk-l{min-height:66px;display:flex;align-items:flex-end}
+.rg-ad{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 16px;border:2px dashed #b99c12;border-radius:8px;background:var(--jaune);color:var(--encre);font:700 1rem Montserrat,Helvetica,sans-serif;text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.rg-ad small{font-weight:600;font-size:.82rem;color:var(--rouge)}
+.rg-ad.is-fin{min-height:46px}
+.rg-ad.is-pris{background:#e9e2cf;border-color:#b5aa8c}
+.rg-ad:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(24,35,31,.5)}
+.rg-ad[aria-pressed=true]{box-shadow:0 0 0 3px var(--encre)}
+.rg-ad:focus-visible{outline:3px solid var(--rouge);outline-offset:2px}
+.rg-detail h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:12px}
+.rg-detail>p{margin:0 0 12px;color:var(--doux)}
+.rg-detail>p b{color:var(--encre)}
+.rg-qui{font-size:1.05rem}
+.rg-slot{display:grid;gap:3px;background:#fff;border:1px solid var(--trait);border-radius:12px;padding:14px 16px;margin-top:10px;transition:box-shadow .2s,border-color .2s}
+.rg-slot.on{border-color:var(--encre);box-shadow:0 0 0 2px var(--jaune)}
+.rg-slot b{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rg-slot span{font-size:.92rem;color:var(--doux)}
+.rg-slot .rg-fmt strong{color:var(--rouge)}
+.rg-etat{display:inline-block;font:700 .66rem/1 Montserrat,Helvetica,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;vertical-align:middle;margin-left:8px}
+.rg-etat.is-libre{background:#dcefe3;color:#145b36}
+.rg-etat.is-pris{background:#f6dcd5;color:#8c2c1b}
+.rg-slot .rg-etat{margin-left:0}
+.rg-detail-btns{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:18px}
+.rg .rg-lien{font-weight:600;text-decoration:none;color:var(--encre)}
+.rg .rg-lien:hover{color:var(--rouge)}
+
+/* Boutons */
+.rg .rg-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:0;border-radius:999px;background:var(--vert);color:#fff;font:600 .95rem Montserrat,Helvetica,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
+.rg .rg-btn:hover{background:var(--rouge);color:#fff}
+.rg .rg-btn:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+.rg .rg-btn-2{background:#fff;color:var(--vert);box-shadow:inset 0 0 0 1.5px var(--vert)}
+.rg .rg-btn-2:hover{background:var(--vert);color:#fff}
+
+/* Galerie */
+.rg-galerie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+
+/* Calculateur */
+.rg-calc{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:26px;align-items:start}
+.rg-tableau{background:#fff;border:1px solid var(--trait);border-radius:16px;overflow-x:auto}
+.rg-tableau table{width:100%;border-collapse:collapse;margin:0;background:none}
+.rg-tableau thead,.rg-tableau tbody,.rg-tableau tr{background:none;border:0}
+.rg-tableau th{font:700 .72rem/1.2 Montserrat,Helvetica,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--doux);text-align:left;padding:14px 12px;background:var(--sable);border:0}
+.rg-tableau td{padding:12px;border:0;border-top:1px solid var(--trait);font-size:.92rem;vertical-align:middle;background:none}
+.rg-tableau tr.is-sel td{background:#fbf3c6}
+.rg-tableau td:nth-child(2){font-weight:700;white-space:nowrap}
+.rg-tableau label{margin:0;font:inherit;cursor:pointer}
+.rg-tableau input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--vert);cursor:pointer}
+.rg-n{text-align:right;white-space:nowrap}
+.rg-tableau td.rg-n:last-child{font-weight:700;color:var(--rouge)}
+.rg-total{position:sticky;top:110px;background:var(--vert);color:#f3efe4;border-radius:16px;padding:24px}
+.rg-total p{margin:0}
+.rg-total label{display:block;margin:16px 0 8px;font-weight:600;color:#cfe0d6;font-size:.9rem}
+.rg-pas{display:flex;align-items:center;gap:8px}
+.rg-pas button{width:44px;height:44px;border:0;border-radius:10px;background:var(--vert-2);color:#fff;font-size:1.3rem;cursor:pointer}
+.rg-pas button:hover{background:#346b4d}
+.rg-pas input{width:70px;height:44px;margin:0;text-align:center;border:0;border-radius:10px;font:700 1.1rem Montserrat,Helvetica,sans-serif;background:#fff;color:var(--encre);box-shadow:none}
+.rg-somme{font:700 2.4rem/1.1 "Cormorant Garamond",Georgia,serif;color:var(--jaune);margin:18px 0 16px!important}
+.rg-total .rg-btn{width:100%;background:var(--jaune);color:var(--encre)}
+.rg-total .rg-btn:hover{background:#fff;color:var(--encre)}
+.rg-mention{font-size:.82rem;color:#cfe0d6;margin-top:12px!important}
+
+/* Conditions */
+.rg-conds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;background:#fff;border:1px solid var(--trait);border-radius:16px;overflow:hidden}
+.rg-conds>div{padding:22px 22px 24px;border-left:1px solid var(--trait)}
+.rg-conds>div:first-child{border-left:0}
+.rg-conds b{display:block;font:600 1.5rem "Cormorant Garamond",Georgia,serif;margin-bottom:6px}
+.rg-conds p{margin:0;font-size:.93rem;color:var(--doux)}
+
+/* Contact */
+.rg-contact{background:var(--vert);color:#f3efe4;padding:clamp(48px,6vw,84px) 0}
+.rg-contact h2{color:#fff;margin-bottom:14px}
+.rg-contact-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.rg-contact p{color:#cfe0d6}
+.rg-contact dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:22px 0 0}
+.rg-contact dt{font-weight:700;color:var(--jaune)}
+.rg-contact dd{margin:0}
+.rg .rg-contact dd a{color:#fff}
+.rg-form{background:var(--sable);color:var(--encre);border-radius:18px;padding:26px}
+.rg-form label{display:block;font-weight:600;font-size:.92rem;color:var(--encre);margin:0 0 16px}
+.rg-form input,.rg-form textarea{display:block;width:100%;margin:8px 0 0;border:1px solid var(--trait);border-radius:12px;padding:12px 14px;font:400 .95rem Montserrat,Helvetica,sans-serif;background:#fff;color:var(--encre);box-shadow:none;height:auto}
+.rg-form textarea{min-height:170px;resize:vertical}
+.rg-form input:focus,.rg-form textarea:focus{outline:2px solid var(--vert);border-color:var(--vert)}
+.rg-form-btns{display:flex;flex-wrap:wrap;gap:12px}
+.rg .rg-msg{margin:12px 0 0;color:var(--vert);font-weight:600;min-height:1.4em}
+
+/* Adaptations */
+@media (max-width:1024px){
+  .rg-portail,.rg-offre-tete,.rg-scene-grille,.rg-calc,.rg-contact-grille{grid-template-columns:1fr;gap:30px}
+  .rg-quatre,.rg-conds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rg-conds>div:nth-child(3){border-left:0}
+  .rg-conds>div:nth-child(n+3){border-top:1px solid var(--trait)}
+  .rg-total{position:static}
+}
+@media (max-width:640px){
+  .rg-in{padding:0 16px}
+  .rg-sommaire{font-size:1.25rem;gap:4px 20px}
+  .rg-trois,.rg-quatre,.rg-galerie,.rg-conds{grid-template-columns:1fr}
+  .rg-conds>div{border-left:0;border-top:1px solid var(--trait)}
+  .rg-conds>div:first-child{border-top:0}
+  .rg-cache-s{display:none}
+  .rg-tableau td,.rg-tableau th{padding:10px 8px}
+  .rg-tableau td:nth-child(2){white-space:normal}
+  .rg-etat{display:block;width:fit-content;margin:6px 0 0}
+}

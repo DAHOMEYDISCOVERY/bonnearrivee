@@ -19,6 +19,9 @@ final class SiteLayout
     public const HEADER_KEY = 'layout.header';
     public const FOOTER_KEY = 'layout.footer';
 
+    /** Ancien numéro du portail, remplacé par +229 01 67 11 01 10. */
+    private const ANCIEN_TELEPHONE = '+2290167110220';
+
     /** @var array<string, array{src:string, srcset:?string}> */
     private static array $images = [];
 
@@ -38,6 +41,12 @@ final class SiteLayout
     {
         $saved = SiteSetting::read(self::FOOTER_KEY);
         if (is_array($saved) && $saved !== []) {
+            // Ancien numéro du portail (remplacé en décembre 2026) : un pied de page
+            // enregistré avec ce numéro affiche le numéro actuel des valeurs par défaut.
+            if (isset($saved['phone']) && self::telHref((string) $saved['phone']) === self::ANCIEN_TELEPHONE) {
+                unset($saved['phone']);
+            }
+
             return $saved + self::defaultFooter();
         }
 
@@ -108,7 +117,7 @@ final class SiteLayout
 
     /**
      * Numéro de téléphone affiché → valeur de lien `tel:` (chiffres et « + »).
-     * « +229 01 67 11 02 20 » → « +2290167110220 ».
+     * « +229 01 67 11 01 10 » → « +2290167110110 ».
      */
     public static function telHref(string $display): string
     {

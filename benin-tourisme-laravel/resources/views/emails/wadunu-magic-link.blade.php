@@ -37,7 +37,7 @@
             </div>
             <p style="margin:24px 0 0;font-size:.85rem;color:#6a6a6a;line-height:1.55">
                 Une question ? Répondez simplement à cet email ou contactez-nous sur
-                <a href="https://wa.me/2290167110220" style="color:#00844d">WhatsApp</a>.
+                <a href="https://wa.me/2290167110110" style="color:#00844d">WhatsApp</a>.
             </p>
         </td></tr>
         <tr><td style="background:#0b3d2c;padding:16px 32px;color:rgba(255,255,255,.75);font-size:.72rem;text-align:center">

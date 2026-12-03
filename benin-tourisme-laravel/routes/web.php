@@ -174,6 +174,30 @@ foreach ([
     ])->name('organisez.'.$__slug);
 }
 
+/*
+ * Ambassades au Bénin : annuaire des représentations diplomatiques à Cotonou
+ * (données dans resources/data/ambassades.php). Lien dans le pied de page.
+ */
+Route::view('/ambassades-au-benin', 'pages.ambassades', [
+    'title' => 'Ambassades au Bénin — adresses, contacts et plans à Cotonou | Bonne Arrivée',
+    'description' => 'Toutes les ambassades et représentations diplomatiques au Bénin : adresses à Cotonou, téléphones, e-mails, horaires, quartiers et conseils pour vos démarches consulaires.',
+    'activeMenu' => null,
+    'headProfile' => 'standard',
+    'customContent' => null,
+])->name('ambassades');
+
+/*
+ * Régie publicitaire : offre, emplacements, tarifs (App\Support\Regie, prix
+ * modifiables dans l'admin) et demande de réservation. Lien dans le pied de page.
+ */
+Route::view('/regie-publicitaire', 'pages.regie-publicitaire', [
+    'title' => 'Régie publicitaire — bannières et tarifs | Bonne Arrivée',
+    'description' => 'Annoncez sur bonnearrivee.bj, le portail du tourisme au Bénin : bannières pleine largeur sur les pages Où dormir, Où manger, Où sortir, Se déplacer, Se divertir et Se dépenser. Tarifs, emplacements et réservation.',
+    'activeMenu' => null,
+    'headProfile' => 'standard',
+    'customContent' => null,
+])->name('regie');
+
 // Wa Dùnù — flow commande + magic link + catalogue prive
 // Limites de débit : 10 commandes et 30 validations par minute et par visiteur,
 // pour empêcher le remplissage de la table des commandes et les essais en série.

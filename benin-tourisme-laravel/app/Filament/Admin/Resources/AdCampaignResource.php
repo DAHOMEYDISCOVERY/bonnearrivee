@@ -93,6 +93,9 @@ class AdCampaignResource extends Resource
                 Tables\Columns\TextColumn::make('advertiser')->label('Annonceur')->searchable()->toggleable(),
                 Tables\Columns\TextColumn::make('placement')->label('Emplacement')->badge()
                     ->formatStateUsing(fn (string $state): string => AdCampaign::libelleEmplacement($state))->wrap(),
+                Tables\Columns\TextColumn::make('tarif')->label('Tarif / mois')
+                    ->state(fn (AdCampaign $r): string => ($p = \App\Support\Regie::prix($r->placement)) !== null ? \App\Support\Regie::format($p) : '—')
+                    ->toggleable(),
                 Tables\Columns\TextColumn::make('starts_at')->label('Début')->date('d/m/Y')->placeholder('—'),
                 Tables\Columns\TextColumn::make('ends_at')->label('Fin')->date('d/m/Y')->placeholder('—'),
                 Tables\Columns\IconColumn::make('is_active')->label('Active')->boolean(),

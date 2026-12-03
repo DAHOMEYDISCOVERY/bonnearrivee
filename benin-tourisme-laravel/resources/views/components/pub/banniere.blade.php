@@ -37,7 +37,7 @@
         @else
             <div class="pub-libre">
                 <div class="pub-cadre" aria-hidden="true"><span class="pub-coin a"></span><span class="pub-coin b"></span><span class="pub-coin c"></span><span class="pub-coin d"></span><b>Votre marque ici</b><small>{{ $format === 'large' ? 'Bannière pleine largeur · visuel 1920 × 600 px' : 'Bannière pleine largeur · visuel 1920 × 400 px' }}</small></div>
-                <a class="pub-btn" href="/sejourner/toutes-les-infos-pratiques/nous-contacter" aria-label="Réserver cet espace publicitaire{{ $page ? ' sur la page '.$page : '' }}">Réserver cet espace <span aria-hidden="true">→</span></a>
+                <a class="pub-btn" href="/regie-publicitaire?emplacement={{ $emplacement }}#rg-campagne" aria-label="Réserver cet espace publicitaire{{ $page ? ' sur la page '.$page : '' }}">Réserver cet espace <span aria-hidden="true">→</span></a>
             </div>
         @endif
     </div>

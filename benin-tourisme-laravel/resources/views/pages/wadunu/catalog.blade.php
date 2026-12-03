@@ -74,7 +74,7 @@
     </section>
 
     <footer class="wadunu-footer">
-        <p>Édité par <strong>Bonne Arrivée</strong> · Mise à jour continue · Une question ? <a href="https://wa.me/2290167110220" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+        <p>Édité par <strong>Bonne Arrivée</strong> · Mise à jour continue · Une question ? <a href="https://wa.me/2290167110110" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
     </footer>
 </div>
 @endsection

@@ -456,7 +456,7 @@
                     <span>J'ai un problème, comment vous joindre ?</span>
                     <span class="wd-faq__chevron">+</span>
                 </summary>
-                <p>Écrivez-nous sur <a href="https://wa.me/2290167110220" target="_blank" rel="noopener noreferrer">WhatsApp</a> — nous répondons dans la journée. Ou par email à contact@bonnearrivee.bj.</p>
+                <p>Écrivez-nous sur <a href="https://wa.me/2290167110110" target="_blank" rel="noopener noreferrer">WhatsApp</a> — nous répondons dans la journée. Ou par email à contact@bonnearrivee.bj.</p>
             </details>
         </div>
     </section>
@@ -471,7 +471,7 @@
                 <h2>Rejoignez le catalogue Wa Dùnù</h2>
                 <p>La sélection reste strictement éditoriale — mais nous restons ouverts à découvrir de nouvelles adresses. Écrivez-nous, présentez votre établissement, et nous viendrons y goûter.</p>
             </div>
-            <a class="wd-btn wd-btn--secondary wd-btn--lg" href="https://wa.me/2290167110220?text=Bonjour%2C%20je%20suis%20restaurateur%20au%20B%C3%A9nin%20et%20je%20souhaite%20proposer%20mon%20%C3%A9tablissement%20au%20catalogue%20Wa%20D%C3%B9n%C3%B9." target="_blank" rel="noopener noreferrer">
+            <a class="wd-btn wd-btn--secondary wd-btn--lg" href="https://wa.me/2290167110110?text=Bonjour%2C%20je%20suis%20restaurateur%20au%20B%C3%A9nin%20et%20je%20souhaite%20proposer%20mon%20%C3%A9tablissement%20au%20catalogue%20Wa%20D%C3%B9n%C3%B9." target="_blank" rel="noopener noreferrer">
                 Proposer mon restaurant <span aria-hidden="true">↗</span>
             </a>
         </div>

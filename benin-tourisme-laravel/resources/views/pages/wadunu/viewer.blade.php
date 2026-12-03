@@ -63,7 +63,7 @@
                 <p>Aucun PDF n'est disponible pour le moment. L'équipe Bonne Arrivée est en train de finaliser une nouvelle édition — revenez sur ce lien dans quelques heures.</p>
                 <p class="wv-empty__contact">
                     Un souci ? Écrivez-nous sur
-                    <a href="https://wa.me/2290167110220" target="_blank" rel="noopener">WhatsApp</a>.
+                    <a href="https://wa.me/2290167110110" target="_blank" rel="noopener">WhatsApp</a>.
                 </p>
             </div>
         </section>
@@ -81,7 +81,7 @@
             </article>
             <article class="wv-info__card">
                 <h3>Besoin d'aide ?</h3>
-                <p>Une adresse ne répond plus ? Un doute sur un contact ? Écrivez-nous sur <a href="https://wa.me/2290167110220" target="_blank" rel="noopener">WhatsApp</a> — nous répondons dans la journée.</p>
+                <p>Une adresse ne répond plus ? Un doute sur un contact ? Écrivez-nous sur <a href="https://wa.me/2290167110110" target="_blank" rel="noopener">WhatsApp</a> — nous répondons dans la journée.</p>
             </article>
         </div>
     </section>

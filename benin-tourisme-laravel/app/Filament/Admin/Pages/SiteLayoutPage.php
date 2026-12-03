@@ -92,7 +92,7 @@ class SiteLayoutPage extends Page implements HasForms
                             Textarea::make('footer.address')->label('Adresse')->rows(2)
                                 ->helperText('Une ligne par ligne d\'adresse.'),
                             TextInput::make('footer.phone')->label('Téléphone')->maxLength(40)
-                                ->helperText('Tel qu\'il doit s\'afficher, ex. +229 01 67 11 02 20. Le lien d\'appel est calculé automatiquement.')
+                                ->helperText('Tel qu\'il doit s\'afficher, ex. +229 01 67 11 01 10. Le lien d\'appel est calculé automatiquement.')
                                 ->regex('/^\+?[\d\s.()-]{6,}$/'),
                             TextInput::make('footer.email')->label('E-mail')->email()->maxLength(120),
                         ]),

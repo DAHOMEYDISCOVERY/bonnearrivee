@@ -14,6 +14,14 @@
     $__legalUrls = array_map(fn ($l) => rtrim((string) ($l['url'] ?? ''), '/'), $__legal);
     // Les liens légaux passent dans la barre du bas : on les retire de la colonne de boutons.
     $__buttons = array_values(array_filter($__footer['buttons'] ?? [], fn ($b) => ! in_array(rtrim((string) ($b['url'] ?? ''), '/'), $__legalUrls, true)));
+    // Boutons ajoutés par le code (config site_layout.footer.pinned) : affichés même quand
+    // le pied de page a été enregistré dans l'admin, sans doublon si l'admin les a déjà.
+    $__btnUrls = array_map(fn ($b) => rtrim((string) ($b['url'] ?? ''), '/'), $__buttons);
+    foreach ((array) config('site_layout.footer.pinned', []) as $__p) {
+        if (! empty($__p['url']) && ! in_array(rtrim((string) $__p['url'], '/'), $__btnUrls, true)) {
+            $__buttons[] = $__p;
+        }
+    }
 @endphp
 <footer role="contentinfo" class="site-footer">
         <div class="woody_footer grid-x">
