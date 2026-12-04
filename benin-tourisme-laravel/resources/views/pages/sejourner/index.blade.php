@@ -121,7 +121,7 @@
         </article>
     </section>
 
-    <section class="benin-emerv-cta">
+    <!--ba-envies--><section class="benin-emerv-cta">
         <div>
             <p class="benin-emerv-cta__eyebrow">Sélection éditoriale</p>
             <h2>La vie s'émerveille au Bénin</h2>
@@ -136,7 +136,7 @@
             <img src="/assets/img/ganvie-640x480.webp" alt="Ganvié">
             <img src="/assets/img/aeroport-640x480.webp" alt="Comment venir">
         </div>
-    </section>
+    </section><!--/ba-envies-->
 </div>
 @endverbatim
 

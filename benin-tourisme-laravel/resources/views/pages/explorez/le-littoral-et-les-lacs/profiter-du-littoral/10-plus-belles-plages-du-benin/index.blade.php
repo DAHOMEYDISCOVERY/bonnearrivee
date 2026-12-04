@@ -278,7 +278,7 @@
 />
 </x-card>@verbatim</div></div></div><div class="swiper-controls "><div class="swiper-nav"><div class="swiper-button-prev"><i aria-hidden="true" class="wicon wicon-026-precedent"></i></div><div class="swiper-button-next"><i aria-hidden="true" class="wicon wicon-025-suivant"></i></div></div></div></div></div></div></div></article></section>
         </div>
-                        <div class="page-section page-section-15" id="pageSection-15">
+                        <!--ba-envies--><div class="page-section page-section-15" id="pageSection-15">
             <section data-uuid="a3a7a263-3880-4f43-90e6-dfa56a3fbdea" data-location-lat="" data-location-lng=""  class="section padd-top-md padd-bottom-md marg-top-none marg-bottom-lg" ><header class="section-header-wrapper grid-container grid-large-container container-min"><div class="section-header text-center"><div class="section-titles flex-container flex-dir-column align-middle align-center text-center"><div class="section-texts has-pretitle has-title"><span class="section-pretitle block-span">La vie s'invente au Bénin</span><h2 class="section-title">D'autres envies ?</h2></div></div></div></header><article class="section-layout-wrapper grid-container grid-large-container"><div class="grid_1col_tpl_01 grid-x align-middle grid-padding-x grid-padding-y"><div class="cell xmedium-down-order-9"><div class="woody-component woody-component-focus tpl_321 no-sessions" data-equalizer="data-equalizer"><div class="woody-mobile-swiper swiper swiper-container  swResp" data-columns="1"><div class="grid-x grid-padding-y grid-padding-x swRespW " role="list"><div class="cell large-6 swRespS "  role="listitem">@endverbatim<x-card
     classes="card overlayedCard isRel tpl_03 img-offset ratio_4_3"
     postId="713"
@@ -352,7 +352,7 @@
     :nosnippet="true"
 />
 </x-card>@verbatim</div><div class="cell large-6"></div></div></div></div></div></div></article></section>
-        </div>
+        </div><!--/ba-envies-->
                         
                     </div>
 @endverbatim

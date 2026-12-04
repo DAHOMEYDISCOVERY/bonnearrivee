@@ -261,7 +261,7 @@
 />
 </x-card>@verbatim</div></div></div></div></div></div></article></section>
         </div>
-                        <div class="page-section page-section-1" id="pageSection-1">
+                        <!--ba-envies--><div class="page-section page-section-1" id="pageSection-1">
             <section data-uuid="b32f48f7-ed80-42e5-8833-e860e703c950" data-location-lat="" data-location-lng=""  class="section padd-top-md padd-bottom-md marg-top-none marg-bottom-none" ><header class="section-header-wrapper grid-container grid-large-container container-min"><div class="section-header text-center"><div class="section-titles flex-container flex-dir-column align-middle align-center text-center"><div class="section-texts has-pretitle has-title"><span class="section-pretitle block-span">D'autres suggestions</span><h2 class="section-title">La vie s'invente au Bénin</h2></div></div></div></header><article class="section-layout-wrapper grid-container grid-large-container"><div class="grid_1col_tpl_01 grid-x align-middle grid-padding-x grid-padding-y"><div class="cell xmedium-down-order-9"><div class="woody-component woody-component-focus tpl_321 no-sessions" data-equalizer="data-equalizer"><div class="woody-mobile-swiper swiper swiper-container  swResp" data-columns="1"><div class="grid-x grid-padding-y grid-padding-x swRespW " role="list"><div class="cell large-6 swRespS "  role="listitem">@endverbatim<x-card
     classes="card overlayedCard isRel tpl_03 img-offset ratio_4_3"
     postId="706"
@@ -344,7 +344,7 @@
     :nosnippet="true"
 />
 </x-card>@verbatim</div><div class="cell large-6"></div></div></div></div></div></div></article></section>
-        </div>
+        </div><!--/ba-envies-->
                         
                     </div>
 @endverbatim

@@ -87,6 +87,7 @@ final class SeoMarkup
         if (! in_array($cheminFr, ['/', '/actualites'], true)) {
             $html = self::descendreEcosysteme($html, \App\Support\Seo::theme($cheminFr));
         }
+        $html = self::descendreEnvies($html);
 
         // 1. Ancien graphe du thème d'origine : retiré.
         $html = (string) preg_replace('#<script\b[^>]*class="benin-schema-graph"[^>]*>.*?</script>#is', '', $html);
@@ -342,35 +343,54 @@ final class SeoMarkup
         $style = '--z-fonce:'.$c('fonce', '#0b3d2c').';--z-accent:'.$c('accent', '#fcd116').';--z-doux:'.$c('doux', '#f6f3ec');
 
         return substr($reste, 0, $ici)
-            .'<div class="ba-eco-zone" style="'.$style.'">'.self::bandeauPartenaires().$zone.'</div>'
+            .'<div class="ba-eco-zone" style="'.$style.'">'.self::stylesPartenaires().$zone.'</div><!--/ba-eco-zone-->'
             .substr($reste, $ici);
     }
 
-    /** Bandeau d'annonce des sections partenaires (aplat uni, pas de titre H2). */
-    private static function bandeauPartenaires(): string
+    /** Couleurs de la zone partenaires (aplats unis aux couleurs de la page). */
+    private static function stylesPartenaires(): string
     {
-        $t = [
-            'fr' => ['Avec nos partenaires', 'Circuits, hébergements et activités pour organiser votre séjour'],
-            'en' => ['With our partners', 'Tours, accommodation and activities to plan your stay'],
-            'es' => ['Con nuestros socios', 'Circuitos, alojamientos y actividades para organizar su estancia'],
-            'pt' => ['Com os nossos parceiros', 'Circuitos, hospedagem e atividades para organizar a sua estadia'],
-            'zh' => ['合作伙伴推荐', '线路、住宿与活动，助您安排行程'],
-        ][app()->getLocale()] ?? null;
-        if ($t === null) {
-            return '';
-        }
-
-        return '<div class="ba-eco-intro" role="note"><style>'
-            .'.ba-eco-intro{background:var(--z-fonce,#0b3d2c);color:#fff;padding:clamp(1.6rem,4vw,2.4rem) 1.25rem;text-align:center}'
-            .'.ba-eco-intro__k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--z-accent,#fcd116);margin-bottom:.45rem}'
+        return '<style>'
             .'.ba-eco-item--clair{background:#fff}.ba-eco-item--doux{background:var(--z-doux)}.ba-eco-item--fonce{background:var(--z-fonce)}'
             .'.ba-eco-zone section.section{background-color:transparent!important;background-image:none!important}'
             .'.ba-eco-zone .section-title{color:var(--z-fonce)!important}'
             .'.ba-eco-zone .section-pretitle{color:var(--z-fonce)!important;opacity:.72}'
             .'.ba-eco-item--fonce .section-title,.ba-eco-item--fonce .section-pretitle{color:#fff!important;opacity:1}'
             .'.ba-eco-zone .bg-filigrane::before,.ba-eco-zone .bg-filigrane::after{opacity:.08}'
-            .'.ba-eco-intro__t{margin:0 auto;max-width:46ch;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.4;font-weight:600;color:#fff}'
-            .'</style><span class="ba-eco-intro__k">'.e($t[0]).'</span><p class="ba-eco-intro__t">'.e($t[1]).'</p></div>'."\n";
+            .'</style>';
+    }
+
+    /**
+     * Sections « D'autres envies ? / La vie s'invente au Bénin » (repères
+     * <!--ba-envies--> posés dans les vues) : tout en bas, juste avant le pied
+     * de page, après les sections partenaires.
+     */
+    private static function descendreEnvies(string $html): string
+    {
+        if (! preg_match_all('#<!--ba-envies-->.*?<!--/ba-envies-->#s', $html, $blocs)) {
+            return $html;
+        }
+        $depart = (int) strpos($html, '<!--ba-envies-->');
+        $reste = (string) preg_replace('#<!--ba-envies-->.*?<!--/ba-envies-->#s', '', $html);
+        foreach (['<!--/ba-seoplus-->', '<!--/ba-eco-zone-->'] as $repere) {
+            $f = strpos($reste, $repere);
+            if ($f !== false) {
+                $depart = max($depart, $f + strlen($repere));
+            }
+        }
+        $cibles = array_filter([
+            stripos($reste, '</main>', $depart),
+            stripos($reste, '<div class="site-footer-container"', $depart),
+        ], static fn ($p) => $p !== false);
+        if ($cibles === []) {
+            return $html;
+        }
+        $ici = min($cibles);
+
+        return substr($reste, 0, $ici)
+            .'<div class="ba-envies"><style>.ba-envies .bg-primary .section-pretitle{color:#fff!important;opacity:.9}</style>'
+            .implode("\n", $blocs[0]).'</div>'
+            .substr($reste, $ici);
     }
 
     /** Position juste après le </div> qui ferme le <div> ouvert en $debut, ou null. */
