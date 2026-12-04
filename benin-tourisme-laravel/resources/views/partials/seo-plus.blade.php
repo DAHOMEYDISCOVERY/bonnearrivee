@@ -27,6 +27,10 @@
     $__seoCss = public_path('assets/ba-seoplus.css');
 @endphp
 @if ($__seoChemin !== '/' && ($__seoFaq || $__seoLiens))
+{{-- Repères lus par App\Http\Middleware\SeoMarkup : ce bloc est remonté juste
+     après le contenu de la page, avant les sections circuits et partenaires
+     (écosystème), qui restent ainsi en fin de page. --}}
+<!--ba-seoplus-->
 <link rel="stylesheet" href="/assets/ba-seoplus.css?v={{ @filemtime($__seoCss) }}">
 <div class="bsp bsp--{{ $__seoT['cle'] }}" style="--bsp-fonce:{{ $__seoT['fonce'] }};--bsp-accent:{{ $__seoT['accent'] }};--bsp-doux:{{ $__seoT['doux'] }}">
 @if ($__seoFaq)
@@ -107,9 +111,13 @@
                 </div>
                 @include('partials.motif', ['motif' => $__seoT['motif'], 'classe' => 'bsp-motif bsp-motif--cote'])
             </header>
+@php
+    $__seoL = \App\Support\Equilibre::largeurs(count($__seoLiens), 4);
+    $__seoLt = \App\Support\Equilibre::largeurs(count($__seoLiens), 2);
+@endphp
             <ul class="bsp-cartes">
 @foreach ($__seoLiens as $__url => $__label)
-                <li><a class="bsp-carte" href="{{ $__url }}">
+                <li style="--bsp-l:{{ $__seoL[$loop->index] }};--bsp-lt:{{ $__seoLt[$loop->index] }}"><a class="bsp-carte" href="{{ $__url }}">
                     <img src="/assets/img/{{ $__seoVignettes[$__url] ?? 'paysage-640x480.webp' }}" alt="" width="640" height="480" loading="lazy" decoding="async">
                     <span class="bsp-carte__bloc"><span class="bsp-carte__txt"><small>{{ $__seoRubrique($__url) }}</small><strong>{{ $__label }}</strong></span><span class="bsp-fl" aria-hidden="true">→</span></span>
                 </a></li>
@@ -126,4 +134,5 @@
     'mainEntity' => array_map(fn ($qr) => ['@type' => 'Question', 'name' => $qr[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qr[1]]], $__seoFaq['questions']),
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 @endif
+<!--/ba-seoplus-->
 @endif

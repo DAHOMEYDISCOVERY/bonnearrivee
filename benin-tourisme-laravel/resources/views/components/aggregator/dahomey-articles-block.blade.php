@@ -39,7 +39,8 @@
     };
 @endphp
 @if($items->isNotEmpty())
-<div class="page-section">
+<!--ba-eco-->
+<div class="page-section" data-ba-ecosysteme="dahomey-articles-block">
     <section class="section {{ $bgClass }} padd-top-sm padd-bottom-sm">
         <article class="section-layout-wrapper grid-container">
             @if($title || $pretitle || $description)
@@ -90,4 +91,5 @@
         </article>
     </section>
 </div>
+<!--/ba-eco-->
 @endif

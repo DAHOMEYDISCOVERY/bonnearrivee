@@ -36,9 +36,14 @@
         $count % 2 === 0  => 2,
         default           => min($count, 4),
     };
+    // Nombres qui ne se divisent pas (5, 7…) : rangées de tailles proches,
+    // chaque card élargie pour remplir sa rangée (App\Support\Equilibre).
+    $largeurs = \App\Support\Equilibre::largeurs($count, $largeUp);
+    $largeursMoyen = \App\Support\Equilibre::largeurs($count, 2);
 @endphp
 @if($items->isNotEmpty())
-<div class="page-section">
+<!--ba-eco-->
+<div class="page-section" data-ba-ecosysteme="circuits-block">
     <section class="section {{ $bgClass }} padd-top-sm padd-bottom-sm">
         <article class="section-layout-wrapper grid-container">
             @if($title || $pretitle || $description)
@@ -56,9 +61,9 @@
                     </div>
                 </div>
             @endif
-            <div class="grid-x grid-margin-x grid-margin-y small-up-1 medium-up-2 large-up-{{ $largeUp }} align-stretch" data-ba-dynamique>
+            <div class="grid-x grid-margin-x grid-margin-y align-stretch" data-ba-dynamique>
                 @foreach($items as $item)
-                    <div class="cell">
+                    <div class="cell small-12 medium-{{ $largeursMoyen[$loop->index] }} large-{{ $largeurs[$loop->index] }}">
                         <a href="{{ $item->url }}" target="_blank" rel="noopener noreferrer"
                            class="card overlayedCard isRel tpl_05 ratio_4_3"
                            style="display:block;position:relative;overflow:hidden;border-radius:.25rem;height:100%;min-height:16rem">
@@ -99,4 +104,5 @@
         </article>
     </section>
 </div>
+<!--/ba-eco-->
 @endif

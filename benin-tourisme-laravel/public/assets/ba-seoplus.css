@@ -85,9 +85,11 @@
 /* --- « À voir aussi » --- */
 .bsp-voir{padding:clamp(3.5rem,8vw,5.5rem) 0;background:#fff}
 .bsp-faq + .bsp-voir{background:#fff}
-.bsp-cartes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem}
-.bsp-cartes li{margin:0}
-.bsp-carte{position:relative;display:block;aspect-ratio:4/5;border-radius:26px;overflow:hidden;isolation:isolate;background:var(--bsp-fonce);color:#fff!important;text-decoration:none!important;box-shadow:0 26px 50px -36px rgba(0,0,0,.6)}
+/* Cartes équilibrées : grille de 12 colonnes, largeur calculée par App\Support\Equilibre
+   (aucune ligne à moitié vide ; toutes les cartes ont la même hauteur). */
+.bsp-cartes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.1rem}
+.bsp-cartes li{margin:0;grid-column:span var(--bsp-l,3);min-width:0}
+.bsp-carte{position:relative;display:block;height:clamp(320px,30vw,440px);border-radius:26px;overflow:hidden;isolation:isolate;background:var(--bsp-fonce);color:#fff!important;text-decoration:none!important;box-shadow:0 26px 50px -36px rgba(0,0,0,.6)}
 .bsp-carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .bsp-carte::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.16);transition:background .35s}
 .bsp-carte:hover img,.bsp-carte:focus-visible img{transform:scale(1.06)}
@@ -100,6 +102,8 @@
 .bsp-carte:hover .bsp-fl{transform:translateX(3px)}
 
 @media (max-width:980px){
+  .bsp-cartes li{grid-column:span var(--bsp-lt,6)}
+  .bsp-carte{height:clamp(260px,40vw,360px)}
   .bsp-volet{grid-template-columns:1fr}
   .bsp-volet__panneau{position:relative;top:auto}
   .bsp-mosaique{grid-template-columns:1fr 1fr}
@@ -123,5 +127,6 @@
   .bsp-cartes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;padding-bottom:.4rem;scrollbar-width:none}
   .bsp-cartes::-webkit-scrollbar{display:none}
   .bsp-cartes li{flex:0 0 72%;scroll-snap-align:start}
+  .bsp-carte{height:auto;aspect-ratio:4/5}
 }
 @media (prefers-reduced-motion:reduce){.bsp *{transition:none!important}}

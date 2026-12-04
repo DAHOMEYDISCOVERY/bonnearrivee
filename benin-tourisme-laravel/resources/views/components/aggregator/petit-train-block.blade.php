@@ -21,7 +21,8 @@
     $largeUp = min(max($items->count(), 1), 3);
 @endphp
 @if($items->isNotEmpty())
-<div class="page-section">
+<!--ba-eco-->
+<div class="page-section" data-ba-ecosysteme="petit-train-block">
     <section class="section padd-top-sm padd-bottom-sm">
         <article class="section-layout-wrapper grid-container">
             @if($title)
@@ -67,4 +68,5 @@
         </article>
     </section>
 </div>
+<!--/ba-eco-->
 @endif

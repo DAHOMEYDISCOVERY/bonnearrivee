@@ -27,7 +27,8 @@
     $items = $aggregator->accommodations($filters, $limit);
 @endphp
 @if($items->isNotEmpty())
-<div class="page-section benin-agg-hebergements">
+<!--ba-eco-->
+<div class="page-section benin-agg-hebergements" data-ba-ecosysteme="accommodations-block">
     <section class="section padd-top-md padd-bottom-md">
         <article class="section-layout-wrapper grid-container">
             @if($pretitle || $title)
@@ -85,4 +86,5 @@
         </article>
     </section>
 </div>
+<!--/ba-eco-->
 @endif

@@ -22,7 +22,8 @@
     $swiperOptions = '{"slidesPerView":1,"centeredSlides":false,"initialSlide":0,"spaceBetween":30,"breakpoints":{"1024":{"slidesPerView":4,"centeredSlides":false,"initialSlide":0},"767":{"slidesPerView":2,"centeredSlides":false}}}';
 @endphp
 @if($items->isNotEmpty())
-<div class="page-section">
+<!--ba-eco-->
+<div class="page-section" data-ba-ecosysteme="attractions-block">
     <section class="section bg-motif padd-top-sm padd-bottom-sm marg-top-md marg-bottom-md">
         <header class="section-header-wrapper grid-container grid-default container-min">
             <div class="section-header text-center">
@@ -87,4 +88,5 @@
         </article>
     </section>
 </div>
+<!--/ba-eco-->
 @endif

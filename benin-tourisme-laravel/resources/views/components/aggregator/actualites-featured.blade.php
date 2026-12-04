@@ -37,7 +37,8 @@
     ];
 @endphp
 @if($items->isNotEmpty())
-<div class="page-section">
+<!--ba-eco-->
+<div class="page-section" data-ba-ecosysteme="actualites-featured">
     <section class="section bg-motif padd-top-md padd-bottom-sm marg-top-none marg-bottom-none">
         <article class="section-layout-wrapper grid-container grid-default">
             <div class="grid_1col_tpl_01 grid-x align-middle grid-padding-x grid-padding-y">
@@ -84,4 +85,5 @@
         </article>
     </section>
 </div>
+<!--/ba-eco-->
 @endif

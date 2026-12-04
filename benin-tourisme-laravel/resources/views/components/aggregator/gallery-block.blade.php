@@ -15,7 +15,8 @@
     'photos' => [],
 ])
 @if(count($photos) > 0)
-<div class="page-section">
+<!--ba-eco-->
+<div class="page-section" data-ba-ecosysteme="gallery-block">
     <section class="section padd-top-sm padd-bottom-sm marg-top-none marg-bottom-none is-full-width">
         <article class="section-layout-wrapper">
             <div class="grid_1col_tpl_01 grid-x align-middle grid-padding-x grid-padding-y">
@@ -64,4 +65,5 @@
         </article>
     </section>
 </div>
+<!--/ba-eco-->
 @endif

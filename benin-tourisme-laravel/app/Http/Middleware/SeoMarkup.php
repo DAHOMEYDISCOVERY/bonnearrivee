@@ -75,6 +75,19 @@ final class SeoMarkup
         $cheminFr = ContentLayer::normalisePath(is_string($partage) && $partage !== '' ? $partage : request()->getPathInfo());
         $url = Locales::absolute(Locales::supported($locale) ? $locale : 'fr', $cheminFr);
 
+        // 0. « Bon à savoir » et « À voir aussi » juste après le contenu de la
+        //    page : les sections circuits et partenaires (écosystème) passent
+        //    en fin de page.
+        $html = self::remonterSeoPlus($html);
+
+        // 0 bis. Sections de l'écosystème (circuits, hébergements partenaires,
+        //    articles Dahomey Mag et Wanilo, transferts, ateliers…) : toujours
+        //    en fin de page, sauf sur l'accueil et les actualités, dont elles
+        //    sont le contenu.
+        if (! in_array($cheminFr, ['/', '/actualites'], true)) {
+            $html = self::descendreEcosysteme($html);
+        }
+
         // 1. Ancien graphe du thème d'origine : retiré.
         $html = (string) preg_replace('#<script\b[^>]*class="benin-schema-graph"[^>]*>.*?</script>#is', '', $html);
 
@@ -225,6 +238,102 @@ final class SeoMarkup
         }
 
         return $liste;
+    }
+
+    /**
+     * Déplace le bloc compris entre <!--ba-seoplus--> et <!--/ba-seoplus-->
+     * (partials/seo-plus) juste après le conteneur principal de la page
+     * (div.content-wrapper ou div.site-content). Tout ce qui suivait ce
+     * conteneur (circuits, hébergements partenaires, publicités…) se
+     * retrouve ainsi après lui. En cas de doute, la page reste inchangée.
+     */
+    private static function remonterSeoPlus(string $html): string
+    {
+        $ouv = '<!--ba-seoplus-->';
+        $ferm = '<!--/ba-seoplus-->';
+        $d = strpos($html, $ouv);
+        $f = $d === false ? false : strpos($html, $ferm, $d);
+        if ($d === false || $f === false) {
+            return $html;
+        }
+        $fin = $f + strlen($ferm);
+        $avant = substr($html, 0, $d);
+        $corps = stripos($avant, '<body');
+        if ($corps === false) {
+            return $html;
+        }
+
+        if (! preg_match_all('#<div\b[^>]*\bclass="(?:[^"]*\s)?(?:content-wrapper|site-content)(?:\s[^"]*)?"[^>]*>#i', $avant, $cands, PREG_OFFSET_CAPTURE, $corps)) {
+            return $html;
+        }
+        foreach ($cands[0] as [, $pos]) {
+            $finRacine = self::finDiv($avant, (int) $pos);
+            if ($finRacine === null) {
+                continue;
+            }
+            $entre = substr($avant, $finRacine);
+            $sansScripts = (string) preg_replace('#<(script|style)\b.*?</\1\s*>#is', '', $entre);
+            if (! preg_match('#<(?:div|section|aside|article)\b#i', $sansScripts)) {
+                return $html; // rien à faire passer après
+            }
+
+            return substr($avant, 0, $finRacine).substr($html, $d, $fin - $d).$entre.substr($html, $fin);
+        }
+
+        return $html;
+    }
+
+    /**
+     * Rassemble les blocs entre <!--ba-eco--> et <!--/ba-eco-->
+     * (components/aggregator/*) et les place, dans leur ordre d'origine,
+     * en fin de page : avant </main>, ou avant le pied de page quand le
+     * <main> se ferme plus haut. En cas de doute, la page reste inchangée.
+     */
+    private static function descendreEcosysteme(string $html): string
+    {
+        if (! preg_match_all('#<!--ba-eco-->.*?<!--/ba-eco-->#s', $html, $blocs)) {
+            return $html;
+        }
+        $reste = (string) preg_replace('#<!--ba-eco-->.*?<!--/ba-eco-->#s', '', $html);
+
+        // Point de départ : là où se trouvait le premier bloc, ou après le bloc
+        // « Bon à savoir / À voir aussi » s'il vient plus bas.
+        $depart = (int) strpos($html, '<!--ba-eco-->');
+        $f = strpos($reste, '<!--/ba-seoplus-->');
+        if ($f !== false) {
+            $depart = max($depart, $f + strlen('<!--/ba-seoplus-->'));
+        }
+
+        $cibles = array_filter([
+            stripos($reste, '</main>', $depart),
+            stripos($reste, '<div class="site-footer-container"', $depart),
+        ], static fn ($p) => $p !== false);
+        if ($cibles === []) {
+            return $html;
+        }
+        $ici = min($cibles);
+
+        return substr($reste, 0, $ici).implode("\n", $blocs[0]).substr($reste, $ici);
+    }
+
+    /** Position juste après le </div> qui ferme le <div> ouvert en $debut, ou null. */
+    private static function finDiv(string $s, int $debut): ?int
+    {
+        if (! preg_match_all('#<!--.*?-->|<(script|style)\b.*?</\1\s*>|<(/?)div\b[^>]*>#is', $s, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE, $debut)) {
+            return null;
+        }
+        $prof = 0;
+        foreach ($m as $t) {
+            if (! isset($t[2]) || $t[2][1] < 0) {
+                continue; // commentaire, script ou style
+            }
+            $prof += $t[2][0] === '/' ? -1 : 1;
+            if ($prof === 0) {
+                return $t[0][1] + strlen($t[0][0]);
+            }
+        }
+
+        return null;
     }
 
     private static function texte(string $s): string

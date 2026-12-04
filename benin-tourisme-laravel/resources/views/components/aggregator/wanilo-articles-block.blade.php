@@ -22,7 +22,8 @@
     $largeUp = min(max($items->count(), 1), 4);
 @endphp
 @if($items->isNotEmpty())
-<div class="page-section">
+<!--ba-eco-->
+<div class="page-section" data-ba-ecosysteme="wanilo-articles-block">
     <section class="section {{ $bgClass }} padd-top-sm padd-bottom-sm">
         <article class="section-layout-wrapper grid-container">
             @if($showBanner)
@@ -87,4 +88,5 @@
         </article>
     </section>
 </div>
+<!--/ba-eco-->
 @endif
