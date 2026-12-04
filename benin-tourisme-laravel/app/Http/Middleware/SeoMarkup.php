@@ -85,7 +85,7 @@ final class SeoMarkup
         //    en fin de page, sauf sur l'accueil et les actualités, dont elles
         //    sont le contenu.
         if (! in_array($cheminFr, ['/', '/actualites'], true)) {
-            $html = self::descendreEcosysteme($html);
+            $html = self::descendreEcosysteme($html, \App\Support\Seo::theme($cheminFr));
         }
 
         // 1. Ancien graphe du thème d'origine : retiré.
@@ -289,7 +289,7 @@ final class SeoMarkup
      * en fin de page : avant </main>, ou avant le pied de page quand le
      * <main> se ferme plus haut. En cas de doute, la page reste inchangée.
      */
-    private static function descendreEcosysteme(string $html): string
+    private static function descendreEcosysteme(string $html, array $theme = []): string
     {
         if (! preg_match_all('#<!--ba-eco-->.*?<!--/ba-eco-->#s', $html, $blocs)) {
             return $html;
@@ -313,7 +313,64 @@ final class SeoMarkup
         }
         $ici = min($cibles);
 
-        return substr($reste, 0, $ici).implode("\n", $blocs[0]).substr($reste, $ici);
+        // Ordre de lecture : circuits, hébergements, activités, déplacements,
+        // puis lectures (articles, galerie). Ordre d'origine conservé à égalité.
+        $rang = ['circuits-block' => 1, 'hebergements-onglets' => 2, 'accommodations-block' => 2,
+            'attractions-block' => 3, 'petit-train-block' => 3, 'vehicles-transfers-block' => 4,
+            'gallery-block' => 5, 'dahomey-articles-block' => 6, 'wanilo-articles-block' => 6, 'actualites-featured' => 6];
+        $liste = [];
+        foreach ($blocs[0] as $i => $b) {
+            $type = preg_match('#data-ba-ecosysteme="([^"]+)"#', $b, $t) ? $t[1] : '';
+            $liste[] = [$rang[$type] ?? 5, $i, $b];
+        }
+        usort($liste, static fn ($a, $b) => [$a[0], $a[1]] <=> [$b[0], $b[1]]);
+
+        // Couleurs de la page (App\Support\Seo::theme) : fonds unis qui
+        // alternent clair / teinté, la section hébergements en aplat foncé.
+        $zone = '';
+        $clair = true;
+        foreach ($liste as [, , $bloc]) {
+            if (str_contains($bloc, 'data-ba-ecosysteme="hebergements-onglets"')) {
+                $ton = 'fonce';
+            } else {
+                $ton = $clair ? 'clair' : 'doux';
+                $clair = ! $clair;
+            }
+            $zone .= '<div class="ba-eco-item ba-eco-item--'.$ton.'">'.$bloc.'</div>'."\n";
+        }
+        $c = static fn (string $k, string $defaut) => preg_match('/^#[0-9a-f]{3,8}$/i', (string) ($theme[$k] ?? '')) ? $theme[$k] : $defaut;
+        $style = '--z-fonce:'.$c('fonce', '#0b3d2c').';--z-accent:'.$c('accent', '#fcd116').';--z-doux:'.$c('doux', '#f6f3ec');
+
+        return substr($reste, 0, $ici)
+            .'<div class="ba-eco-zone" style="'.$style.'">'.self::bandeauPartenaires().$zone.'</div>'
+            .substr($reste, $ici);
+    }
+
+    /** Bandeau d'annonce des sections partenaires (aplat uni, pas de titre H2). */
+    private static function bandeauPartenaires(): string
+    {
+        $t = [
+            'fr' => ['Avec nos partenaires', 'Circuits, hébergements et activités pour organiser votre séjour'],
+            'en' => ['With our partners', 'Tours, accommodation and activities to plan your stay'],
+            'es' => ['Con nuestros socios', 'Circuitos, alojamientos y actividades para organizar su estancia'],
+            'pt' => ['Com os nossos parceiros', 'Circuitos, hospedagem e atividades para organizar a sua estadia'],
+            'zh' => ['合作伙伴推荐', '线路、住宿与活动，助您安排行程'],
+        ][app()->getLocale()] ?? null;
+        if ($t === null) {
+            return '';
+        }
+
+        return '<div class="ba-eco-intro" role="note"><style>'
+            .'.ba-eco-intro{background:var(--z-fonce,#0b3d2c);color:#fff;padding:clamp(1.6rem,4vw,2.4rem) 1.25rem;text-align:center}'
+            .'.ba-eco-intro__k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--z-accent,#fcd116);margin-bottom:.45rem}'
+            .'.ba-eco-item--clair{background:#fff}.ba-eco-item--doux{background:var(--z-doux)}.ba-eco-item--fonce{background:var(--z-fonce)}'
+            .'.ba-eco-zone section.section{background-color:transparent!important;background-image:none!important}'
+            .'.ba-eco-zone .section-title{color:var(--z-fonce)!important}'
+            .'.ba-eco-zone .section-pretitle{color:var(--z-fonce)!important;opacity:.72}'
+            .'.ba-eco-item--fonce .section-title,.ba-eco-item--fonce .section-pretitle{color:#fff!important;opacity:1}'
+            .'.ba-eco-zone .bg-filigrane::before,.ba-eco-zone .bg-filigrane::after{opacity:.08}'
+            .'.ba-eco-intro__t{margin:0 auto;max-width:46ch;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.4;font-weight:600;color:#fff}'
+            .'</style><span class="ba-eco-intro__k">'.e($t[0]).'</span><p class="ba-eco-intro__t">'.e($t[1]).'</p></div>'."\n";
     }
 
     /** Position juste après le </div> qui ferme le <div> ouvert en $debut, ou null. */
