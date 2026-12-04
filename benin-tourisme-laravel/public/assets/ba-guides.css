@@ -1,43 +1,125 @@
-/* Guides pratiques (Que voir au Bénin, Que faire à Cotonou, Budget, Retour aux racines).
-   Colonne de lecture, aplats unis, couleurs du site. */
-.bg-guide{background:#fff;padding:clamp(1.5rem,4vw,3rem) 0 clamp(2.5rem,6vw,4.5rem)}
-.bg-guide__in{max-width:860px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem);font-family:Montserrat,Helvetica,Arial,sans-serif;color:#24302a}
-.bg-guide__chapo{margin:0 0 2rem;font-size:clamp(1.08rem,1.6vw,1.22rem);line-height:1.7;color:#1d2a23;font-weight:500}
-.bg-guide__sommaire{background:#f6f3ec;border-radius:20px;padding:1.3rem 1.5rem;margin:0 0 2.5rem}
-.bg-guide__sommaire-t{margin:0 0 .6rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#00804f}
-.bg-guide__sommaire ol{margin:0;padding:0 0 0 1.2rem}
-.bg-guide__sommaire li{margin:.3rem 0;line-height:1.45}
-.bg-guide__sommaire a{color:#0b3d2c;font-weight:600;text-decoration:none}
-.bg-guide__sommaire a:hover,.bg-guide__sommaire a:focus-visible{text-decoration:underline}
-.bg-guide__sec{margin:0 0 2.6rem;scroll-margin-top:calc(var(--ba-header-h,84px) + 1rem)}
-.bg-guide__sec h2{margin:0 0 1rem;font-size:clamp(1.45rem,2.6vw,1.9rem);line-height:1.22;color:#0b3d2c}
-.bg-guide__txt h3{margin:1.5rem 0 .5rem;font-size:1.15rem;line-height:1.3;color:#0b3d2c}
-.bg-guide__txt p,.bg-guide__txt li{font-size:1.02rem;line-height:1.75}
+/* Guides pratiques : Que voir au Bénin, Que faire à Cotonou, Budget, Retour aux racines.
+   Palette propre à chaque guide (--g-fonce, --g-accent, --g-doux), aplats unis,
+   motif béninois (partials/motif), une signature visuelle par guide. */
+.bg-guide{font-family:Montserrat,Helvetica,Arial,sans-serif;color:#24302a;background:#fff;padding:0 0 clamp(3rem,7vw,5rem)}
+.bg-guide__in{max-width:900px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+
+/* Ouverture : chapô + sommaire sur aplat doux */
+.bg-guide__ouverture{background:var(--g-doux);padding:clamp(2.2rem,5vw,3.5rem) 0;margin:0 0 clamp(2.5rem,5vw,3.5rem)}
+.bg-guide__ouverture-in{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.bg-guide__chapo{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.5;color:var(--g-fonce)}
+.bg-guide__sommaire{position:relative;overflow:hidden;isolation:isolate;padding:1.6rem 1.7rem;border-radius:28px;background:var(--g-fonce);color:#fff;box-shadow:0 30px 60px -40px rgba(0,0,0,.6)}
+.bg-guide__motif{position:absolute;right:-34px;bottom:-34px;width:190px;height:190px;z-index:-1;color:var(--g-accent);opacity:.25}
+.bg-guide__sommaire-t{margin:0 0 .8rem;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--g-accent)}
+.bg-guide__sommaire ol{margin:0;padding:0;list-style:none}
+.bg-guide__sommaire li{margin:0}
+.bg-guide__sommaire a{display:flex;gap:.8rem;padding:.48rem 0;color:#fff!important;font-weight:600;font-size:.95rem;line-height:1.4;text-decoration:none!important;transition:color .2s}
+.bg-guide__sommaire li+li a{box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.bg-guide__sommaire a span{flex:none;color:var(--g-accent);font-weight:700}
+.bg-guide__sommaire a:hover,.bg-guide__sommaire a:focus-visible{color:var(--g-accent)!important}
+
+/* Sections */
+.bg-guide__sec{margin:0 0 clamp(2.8rem,5vw,3.6rem);scroll-margin-top:calc(var(--ba-header-h,84px) + 1rem)}
+.bg-guide__sec h2{display:flex;align-items:baseline;gap:.9rem;margin:0 0 1.2rem;font-size:clamp(1.5rem,2.8vw,2.05rem);line-height:1.2;font-weight:700;color:var(--g-fonce)}
+.bg-guide__n{flex:none;display:grid;place-items:center;width:2.7rem;height:2.7rem;border-radius:50%;background:var(--g-accent);color:var(--g-fonce);font-size:.95rem;transform:translateY(-.25rem)}
+.bg-guide__txt h3{margin:1.7rem 0 .55rem;font-size:1.16rem;line-height:1.3;color:var(--g-fonce);font-weight:700!important;letter-spacing:0;text-transform:none}
+.bg-guide__sec h2{font-weight:700!important}
+.bg-guide__txt p,.bg-guide__txt li{font-size:1.03rem;line-height:1.78}
 .bg-guide__txt p{margin:0 0 1rem}
-.bg-guide__txt ul{margin:0 0 1rem;padding-left:1.2rem}
-.bg-guide__txt li{margin:.35rem 0}
-.bg-guide__txt a{color:#00804f;font-weight:600}
-.bg-guide__cartes{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.bg-guide__cartes li{margin:0}
-.bg-guide__cartes a{display:flex;flex-direction:column;height:100%;border-radius:18px;overflow:hidden;background:#f6f3ec;color:#24302a!important;text-decoration:none!important;transition:transform .25s,background .25s}
-.bg-guide__cartes a:hover,.bg-guide__cartes a:focus-visible{transform:translateY(-3px);background:#efe9dc}
-.bg-guide__cartes img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.bg-guide__cartes span{display:block;padding:.8rem 1rem 1rem;font-size:.9rem;line-height:1.45}
-.bg-guide__cartes strong{display:block;margin-bottom:.2rem;font-size:1rem;color:#0b3d2c}
-.bg-tableau{overflow-x:auto;margin:0 0 1rem;border-radius:16px;background:#f6f3ec}
-.bg-tableau table{width:100%;border-collapse:collapse;font-size:.98rem}
-.bg-tableau th,.bg-tableau td{padding:.75rem 1rem;text-align:left;vertical-align:top}
-.bg-tableau thead th{background:#0b3d2c;color:#fff;font-weight:700}
-.bg-tableau tbody tr:nth-child(even) td{background:#efe9dc}
-.bg-tableau td:last-child{font-weight:600;color:#0b3d2c;white-space:nowrap}
-.bg-guide__liens{background:#0b3d2c;color:#fff;border-radius:22px;padding:1.5rem 1.6rem;margin:2rem 0 1.5rem}
-.bg-guide__liens-t{margin:0 0 .9rem;font-weight:700;font-size:1.05rem}
+.bg-guide__txt ul{margin:0 0 1rem;padding:0;list-style:none}
+.bg-guide__txt li{position:relative;margin:.45rem 0;padding-left:1.6rem}
+.bg-guide__txt li::before{content:"";position:absolute;left:0;top:.62em;width:.62rem;height:.62rem;border-radius:3px;background:var(--g-accent);transform:rotate(45deg)}
+.bg-guide__txt a{color:var(--g-fonce);font-weight:700;text-decoration-color:var(--g-accent);text-underline-offset:3px}
+
+/* Cartes illustrées */
+.bg-guide__cartes{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.bg-guide__cartes li{margin:0;padding:0}
+.bg-guide__cartes li::before{display:none}
+.bg-guide__cartes a{position:relative;display:block;aspect-ratio:4/5;border-radius:24px;overflow:hidden;isolation:isolate;background:var(--g-fonce);color:#fff!important;text-decoration:none!important;box-shadow:0 24px 46px -34px rgba(0,0,0,.6)}
+.bg-guide__cartes img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.bg-guide__cartes a:hover img,.bg-guide__cartes a:focus-visible img{transform:scale(1.06)}
+.bg-guide__cartes a:focus-visible{outline:3px solid var(--g-accent);outline-offset:3px}
+.bg-guide__carte-bloc{position:absolute;left:.7rem;right:.7rem;bottom:.7rem;padding:.85rem .95rem;border-radius:18px;background:var(--g-fonce);font-size:.86rem;line-height:1.4;color:rgba(255,255,255,.82)}
+.bg-guide__carte-bloc strong{display:block;margin-bottom:.15rem;font-size:1rem;color:#fff}
+
+/* Tableau (budget) */
+.bg-tableau{overflow-x:auto;margin:0 0 1.2rem;border-radius:24px;background:#fff;box-shadow:0 24px 50px -36px rgba(0,0,0,.5)}
+.bg-tableau table{width:100%;border-collapse:collapse;font-size:1rem}
+.bg-tableau th,.bg-tableau td{padding:.95rem 1.2rem;text-align:left;vertical-align:top}
+.bg-tableau thead th{background:var(--g-fonce);color:#fff;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.bg-tableau tbody tr+tr td{box-shadow:inset 0 1px 0 rgba(0,0,0,.07)}
+.bg-tableau tbody tr:hover td{background:var(--g-doux)}
+.bg-tableau td:last-child{font-weight:700;color:var(--g-fonce);white-space:nowrap}
+
+/* Bandeau de liens */
+.bg-guide__liens{position:relative;overflow:hidden;isolation:isolate;margin:clamp(2.5rem,5vw,3.5rem) 0 1.5rem;padding:clamp(1.8rem,4vw,2.4rem);border-radius:30px;background:var(--g-fonce);color:#fff}
+.bg-guide__motif--liens{right:-30px;top:-30px;bottom:auto;width:200px;height:200px}
+.bg-guide__liens-t{margin:0 0 1rem;font-weight:700;font-size:1.2rem}
 .bg-guide__liens ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
 .bg-guide__liens li{margin:0}
-.bg-guide__liens a{display:inline-block;padding:.6rem 1rem;border-radius:99px;background:#fcd116;color:#0b3d2c!important;font-weight:700;font-size:.92rem;text-decoration:none!important}
-.bg-guide__liens a:hover,.bg-guide__liens a:focus-visible{background:#fff}
-.bg-guide__cta{margin:0;font-size:1rem}
-.bg-guide__cta a{color:#00804f;font-weight:700}
-@media (max-width:760px){.bg-guide__cartes{grid-template-columns:1fr 1fr}.bg-tableau td:last-child{white-space:normal}}
-@media (max-width:480px){.bg-guide__cartes{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.bg-guide__cartes a{transition:none}}
+.bg-guide__liens a{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.1rem;border-radius:99px;background:var(--g-accent);color:var(--g-fonce)!important;font-weight:700;font-size:.93rem;text-decoration:none!important;transition:transform .25s,background .25s}
+.bg-guide__liens a::after{content:"→"}
+.bg-guide__liens a:hover,.bg-guide__liens a:focus-visible{background:#fff;transform:translateY(-2px)}
+.bg-guide__cta{margin:0;font-size:1.02rem}
+.bg-guide__cta a{color:var(--g-fonce);font-weight:700;text-decoration-color:var(--g-accent);text-underline-offset:3px}
+
+/* ---------- Signatures propres à chaque guide ---------- */
+
+/* Que voir au Bénin : l'itinéraire en jours, comme un carnet de route */
+.bg-guide--que-voir-au-benin .bg-guide__sec--itineraire ul{display:grid;gap:.6rem;counter-reset:jour}
+.bg-guide--que-voir-au-benin .bg-guide__sec--itineraire li{padding:.9rem 1.1rem .9rem 4rem;border-radius:18px;background:var(--g-doux)}
+.bg-guide--que-voir-au-benin .bg-guide__sec--itineraire li::before{content:"";left:1.1rem;top:50%;width:1.9rem;height:1.9rem;margin-top:-.95rem;border-radius:50%;transform:none;background:var(--g-fonce)}
+
+/* Que faire à Cotonou : la journée découpée en moments */
+.bg-guide--cotonou .bg-guide__sec--journee ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.bg-guide--cotonou .bg-guide__sec--journee li{margin:0;padding:1.2rem 1.2rem 1.2rem 1.3rem;border-radius:22px;background:var(--g-doux)}
+.bg-guide--cotonou .bg-guide__sec--journee li::before{display:none}
+.bg-guide--cotonou .bg-guide__sec--journee li strong{display:block;margin-bottom:.25rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--g-fonce)}
+
+/* Budget : trois profils en tuiles, le profil moyen en aplat */
+.bg-guide--budget .bg-guide__sec--jour .bg-guide__txt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.bg-guide--budget .bg-guide__sec--jour h3{margin:0;padding:1.3rem 1.3rem .4rem;border-radius:22px 22px 0 0;background:var(--g-doux);font-size:1.02rem}
+.bg-guide--budget .bg-guide__sec--jour p{margin:0;padding:0 1.3rem 1.3rem;border-radius:0 0 22px 22px;background:var(--g-doux);font-size:.95rem}
+.bg-guide--budget .bg-guide__sec--jour h3:nth-of-type(2),.bg-guide--budget .bg-guide__sec--jour p:nth-of-type(2){background:var(--g-fonce);color:#fff}
+.bg-guide--budget .bg-guide__sec--jour h3:nth-of-type(2){color:var(--g-accent)}
+.bg-guide--budget .bg-guide__sec--jour .bg-guide__txt{grid-auto-flow:column;grid-template-rows:auto 1fr}
+
+/* Retour aux racines : la Route de l'Esclave comme un chemin de stations */
+.bg-guide--retour-aux-racines .bg-guide__sec--route ul{position:relative;margin-left:.4rem}
+.bg-guide--retour-aux-racines .bg-guide__sec--route ul::before{content:"";position:absolute;left:.55rem;top:.6rem;bottom:.6rem;width:2px;background:var(--g-fonce);opacity:.2}
+.bg-guide--retour-aux-racines .bg-guide__sec--route li{padding-left:2.4rem;margin:.75rem 0}
+.bg-guide--retour-aux-racines .bg-guide__sec--route li::before{left:0;top:.35em;width:1.15rem;height:1.15rem;border-radius:50%;transform:none;background:var(--g-doux);box-shadow:inset 0 0 0 3px var(--g-fonce)}
+.bg-guide--retour-aux-racines .bg-guide__sec--route li:last-child::before{background:var(--g-accent);box-shadow:none}
+.bg-guide--retour-aux-racines .bg-guide__sec--nationalite .bg-guide__txt{padding:1.6rem 1.7rem;border-radius:26px;background:var(--g-doux)}
+.bg-guide--retour-aux-racines .bg-guide__sec--nationalite .bg-guide__txt p:last-child{margin:0}
+
+@media (max-width:900px){
+  .bg-guide__ouverture-in{grid-template-columns:1fr}
+  .bg-guide__cartes{grid-template-columns:1fr 1fr}
+  .bg-guide--budget .bg-guide__sec--jour .bg-guide__txt{display:block}
+  .bg-guide--budget .bg-guide__sec--jour h3{margin-top:.8rem}
+}
+@media (max-width:560px){
+  .bg-guide__cartes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;scrollbar-width:none}
+  .bg-guide__cartes::-webkit-scrollbar{display:none}
+  .bg-guide__cartes li{flex:0 0 72%;scroll-snap-align:start}
+  .bg-guide--cotonou .bg-guide__sec--journee ul{grid-template-columns:1fr}
+  .bg-tableau td:last-child{white-space:normal}
+}
+/* Photos d'accompagnement des textes longs (Wikimedia Commons, stockées en local) */
+.bg-guide__photo{margin:0 0 1.6rem;padding:0}
+.bg-guide__photo-cadre{position:relative;aspect-ratio:16/8;border-radius:26px;overflow:hidden;background:var(--g-doux);box-shadow:14px 14px 0 var(--g-accent)}
+.bg-guide__photo--g .bg-guide__photo-cadre{box-shadow:-14px 14px 0 var(--g-accent)}
+.bg-guide__photo-cadre img{display:block;width:100%!important;height:100%!important;max-width:none;object-fit:cover;transition:transform .9s ease}
+.bg-guide__photo:hover .bg-guide__photo-cadre img{transform:scale(1.035)}
+.bg-guide__photo figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem 1.2rem;margin-top:1.3rem;padding:0 .3rem}
+.bg-guide__photo-leg{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1rem;line-height:1.4;color:var(--g-fonce)}
+.bg-guide__photo-cred{font-size:.72rem;line-height:1.4;color:#6f6a62}
+.bg-guide__photo-cred a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:560px){
+  .bg-guide__photo-cadre{aspect-ratio:4/3;border-radius:20px;box-shadow:8px 8px 0 var(--g-accent)}
+  .bg-guide__photo--g .bg-guide__photo-cadre{box-shadow:-8px 8px 0 var(--g-accent)}
+  .bg-guide__photo figcaption{margin-top:1rem}
+  .bg-guide__photo-leg{font-size:.92rem}
+}
+@media (prefers-reduced-motion:reduce){.bg-guide *{transition:none!important}}

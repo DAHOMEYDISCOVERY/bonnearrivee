@@ -6,6 +6,7 @@
 @php
     $G = (require resource_path('data/guides.php'))[$guide];
     $css = public_path('assets/ba-guides.css');
+    $T = \App\Support\Seo::theme(request()->getPathInfo());
 @endphp
 
 @section('bodyClass', 'page menus-v2 prod gabarit-basic_page has-hero ba-guide')
@@ -41,27 +42,38 @@
         </div>
     </header>
 
-    <article class="bg-guide">
-        <div class="bg-guide__in">
-            <p class="bg-guide__chapo">{{ $G['chapo'] }}</p>
-
-            <nav class="bg-guide__sommaire" aria-label="Sommaire">
-                <p class="bg-guide__sommaire-t">Dans ce guide</p>
-                <ol>
+    <article class="bg-guide bg-guide--{{ $guide }}" data-guide="{{ $guide }}" style="--g-fonce:{{ $T['fonce'] }};--g-accent:{{ $T['accent'] }};--g-doux:{{ $T['doux'] }}">
+        <div class="bg-guide__ouverture">
+            <div class="bg-guide__in bg-guide__ouverture-in">
+                <p class="bg-guide__chapo">{{ $G['chapo'] }}</p>
+                <nav class="bg-guide__sommaire" aria-label="Sommaire">
+                    @include('partials.motif', ['motif' => $T['motif'], 'classe' => 'bg-guide__motif'])
+                    <p class="bg-guide__sommaire-t">Dans ce guide</p>
+                    <ol>
 @foreach ($G['sections'] as $__s)
-                    <li><a href="#{{ $__s['id'] }}">{{ $__s['h2'] }}</a></li>
+                        <li><a href="#{{ $__s['id'] }}"><span>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>{{ $__s['h2'] }}</a></li>
 @endforeach
-                </ol>
-            </nav>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <div class="bg-guide__in">
 
 @foreach ($G['sections'] as $__s)
-            <section class="bg-guide__sec" id="{{ $__s['id'] }}">
-                <h2>{{ $__s['h2'] }}</h2>
+            <section class="bg-guide__sec bg-guide__sec--{{ $__s['id'] }}" id="{{ $__s['id'] }}">
+                <h2><span class="bg-guide__n" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>{{ $__s['h2'] }}</h2>
+@if (! empty($__s['photo']))
+@php [$__ps, $__pa, $__pc, $__pl, $__pu] = $__s['photo']; @endphp
+                <figure class="bg-guide__photo bg-guide__photo--{{ $loop->even ? 'g' : 'd' }}">
+                    <div class="bg-guide__photo-cadre"><img src="{{ $__ps }}" alt="{{ $__pa }}" width="960" height="720" loading="lazy" decoding="async"></div>
+                    <figcaption><span class="bg-guide__photo-leg">{{ $__pa }}</span><span class="bg-guide__photo-cred">Photo : <a href="{{ $__pu }}" target="_blank" rel="noopener">{{ $__pc }}</a>, {{ $__pl }}, via Wikimedia Commons</span></figcaption>
+                </figure>
+@endif
                 <div class="bg-guide__txt">{!! $__s['html'] !!}</div>
 @if (! empty($__s['cartes']))
                 <ul class="bg-guide__cartes">
 @foreach ($__s['cartes'] as [$__u, $__img, $__t, $__d])
-                    <li><a href="{{ $__u }}"><img src="{{ $__img }}" alt="{{ $__t }} — {{ $__d }}" width="640" height="480" loading="lazy" decoding="async"><span><strong>{{ $__t }}</strong>{{ $__d }}</span></a></li>
+                    <li><a href="{{ $__u }}"><img src="{{ $__img }}" alt="{{ $__t }} — {{ $__d }}" width="640" height="480" loading="lazy" decoding="async"><span class="bg-guide__carte-bloc"><strong>{{ $__t }}</strong>{{ $__d }}</span></a></li>
 @endforeach
                 </ul>
 @endif
@@ -70,6 +82,7 @@
 
 @if (! empty($G['liens']))
             <aside class="bg-guide__liens" aria-label="Pour préparer votre voyage">
+                @include('partials.motif', ['motif' => $T['motif'], 'classe' => 'bg-guide__motif bg-guide__motif--liens'])
                 <p class="bg-guide__liens-t">Pour préparer votre voyage</p>
                 <ul>
 @foreach ($G['liens'] as $__u => $__t)

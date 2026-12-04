@@ -44,6 +44,29 @@ final class Seo
         return ['title' => $title, 'description' => self::court($description)];
     }
 
+    /**
+     * Palette et motif de la page (config seo.themes / seo.theme_pages) : le
+     * préfixe le plus long qui correspond l'emporte, « decouvrir » sinon.
+     *
+     * @return array{cle: string, fonce: string, accent: string, doux: string, motif: string, nom: string}
+     */
+    public static function theme(string $path): array
+    {
+        $path = ContentLayer::normalisePath($path);
+        $cle = 'decouvrir';
+        $long = -1;
+        foreach ((array) config('seo.theme_pages', []) as $prefixe => $theme) {
+            if (($path === $prefixe || str_starts_with($path, rtrim($prefixe, '/').'/')) && strlen($prefixe) > $long) {
+                $cle = (string) $theme;
+                $long = strlen($prefixe);
+            }
+        }
+        $themes = (array) config('seo.themes', []);
+        $t = (array) ($themes[$cle] ?? $themes['decouvrir'] ?? []);
+
+        return ['cle' => $cle] + $t + ['fonce' => '#0b3d2c', 'accent' => '#fcd116', 'doux' => '#f6f3ec', 'motif' => 'rose', 'nom' => ''];
+    }
+
     /** « Texte | Bonne Arrivée » si le tout tient en 60 caractères, sinon le texte seul. */
     public static function titre(string $texte): string
     {

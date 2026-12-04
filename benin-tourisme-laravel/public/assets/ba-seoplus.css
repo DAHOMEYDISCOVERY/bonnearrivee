@@ -1,0 +1,127 @@
+/* Sections ajoutées en bas de page : questions pratiques et « À voir aussi ».
+   Palette par page (--bsp-fonce, --bsp-accent, --bsp-doux), aplats unis,
+   motifs SVG d'inspiration béninoise (partials/motif). */
+.bsp{--bsp-encre:#1d2620;font-family:Montserrat,Helvetica,Arial,sans-serif;color:var(--bsp-encre)}
+.bsp-in{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+.bsp-k{display:inline-block;margin:0 0 .6rem;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--bsp-fonce)}
+.bsp h2{margin:0 0 .8rem;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.12;font-weight:700;letter-spacing:-.01em;color:var(--bsp-fonce)}
+.bsp h3{margin:0;font-weight:700!important;letter-spacing:0;text-transform:none}
+.bsp h2{font-weight:700!important}
+.bsp-tete{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin:0 0 2rem;position:relative}
+.bsp-tete p{margin:0;max-width:60ch;font-size:1.02rem;line-height:1.6;color:#4a554e}
+.bsp-tete--centre{flex-direction:column;align-items:center;text-align:center}
+.bsp-tete--centre p{margin:0 auto}
+.bsp-motif{display:block;color:var(--bsp-accent)}
+.bsp-motif--cote{flex:none;width:92px;height:92px;color:var(--bsp-fonce);opacity:.18}
+.bsp-motif--tete{width:74px;height:74px;margin:0 auto .8rem;color:var(--bsp-fonce);opacity:.35}
+
+/* --- Questions : mise en page « volet » (panneau coloré + accordéon) --- */
+.bsp-faq{padding:clamp(3.5rem,8vw,6rem) 0;background:var(--bsp-doux)}
+.bsp-volet{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:clamp(1.2rem,3vw,2.5rem);align-items:start}
+.bsp-volet__panneau{position:sticky;top:calc(var(--ba-header-h,84px) + 1.5rem);overflow:hidden;isolation:isolate;padding:clamp(1.8rem,3.5vw,2.6rem);border-radius:30px;background:var(--bsp-fonce);color:#fff;box-shadow:0 30px 60px -40px rgba(0,0,0,.55)}
+.bsp-volet__panneau .bsp-motif{position:absolute;right:-30px;bottom:-30px;width:220px;height:220px;z-index:-1;opacity:.28}
+.bsp-volet__panneau .bsp-k{color:var(--bsp-accent)}
+.bsp-volet__panneau h2{color:#fff}
+.bsp-volet__panneau p{margin:0 0 1.6rem;font-size:1rem;line-height:1.65;color:rgba(255,255,255,.82)}
+.bsp-lien{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.2rem;border-radius:99px;background:var(--bsp-accent);color:var(--bsp-fonce)!important;font-weight:700;font-size:.92rem;text-decoration:none!important;transition:transform .25s}
+.bsp-lien::after{content:"→"}
+.bsp-lien:hover{transform:translateX(3px)}
+
+.bsp-acc{display:grid;gap:.75rem}
+.bsp-acc__it{border-radius:22px;background:#fff;box-shadow:0 16px 36px -30px rgba(0,0,0,.4);transition:box-shadow .3s}
+.bsp-acc__it[open]{box-shadow:0 24px 50px -32px rgba(0,0,0,.45)}
+.bsp-acc__it summary{display:flex;align-items:center;gap:1rem;padding:1.15rem 1.3rem;cursor:pointer;list-style:none}
+.bsp-acc__it summary::-webkit-details-marker{display:none}
+.bsp-acc__it[open] summary{position:static!important;bottom:auto;left:auto}
+.bsp-acc__it summary:focus-visible{outline:3px solid var(--bsp-accent);outline-offset:3px;border-radius:22px}
+.bsp-acc__it h3{flex:1;font-size:1.04rem;line-height:1.35;color:var(--bsp-fonce)}
+.bsp-acc__it p{margin:0;padding:0 1.3rem 1.3rem 4.3rem;font-size:.98rem;line-height:1.7;color:#3d4842}
+.bsp-num{flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--bsp-doux);color:var(--bsp-fonce);font-size:.8rem;font-weight:700}
+.bsp-acc__it[open] .bsp-num{background:var(--bsp-fonce);color:var(--bsp-accent)}
+.bsp-plus{flex:none;position:relative;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--bsp-doux)}
+.bsp-plus::before,.bsp-plus::after{content:"";position:absolute;left:50%;top:50%;width:.8rem;height:2px;margin:-1px 0 0 -.4rem;background:var(--bsp-fonce);transition:transform .3s}
+.bsp-plus::after{transform:rotate(90deg)}
+.bsp-acc__it[open] .bsp-plus::after{transform:rotate(0)}
+
+/* --- Mise en page « frise » : un fil vertical, des étapes numérotées --- */
+.bsp-faq--frise{background:var(--bsp-doux)}
+.bsp-frise{position:relative;max-width:880px;margin:0 auto;padding:0;list-style:none;counter-reset:none}
+.bsp-frise::before{content:"";position:absolute;left:1.55rem;top:.5rem;bottom:.5rem;width:2px;background:var(--bsp-fonce);opacity:.18}
+.bsp-frise__it{position:relative;display:grid;grid-template-columns:3.1rem 1fr;gap:1.3rem;margin:0 0 1.2rem}
+.bsp-frise__pt{position:relative;z-index:1;display:grid;place-items:center;width:3.1rem;height:3.1rem;border-radius:50%;background:var(--bsp-fonce);color:var(--bsp-accent);font-weight:700;font-size:1.05rem;box-shadow:0 0 0 6px var(--bsp-doux)}
+.bsp-frise__txt{padding:1.3rem 1.5rem;border-radius:24px;background:#fff;box-shadow:0 18px 40px -32px rgba(0,0,0,.45)}
+.bsp-frise__txt h3{margin:0 0 .5rem;font-size:1.1rem;line-height:1.35;color:var(--bsp-fonce)}
+.bsp-frise__txt p{margin:0;font-size:.98rem;line-height:1.7;color:#3d4842}
+
+/* --- Mise en page « mosaïque » : tuiles, la première en aplat foncé --- */
+.bsp-mosaique{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.bsp-tuile{position:relative;padding:1.6rem 1.5rem 1.5rem;border-radius:26px;background:#fff;box-shadow:0 18px 40px -32px rgba(0,0,0,.45);transition:transform .3s}
+.bsp-tuile:hover{transform:translateY(-3px)}
+.bsp-tuile__n{display:block;margin:0 0 .9rem;font-size:2.2rem;line-height:1;font-weight:700;color:var(--bsp-accent)}
+.bsp-tuile h3{margin:0 0 .55rem;font-size:1.06rem;line-height:1.35;color:var(--bsp-fonce)}
+.bsp-tuile p{margin:0;font-size:.95rem;line-height:1.65;color:#3d4842}
+.bsp-tuile--forte{grid-row:span 2;background:var(--bsp-fonce)}
+.bsp-tuile:nth-child(6):last-child{grid-column:1 / -1;display:grid;grid-template-columns:auto 1fr;column-gap:1.4rem;align-items:start}
+.bsp-tuile:nth-child(6):last-child .bsp-tuile__n{grid-row:span 2;margin:0}
+.bsp-tuile--forte h3{color:#fff;font-size:1.3rem}
+.bsp-tuile--forte p{color:rgba(255,255,255,.85);font-size:1rem}
+
+/* --- Mise en page « bandeau » : grand aplat foncé, accordéon clair --- */
+.bsp-faq--bandeau{background:#fff}
+.bsp-bandeau{position:relative;overflow:hidden;isolation:isolate;padding:clamp(2rem,5vw,3.5rem);border-radius:34px;background:var(--bsp-fonce)}
+.bsp-motif--bandeau{position:absolute;right:-40px;top:-40px;width:300px;height:300px;z-index:-1;opacity:.2}
+.bsp-tete--clair .bsp-k{color:var(--bsp-accent)}
+.bsp-tete--clair h2{color:#fff}
+.bsp-tete--clair p{color:rgba(255,255,255,.8)}
+.bsp-tete--clair{flex-direction:column;align-items:flex-start}
+.bsp-acc--clair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.bsp-acc--clair .bsp-acc__it{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.bsp-acc--clair .bsp-acc__it[open]{background:#fff}
+.bsp-acc--clair .bsp-acc__it:not([open]) h3{color:#fff}
+.bsp-acc--clair .bsp-acc__it:not([open]) .bsp-num{background:rgba(255,255,255,.12);color:var(--bsp-accent)}
+.bsp-acc--clair .bsp-acc__it:not([open]) .bsp-plus{background:rgba(255,255,255,.12)}
+.bsp-acc--clair .bsp-acc__it:not([open]) .bsp-plus::before,.bsp-acc--clair .bsp-acc__it:not([open]) .bsp-plus::after{background:#fff}
+
+/* --- « À voir aussi » --- */
+.bsp-voir{padding:clamp(3.5rem,8vw,5.5rem) 0;background:#fff}
+.bsp-faq + .bsp-voir{background:#fff}
+.bsp-cartes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem}
+.bsp-cartes li{margin:0}
+.bsp-carte{position:relative;display:block;aspect-ratio:4/5;border-radius:26px;overflow:hidden;isolation:isolate;background:var(--bsp-fonce);color:#fff!important;text-decoration:none!important;box-shadow:0 26px 50px -36px rgba(0,0,0,.6)}
+.bsp-carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.bsp-carte::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.16);transition:background .35s}
+.bsp-carte:hover img,.bsp-carte:focus-visible img{transform:scale(1.06)}
+.bsp-carte:hover::before{background:rgba(0,0,0,.3)}
+.bsp-carte:focus-visible{outline:3px solid var(--bsp-accent);outline-offset:3px}
+.bsp-carte__bloc{position:absolute;left:.8rem;right:.8rem;bottom:.8rem;display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.95rem 1rem;border-radius:20px;background:var(--bsp-fonce)}
+.bsp-carte__txt small{display:block;margin-bottom:.2rem;font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--bsp-accent)}
+.bsp-carte__txt strong{display:block;font-size:1.02rem;line-height:1.25;color:#fff}
+.bsp-fl{flex:none;display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--bsp-accent);color:var(--bsp-fonce);font-weight:700;transition:transform .3s}
+.bsp-carte:hover .bsp-fl{transform:translateX(3px)}
+
+@media (max-width:980px){
+  .bsp-volet{grid-template-columns:1fr}
+  .bsp-volet__panneau{position:relative;top:auto}
+  .bsp-mosaique{grid-template-columns:1fr 1fr}
+  .bsp-tuile--forte{grid-row:auto;grid-column:1 / -1}
+  .bsp-tuile:nth-child(6):last-child{display:block}
+  .bsp-tuile:nth-child(6):last-child .bsp-tuile__n{margin:0 0 .9rem}
+  .bsp-acc--clair{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .bsp-mosaique{grid-template-columns:1fr}
+  .bsp-acc__it p{padding:0 1.1rem 1.2rem}
+  .bsp-bandeau{padding:1.6rem 1rem 1rem;border-radius:26px}
+  .bsp-acc__it summary{padding:1rem;gap:.75rem}
+  .bsp-acc__it h3{font-size:.98rem}
+  .bsp-num{width:1.9rem;height:1.9rem}
+  .bsp-motif--bandeau{width:200px;height:200px}
+  .bsp-frise::before{left:1.2rem}
+  .bsp-frise__it{grid-template-columns:2.4rem 1fr;gap:.9rem}
+  .bsp-frise__pt{width:2.4rem;height:2.4rem;font-size:.9rem}
+  .bsp-motif--cote{display:none}
+  .bsp-cartes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;padding-bottom:.4rem;scrollbar-width:none}
+  .bsp-cartes::-webkit-scrollbar{display:none}
+  .bsp-cartes li{flex:0 0 72%;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){.bsp *{transition:none!important}}

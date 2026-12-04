@@ -462,6 +462,54 @@ return [
         '/explorez/les-cinq-benin/le-grand-nord' => ['type' => 'TouristDestination', 'name' => 'Grand Nord du Bénin'],
     ],
 
+
+    /*
+     * Habillage des sections ajoutées (questions pratiques, « À voir aussi »,
+     * guides) : chaque page reçoit une palette et un motif béninois qui lui
+     * sont propres (aplats unis, motifs SVG de resources/views/partials/motif).
+     */
+    'themes' => [
+        'eau' => ['fonce' => '#0f3b4a', 'accent' => '#6fd0c3', 'doux' => '#eef6f5', 'motif' => 'vagues', 'nom' => 'Au fil de l’eau'],
+        'ocean' => ['fonce' => '#0d3355', 'accent' => '#f2c14e', 'doux' => '#edf3f8', 'motif' => 'soleil', 'nom' => 'Côté océan'],
+        'memoire' => ['fonce' => '#5a2414', 'accent' => '#e0a43a', 'doux' => '#f8efe4', 'motif' => 'applique', 'nom' => 'Sur les traces de l’Histoire'],
+        'hospitalite' => ['fonce' => '#3d2a14', 'accent' => '#e6b450', 'doux' => '#f7f0e3', 'motif' => 'tata', 'nom' => 'L’art de recevoir'],
+        'nature' => ['fonce' => '#1f3a1c', 'accent' => '#c8d94a', 'doux' => '#f1f4e8', 'motif' => 'rose', 'nom' => 'Nature sauvage'],
+        'nord' => ['fonce' => '#5c3311', 'accent' => '#f0b84a', 'doux' => '#f8f0e4', 'motif' => 'tata', 'nom' => 'Le Grand Nord'],
+        'vodun' => ['fonce' => '#4a1636', 'accent' => '#f0a73a', 'doux' => '#f8eef3', 'motif' => 'cauris', 'nom' => 'Terre de vodun'],
+        'royaume' => ['fonce' => '#3b1f0e', 'accent' => '#d9a441', 'doux' => '#f6efe5', 'motif' => 'applique', 'nom' => 'Le royaume du Danxomè'],
+        'ville' => ['fonce' => '#7a2e1d', 'accent' => '#f2b134', 'doux' => '#fbf1e6', 'motif' => 'soleil', 'nom' => 'Cotonou'],
+        'cauris' => ['fonce' => '#1f3b57', 'accent' => '#e8b23a', 'doux' => '#f2f5f8', 'motif' => 'cauris', 'nom' => 'Budget'],
+        'racines' => ['fonce' => '#2a1f3d', 'accent' => '#c9a227', 'doux' => '#f5f1ea', 'motif' => 'cercles', 'nom' => 'Mémoire'],
+        'decouvrir' => ['fonce' => '#0b3d2c', 'accent' => '#fcd116', 'doux' => '#f6f3ec', 'motif' => 'rose', 'nom' => 'Découvrir le Bénin'],
+    ],
+    // Thème par page (préfixe le plus long qui correspond), sinon « decouvrir ».
+    'theme_pages' => [
+        '/activites/sejour-sur-le-lac' => 'eau',
+        '/explorez/le-littoral-et-les-lacs/ganvie' => 'eau',
+        '/explorez/le-littoral-et-les-lacs/le-lac-nokoue' => 'eau',
+        '/explorez/le-littoral-et-les-lacs/peche-et-pirogue' => 'eau',
+        '/explorez/le-littoral-et-les-lacs/la-mangrove' => 'nature',
+        '/explorez/le-littoral-et-les-lacs' => 'ocean',
+        '/explorez/les-cinq-benin/le-littoral-atlantique' => 'ocean',
+        '/explorez/les-cinq-benin/la-cote-memorielle' => 'memoire',
+        '/activites/sur-les-traces-de-lhistoire/retour-aux-racines' => 'racines',
+        '/activites/sur-les-traces-de-lhistoire' => 'memoire',
+        '/sejourner/hebergements' => 'hospitalite',
+        '/explorez/naturellement-sauvage/la-chaine-de-latacora' => 'nord',
+        '/explorez/naturellement-sauvage' => 'nature',
+        '/explorez/les-cinq-benin/le-grand-nord' => 'nord',
+        '/explorez/terre-de-traditions/le-pays-betammaribe' => 'nord',
+        '/explorez/terre-de-traditions/les-palais-royaux-dabomey' => 'royaume',
+        '/explorez/terre-de-traditions/le-royaume-du-danxome' => 'royaume',
+        '/explorez/les-cinq-benin/le-plateau-royal' => 'royaume',
+        '/explorez/les-cinq-benin/le-centre-mystique' => 'royaume',
+        '/explorez/terre-de-traditions' => 'vodun',
+        '/explorez/les-cinq-benin/porto-novo' => 'memoire',
+        '/explorez/cotonou' => 'ville',
+        '/sejourner/toutes-les-infos-pratiques/budget' => 'cauris',
+        '/explorez/que-voir-au-benin' => 'decouvrir',
+    ],
+
     /*
      * Maillage : chaque page de lieu renvoie vers « Que voir au Bénin », « Quand
      * partir » et deux lieux voisins (bloc « À voir aussi », partials.seo-plus).
@@ -541,6 +589,8 @@ return [
     'faq' => [
         '/activites/sejour-sur-le-lac' => [
             'titre' => 'Organiser un séjour sur le lac : vos questions',
+            'mise_en_page' => 'volet',
+            'chapo' => 'Embarcadère, horaires, saison, photos : ce qu’il faut savoir avant de monter dans la pirogue.',
             'questions' => [
                 ['Comment aller à Ganvié depuis Cotonou ?', 'Les pirogues partent de l’embarcadère d’Abomey-Calavi, à une vingtaine de kilomètres au nord de Cotonou : comptez 30 à 45 minutes de route selon la circulation, en taxi, en voiture avec chauffeur ou en zémidjan. Sur place, la traversée vers Ganvié se fait en pirogue à moteur ou à rame, avec un piroguier de l’embarcadère. Achetez votre billet au guichet officiel de la station touristique : c’est le tarif affiché qui fait foi, pas celui proposé sur le quai.'],
                 ['Combien de temps prévoir pour la visite ?', 'Une demi-journée suffit pour la traversée, la découverte des quartiers sur pilotis et le marché. Pour vivre le lac autrement, restez une nuit sur place : quelques hébergements sur pilotis accueillent les visiteurs à Ganvié, et l’on assiste alors au départ des pêcheurs au lever du jour.'],
@@ -552,6 +602,8 @@ return [
         ],
         '/activites/sur-les-traces-de-lhistoire' => [
             'titre' => 'Préparer un circuit historique : vos questions',
+            'mise_en_page' => 'frise',
+            'chapo' => 'Durée, guide, trajets, attitude sur les lieux de mémoire : les réponses avant de prendre la route.',
             'questions' => [
                 ['Combien de jours pour le triangle historique ?', 'Trois jours permettent de voir l’essentiel au départ de Cotonou : Porto-Novo, à une trentaine de kilomètres, Ouidah, à 42 km, et Abomey, à environ 140 km. Avec une journée de plus, on ajoute Ganvié et le lac Nokoué, ou une nuit au bord de la mer à Grand-Popo.'],
                 ['Faut-il un guide ?', 'Sur la Route de l’Esclave à Ouidah, aux palais royaux d’Abomey ou au musée Honmè de Porto-Novo, un guide fait toute la différence : il donne le sens des lieux, des bas-reliefs et des rites. Les musées proposent des visites guidées, et un guide local peut vous accompagner sur l’ensemble du circuit.'],
@@ -563,6 +615,8 @@ return [
         ],
         '/sejourner/hebergements' => [
             'titre' => 'Choisir son hébergement au Bénin : vos questions',
+            'mise_en_page' => 'mosaique',
+            'chapo' => 'Budget, quartiers, réservation, paiement : de quoi choisir l’adresse qui vous ressemble.',
             'questions' => [
                 ['Quel budget prévoir pour dormir au Bénin ?', 'Les écarts sont importants. Comptez autour de 40 000 F CFA la nuit en chambre d’hôtes, et de 70 000 à 180 000 F CFA dans un hôtel d’affaires de Cotonou. Les gîtes et lodges proches des parcs fonctionnent souvent sur devis, avec des formules qui incluent les repas.'],
                 ['Où dormir à Cotonou ?', 'Les quartiers de Cadjèhoun et de la Marina, proches de l’aéroport, concentrent les grands hôtels. Haie Vive et Fidjrossè offrent des adresses plus intimes, à proximité des restaurants et de la plage.'],
@@ -574,6 +628,8 @@ return [
         ],
         '/explorez/le-littoral-et-les-lacs' => [
             'titre' => 'Le littoral du Bénin en pratique',
+            'mise_en_page' => 'bandeau',
+            'chapo' => 'Baignade, plages, Bouche du Roy, pêche, saison : l’essentiel pour profiter de la côte.',
             'questions' => [
                 ['Peut-on se baigner sur les plages du Bénin ?', 'L’océan est puissant sur tout le littoral : vagues fortes, courants et rouleaux. Baignez-vous seulement là où les habitants se baignent, près des zones surveillées quand elles existent, jamais seul ni après avoir bu. Les lagunes et le lac Ahémé offrent des eaux plus calmes pour la pirogue.'],
                 ['Quelles plages choisir ?', 'À Cotonou, Fidjrossè s’anime le week-end avec ses buvettes. Ouidah et la route des pêches offrent de longues plages bordées de cocotiers. Plus à l’ouest, Grand-Popo est la station balnéaire la plus prisée, avec ses hôtels au bord de l’eau et ses villages de pêcheurs.'],

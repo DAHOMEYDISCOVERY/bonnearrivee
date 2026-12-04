@@ -1484,6 +1484,167 @@
       <td><span class="lic">CC BY-SA 4.0</span></td>
       <td><a href="https://commons.wikimedia.org/wiki/File:Sunrise_%C3%A0_l%27embouchure_de_la_Bouche_du_Roy.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
     </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-que-voir-itineraire-960x720.webp" alt="Début de la route des pêches, entre Cotonou et Ouidah" loading="lazy"></td>
+      <td><strong>Début de la route des pêches, entre Cotonou et Ouidah</strong><br><span class="file">File:Début de la route des pêches.jpg</span></td>
+      <td>Aurelefreddy</td>
+      <td><span class="lic">CC0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:D%C3%A9but_de_la_route_des_p%C3%AAches.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-que-voir-quand-960x720.webp" alt="Antilopes et oiseaux autour d’un point d’eau du parc de la Pendjari en saison sèche" loading="lazy"></td>
+      <td><strong>Antilopes et oiseaux autour d’un point d’eau du parc de la Pendjari en saison sèche</strong><br><span class="file">File:Pendjari kuhantilopen.JPG</span></td>
+      <td>Gregor Rom</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Pendjari_kuhantilopen.JPG" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-cotonou-journee-960x720.webp" alt="Lever de soleil sur l’esplanade de l’Amazone à Cotonou" loading="lazy"></td>
+      <td><strong>Lever de soleil sur l’esplanade de l’Amazone à Cotonou</strong><br><span class="file">File:Lever de soleil sur l&#x27;Esplanade de l&#x27;amazone à Cotonou.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Lever_de_soleil_sur_l&#x27;Esplanade_de_l&#x27;amazone_%C3%A0_Cotonou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-cotonou-sortir-960x720.webp" alt="Le quartier de Haie Vive à Cotonou, la nuit" loading="lazy"></td>
+      <td><strong>Le quartier de Haie Vive à Cotonou, la nuit</strong><br><span class="file">File:Quartier haie vive Cotonou la nuit 35.jpg</span></td>
+      <td>Tohinde</td>
+      <td><span class="lic">CC BY 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Quartier_haie_vive_Cotonou_la_nuit_35.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-cotonou-pratique-960x720.webp" alt="Zémidjans et passagers sur le boulevard Saint-Michel à Cotonou" loading="lazy"></td>
+      <td><strong>Zémidjans et passagers sur le boulevard Saint-Michel à Cotonou</strong><br><span class="file">File:Taxi moto et clients sur le boulevard Saint-Michel à Cotonou au Bénin.jpg</span></td>
+      <td>Saliousoft</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Taxi_moto_et_clients_sur_le_boulevard_Saint-Michel_%C3%A0_Cotonou_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-cotonou-capitale-960x720.webp" alt="L’Assemblée nationale du Bénin à Porto-Novo" loading="lazy"></td>
+      <td><strong>L’Assemblée nationale du Bénin à Porto-Novo</strong><br><span class="file">File:Assemblée Nationale du Bénin.jpg</span></td>
+      <td>Ksperentos</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Assembl%C3%A9e_Nationale_du_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-cotonou-dormir-960x720.webp" alt="Un grand hôtel du quartier de la Marina à Cotonou" loading="lazy"></td>
+      <td><strong>Un grand hôtel du quartier de la Marina à Cotonou</strong><br><span class="file">File:Sofitel Cotonou Marina Hôtel &amp; Spa.jpg</span></td>
+      <td>Freed Armel</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Sofitel_Cotonou_Marina_H%C3%B4tel_%26_Spa.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-cotonou-quand-960x720.webp" alt="Promeneurs sur la plage de Fidjrossè à Cotonou" loading="lazy"></td>
+      <td><strong>Promeneurs sur la plage de Fidjrossè à Cotonou</strong><br><span class="file">File:Petites foulées à la plage de Fidjrossè Cotonou Bénin.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Petites_foul%C3%A9es_%C3%A0_la_plage_de_Fidjross%C3%A8_Cotonou_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-cotonou-securite-960x720.webp" alt="Une avenue du centre de Cotonou" loading="lazy"></td>
+      <td><strong>Une avenue du centre de Cotonou</strong><br><span class="file">File:Rue de cotonou 3.JPG</span></td>
+      <td>Grind24</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Rue_de_cotonou_3.JPG" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-budget-tableau-960x720.webp" alt="Vue sur le marché Dantokpa à Cotonou" loading="lazy"></td>
+      <td><strong>Vue sur le marché Dantokpa à Cotonou</strong><br><span class="file">File:Vue panoramique marché Dantokpa au Bénin.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Vue_panoramique_march%C3%A9_Dantokpa_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-budget-jour-960x720.webp" alt="Un plat de la cuisine béninoise" loading="lazy"></td>
+      <td><strong>Un plat de la cuisine béninoise</strong><br><span class="file">File:Arts culinaire du Bénin - Les plats de la cuisine béninoise 16.jpg</span></td>
+      <td>Saliousoft</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Arts_culinaire_du_B%C3%A9nin_-_Les_plats_de_la_cuisine_b%C3%A9ninoise_16.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-budget-semaine-960x720.webp" alt="Façade de l’aéroport international Cardinal Bernardin Gantin à Cotonou" loading="lazy"></td>
+      <td><strong>Façade de l’aéroport international Cardinal Bernardin Gantin à Cotonou</strong><br><span class="file">File:Façade principale de l&#x27;aéroport international de Cotonou.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_principale_de_l&#x27;a%C3%A9roport_international_de_Cotonou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-budget-economiser-960x720.webp" alt="Préparation du gari, une base de la cuisine du quotidien au Bénin" loading="lazy"></td>
+      <td><strong>Préparation du gari, une base de la cuisine du quotidien au Bénin</strong><br><span class="file">File:Benin - Gari photo 3.jpg</span></td>
+      <td>Abby Wendle</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Benin_-_Gari_photo_3.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-budget-payer-960x720.webp" alt="Le marché Zobé à Ouidah" loading="lazy"></td>
+      <td><strong>Le marché Zobé à Ouidah</strong><br><span class="file">File:Ouidah-Marché Zobé.jpg</span></td>
+      <td>Ji-Elle</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Ouidah-March%C3%A9_Zob%C3%A9.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-budget-transport-960x720.webp" alt="Taxi-brousse sur une piste du nord du Bénin" loading="lazy"></td>
+      <td><strong>Taxi-brousse sur une piste du nord du Bénin</strong><br><span class="file">File:Taxi brousse sur une piste au nord du Bénin.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Taxi_brousse_sur_une_piste_au_nord_du_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-budget-avant-960x720.webp" alt="Le parvis de l’aéroport international de Cotonou" loading="lazy"></td>
+      <td><strong>Le parvis de l’aéroport international de Cotonou</strong><br><span class="file">File:Aéroport international cardinal Bernardin Gantin de Cotonou.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:A%C3%A9roport_international_cardinal_Bernardin_Gantin_de_Cotonou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-budget-pourboire-960x720.webp" alt="Une piroguière à Ganvié, sur le lac Nokoué" loading="lazy"></td>
+      <td><strong>Une piroguière à Ganvié, sur le lac Nokoué</strong><br><span class="file">File:Femme conduisant pirogue à Ganvié au Bénin.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Femme_conduisant_pirogue_%C3%A0_Ganvi%C3%A9_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-racines-pourquoi-960x720.webp" alt="La Porte du Non-Retour à Ouidah" loading="lazy"></td>
+      <td><strong>La Porte du Non-Retour à Ouidah</strong><br><span class="file">File:Porte du non retour.jpg</span></td>
+      <td>Geraud93</td>
+      <td><span class="lic">CC0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Porte_du_non_retour.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-racines-etapes-960x720.webp" alt="Un bâtiment des palais royaux d’Abomey" loading="lazy"></td>
+      <td><strong>Un bâtiment des palais royaux d’Abomey</strong><br><span class="file">File:Royal Palaces of Abomey-133470.jpg</span></td>
+      <td>Karalyn Monteil</td>
+      <td><span class="lic">CC BY-SA 3.0 IGO</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Royal_Palaces_of_Abomey-133470.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-racines-nationalite-960x720.webp" alt="Le mémorial du Grand Jubilé de l’an 2000 sur la plage de Ouidah" loading="lazy"></td>
+      <td><strong>Le mémorial du Grand Jubilé de l’an 2000 sur la plage de Ouidah</strong><br><span class="file">File:Ouidah-Mémorial du Grand Jubilé de l&#x27;an 2000 (2).jpg</span></td>
+      <td>Ji-Elle</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Ouidah-M%C3%A9morial_du_Grand_Jubil%C3%A9_de_l&#x27;an_2000_(2).jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-racines-preparer-960x720.webp" alt="La place Chacha à Ouidah, départ de la Route de l’Esclave" loading="lazy"></td>
+      <td><strong>La place Chacha à Ouidah, départ de la Route de l’Esclave</strong><br><span class="file">File:Marché des esclaves.jpg</span></td>
+      <td>Gbehlon</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:March%C3%A9_des_esclaves.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-racines-origines-960x720.webp" alt="Le mémorial de Zoungbodji, sur la Route de l’Esclave" loading="lazy"></td>
+      <td><strong>Le mémorial de Zoungbodji, sur la Route de l’Esclave</strong><br><span class="file">File:20170319-2017 A630521 (32908036463).jpg</span></td>
+      <td>Dan Sloan</td>
+      <td><span class="lic">CC BY-SA 2.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:20170319-2017_A630521_(32908036463).jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-racines-quand-960x720.webp" alt="Revenants egungun dans l’arène des Vodun Days à Ouidah" loading="lazy"></td>
+      <td><strong>Revenants egungun dans l’arène des Vodun Days à Ouidah</strong><br><span class="file">File:Vodun Days - Arène de Ouidah.jpg</span></td>
+      <td>Eureka9090</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Vodun_Days_-_Ar%C3%A8ne_de_Ouidah.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
     </tbody>
   </table></div>
 

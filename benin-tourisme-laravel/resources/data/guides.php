@@ -8,7 +8,8 @@
  *
  * Chaque section : 'id', 'h2' (écrit comme la question que l'on tape), 'html'
  * (paragraphes, listes, H3), et facultativement 'cartes' (liens vers les pages
- * du site, image 640x480).
+ * du site, image 640x480) ou 'photo' : [src, alt, auteur, licence, page source]
+ * pour accompagner les textes longs (photos Wikimedia Commons, stockées en local).
  */
 
 return [
@@ -71,6 +72,7 @@ return [
             ],
             [
                 'id' => 'itineraire',
+                'photo' => ['/assets/img/guide-que-voir-itineraire-960x720.webp', 'Début de la route des pêches, entre Cotonou et Ouidah', 'Aurelefreddy', 'CC0', 'https://commons.wikimedia.org/wiki/File:Début_de_la_route_des_pêches.jpg'],
                 'h2' => 'Combien de jours pour visiter le Bénin ?',
                 'html' => '<p><strong>Une semaine</strong> suffit pour le sud et le centre : Cotonou et Ganvié, Porto-Novo, Ouidah, Grand-Popo ou le lac Ahémé, puis Abomey avant de revenir à Cotonou.</p>
 <p><strong>Deux semaines</strong> permettent d’ajouter le nord : la route par Dassa-Zoumè et Parakou ou par Abomey et Djougou, deux à trois nuits dans l’Atacora, puis un safari dans la Pendjari.</p>
@@ -85,6 +87,7 @@ return [
             ],
             [
                 'id' => 'quand',
+                'photo' => ['/assets/img/guide-que-voir-quand-960x720.webp', 'Antilopes et oiseaux autour d’un point d’eau du parc de la Pendjari en saison sèche', 'Gregor Rom', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Pendjari_kuhantilopen.JPG'],
                 'h2' => 'Quelle est la meilleure période pour visiter le Bénin ?',
                 'html' => '<p>La saison sèche, de novembre à mars, est la plus confortable sur l’ensemble du pays et la meilleure pour les safaris. Janvier est le temps fort culturel avec les Vodun Days de Ouidah : réservez tôt. D’avril à octobre, les pluies rendent certaines pistes du nord difficiles, mais le sud reste visitable, plus vert et moins fréquenté.</p>',
             ],
@@ -126,6 +129,7 @@ return [
             ],
             [
                 'id' => 'journee',
+                'photo' => ['/assets/img/guide-cotonou-journee-960x720.webp', 'Lever de soleil sur l’esplanade de l’Amazone à Cotonou', 'Fawaz.tairou', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Lever_de_soleil_sur_l\'Esplanade_de_l\'amazone_à_Cotonou.jpg'],
                 'h2' => 'Que faire à Cotonou en une journée ?',
                 'html' => '<ul>
 <li><strong>Matin :</strong> un tour de ville, l’esplanade de l’Amazone et un marché, avant la grosse chaleur.</li>
@@ -151,31 +155,37 @@ return [
             ],
             [
                 'id' => 'sortir',
+                'photo' => ['/assets/img/guide-cotonou-sortir-960x720.webp', 'Le quartier de Haie Vive à Cotonou, la nuit', 'Tohinde', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Quartier_haie_vive_Cotonou_la_nuit_35.jpg'],
                 'h2' => 'Où manger et sortir à Cotonou ?',
                 'html' => '<p>Haie Vive, Cadjèhoun et Fidjrossè concentrent restaurants, bars et terrasses. Les maquis servent la cuisine du pays à petit prix, de 500 à 6 000 F CFA environ ; les restaurants de gamme moyenne se situent plutôt entre 3 000 et 8 500 F CFA le plat. Le soir, la ville vit autour des bars à musique live et des buvettes de plage.</p>',
             ],
             [
                 'id' => 'pratique',
+                'photo' => ['/assets/img/guide-cotonou-pratique-960x720.webp', 'Zémidjans et passagers sur le boulevard Saint-Michel à Cotonou', 'Saliousoft', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Taxi_moto_et_clients_sur_le_boulevard_Saint-Michel_à_Cotonou_au_Bénin.jpg'],
                 'h2' => 'Comment se déplacer à Cotonou ?',
                 'html' => '<p>Le zémidjan, taxi-moto reconnaissable à la chemise jaune de son conducteur, est le moyen le plus rapide pour les courts trajets : négociez le prix avant de monter et demandez un casque. Pour une journée de visites ou pour rejoindre l’aéroport, une voiture avec chauffeur est plus confortable. Gardez de la petite monnaie en francs CFA.</p>',
             ],
             [
                 'id' => 'capitale',
+                'photo' => ['/assets/img/guide-cotonou-capitale-960x720.webp', 'L’Assemblée nationale du Bénin à Porto-Novo', 'Ksperentos', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Assemblée_Nationale_du_Bénin.jpg'],
                 'h2' => 'Cotonou est-elle la capitale du Bénin ?',
                 'html' => '<p>Non : la capitale officielle est Porto-Novo, où siège l’Assemblée nationale. Cotonou est la capitale économique et le siège du gouvernement. C’est la ville la plus peuplée du pays, et celle où se trouvent l’aéroport international Cardinal Bernardin Gantin et le port autonome.</p>',
             ],
             [
                 'id' => 'dormir',
+                'photo' => ['/assets/img/guide-cotonou-dormir-960x720.webp', 'Un grand hôtel du quartier de la Marina à Cotonou', 'Freed Armel', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Sofitel_Cotonou_Marina_Hôtel_&_Spa.jpg'],
                 'h2' => 'Dans quel quartier dormir à Cotonou ?',
                 'html' => '<p><strong>Cadjèhoun et la Marina</strong>, près de l’aéroport, rassemblent les grands hôtels et conviennent aux séjours courts ou professionnels. <strong>Haie Vive</strong> est le quartier des restaurants et des bars, pratique pour sortir le soir à pied. <strong>Fidjrossè</strong>, en bord de mer, offre des adresses plus calmes et le coucher de soleil sur la plage. Réservez tôt en décembre et en janvier.</p>',
             ],
             [
                 'id' => 'quand',
+                'photo' => ['/assets/img/guide-cotonou-quand-960x720.webp', 'Promeneurs sur la plage de Fidjrossè à Cotonou', 'Adoscam', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Petites_foulées_à_la_plage_de_Fidjrossè_Cotonou_Bénin.jpg'],
                 'h2' => 'Quand visiter Cotonou ?',
                 'html' => '<p>De novembre à mars, la saison sèche rend les journées plus agréables, avec l’harmattan qui voile parfois le ciel en décembre et janvier. Les grandes pluies tombent d’avril à juillet, les petites en septembre et octobre : les averses sont fortes mais courtes, et la ville reste visitable. Partez tôt le matin pour les marchés et gardez l’après-midi pour la côte.</p>',
             ],
             [
                 'id' => 'securite',
+                'photo' => ['/assets/img/guide-cotonou-securite-960x720.webp', 'Une avenue du centre de Cotonou', 'Grind24', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Rue_de_cotonou_3.JPG'],
                 'h2' => 'Quelles précautions prendre à Cotonou ?',
                 'html' => '<p>Cotonou se visite normalement en prenant les précautions d’une grande ville : téléphone et sac discrets dans les marchés, taxi ou chauffeur connu pour rentrer tard, prix négocié avant de monter sur un zémidjan. Sur les plages, l’océan est puissant : ne vous baignez pas seul, ni après la tombée du jour. Notre page Sécurité rassemble les conseils officiels.</p>',
             ],
@@ -198,6 +208,7 @@ return [
         'sections' => [
             [
                 'id' => 'tableau',
+                'photo' => ['/assets/img/guide-budget-tableau-960x720.webp', 'Vue sur le marché Dantokpa à Cotonou', 'Adoscam', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Vue_panoramique_marché_Dantokpa_au_Bénin.jpg'],
                 'h2' => 'Combien coûtent les dépenses courantes au Bénin ?',
                 'html' => '<div class="bg-tableau" role="region" aria-label="Prix indicatifs" tabindex="0"><table>
 <thead><tr><th scope="col">Dépense</th><th scope="col">Ordre de grandeur</th></tr></thead>
@@ -215,6 +226,7 @@ return [
             ],
             [
                 'id' => 'jour',
+                'photo' => ['/assets/img/guide-budget-jour-960x720.webp', 'Un plat de la cuisine béninoise', 'Saliousoft', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Arts_culinaire_du_Bénin_-_Les_plats_de_la_cuisine_béninoise_16.jpg'],
                 'h2' => 'Quel budget par jour au Bénin ?',
                 'html' => '<h3>Petit budget : 35 à 60 € par jour et par personne</h3>
 <p>Chambre simple ou maison d’hôtes partagée à deux, repas dans les maquis, trajets en zémidjan et en transports collectifs, visites à l’entrée payante sans guide privé.</p>
@@ -225,6 +237,7 @@ return [
             ],
             [
                 'id' => 'semaine',
+                'photo' => ['/assets/img/guide-budget-semaine-960x720.webp', 'Façade de l’aéroport international Cardinal Bernardin Gantin à Cotonou', 'Fawaz.tairou', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Façade_principale_de_l\'aéroport_international_de_Cotonou.jpg'],
                 'h2' => 'Combien coûte une semaine ou deux au Bénin ?',
                 'html' => '<p>Au budget sur place s’ajoute le vol. Depuis Paris, un aller-retour pour Cotonou se situe le plus souvent entre 600 et 900 €, davantage pendant les vacances scolaires et en janvier.</p>
 <ul>
@@ -234,6 +247,7 @@ return [
             ],
             [
                 'id' => 'economiser',
+                'photo' => ['/assets/img/guide-budget-economiser-960x720.webp', 'Préparation du gari, une base de la cuisine du quotidien au Bénin', 'Abby Wendle', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Benin_-_Gari_photo_3.jpg'],
                 'h2' => 'Comment voyager au Bénin sans se ruiner ?',
                 'html' => '<ul>
 <li>Mangez local : un plat dans un maquis coûte une fraction du prix d’un restaurant international, pour une cuisine souvent meilleure.</li>
@@ -245,16 +259,19 @@ return [
             ],
             [
                 'id' => 'payer',
+                'photo' => ['/assets/img/guide-budget-payer-960x720.webp', 'Le marché Zobé à Ouidah', 'Ji-Elle', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Ouidah-Marché_Zobé.jpg'],
                 'h2' => 'Comment payer sur place ?',
                 'html' => '<p>Le franc CFA d’Afrique de l’Ouest (XOF) est à parité fixe avec l’euro. Les distributeurs sont nombreux à Cotonou et dans les grandes villes, rares ailleurs : retirez avant de partir vers les villages ou le nord. Le paiement mobile est très répandu au Bénin. Notre page Argent et paiements détaille les retraits, les frais et les bons réflexes.</p>',
             ],
             [
                 'id' => 'transport',
+                'photo' => ['/assets/img/guide-budget-transport-960x720.webp', 'Taxi-brousse sur une piste du nord du Bénin', 'Fawaz.tairou', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Taxi_brousse_sur_une_piste_au_nord_du_Bénin.jpg'],
                 'h2' => 'Combien coûte le transport au Bénin ?',
                 'html' => '<p>En ville, le zémidjan reste le moins cher pour les courts trajets, à condition de négocier le prix avant de monter. Entre les villes, les taxis collectifs et les bus climatisés coûtent bien moins qu’une voiture privée, mais demandent de la souplesse sur les horaires. La voiture avec chauffeur, facturée à la journée, devient intéressante dès que l’on voyage à deux ou plus et que l’on enchaîne plusieurs visites dans la journée. Le carburant et les repas du chauffeur sont parfois facturés en plus : faites-le préciser dans le devis.</p>',
             ],
             [
                 'id' => 'avant',
+                'photo' => ['/assets/img/guide-budget-avant-960x720.webp', 'Le parvis de l’aéroport international de Cotonou', 'Fawaz.tairou', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Aéroport_international_cardinal_Bernardin_Gantin_de_Cotonou.jpg'],
                 'h2' => 'Quels frais prévoir avant le départ ?',
                 'html' => '<ul>
 <li><strong>L’e-visa</strong>, à demander sur la plateforme officielle, où le tarif en vigueur est affiché.</li>
@@ -265,6 +282,7 @@ return [
             ],
             [
                 'id' => 'pourboire',
+                'photo' => ['/assets/img/guide-budget-pourboire-960x720.webp', 'Une piroguière à Ganvié, sur le lac Nokoué', 'Adoscam', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Femme_conduisant_pirogue_à_Ganvié_au_Bénin.jpg'],
                 'h2' => 'Faut-il laisser des pourboires au Bénin ?',
                 'html' => '<p>Le pourboire n’est pas obligatoire, mais un geste est apprécié pour un guide, un chauffeur ou un piroguier qui vous a bien accompagné, ainsi que dans les restaurants où le service n’est pas compris. Prévoyez quelques petites coupures pour cela.</p>',
             ],
@@ -287,6 +305,7 @@ return [
         'sections' => [
             [
                 'id' => 'pourquoi',
+                'photo' => ['/assets/img/guide-racines-pourquoi-960x720.webp', 'La Porte du Non-Retour à Ouidah', 'Geraud93', 'CC0', 'https://commons.wikimedia.org/wiki/File:Porte_du_non_retour.jpg'],
                 'h2' => 'Pourquoi le Bénin pour un voyage de mémoire ?',
                 'html' => '<p>Pendant la traite atlantique, le golfe du Bénin fut l’une des principales régions de départ. Le royaume du Danxomè contrôlait le commerce avec les Européens à Ouidah, où Portugais, Français, Anglais et Hollandais tenaient leurs forts. Les déportés emportèrent leurs langues et leurs divinités : le vodun a donné naissance au vaudou haïtien et irrigue le candomblé brésilien. À l’inverse, des affranchis revenus du Brésil, les Agudas, ont laissé à Ouidah et à Porto-Novo des maisons de style afro-brésilien.</p>
 <p>Pour les descendants de déportés, marcher sur ces lieux donne une réalité physique à une histoire souvent transmise par fragments. Beaucoup décrivent un choc, puis un apaisement, au contact d’une société où les ancêtres occupent une place centrale et où l’accueil du « frère revenu » est sincère.</p>
@@ -312,6 +331,7 @@ return [
             ],
             [
                 'id' => 'etapes',
+                'photo' => ['/assets/img/guide-racines-etapes-960x720.webp', 'Un bâtiment des palais royaux d’Abomey', 'Karalyn Monteil', 'CC BY-SA 3.0 IGO', 'https://commons.wikimedia.org/wiki/File:Royal_Palaces_of_Abomey-133470.jpg'],
                 'h2' => 'Quelles autres étapes pour un voyage aux racines ?',
                 'html' => '<h3>Abomey</h3>
 <p>Les palais royaux racontent l’histoire du royaume du Danxomè, au cœur du commerce de la traite. Les 26 trésors royaux restitués par la France en 2021 sont revenus au Bénin.</p>
@@ -322,12 +342,14 @@ return [
             ],
             [
                 'id' => 'nationalite',
+                'photo' => ['/assets/img/guide-racines-nationalite-960x720.webp', 'Le mémorial du Grand Jubilé de l’an 2000 sur la plage de Ouidah', 'Ji-Elle', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Ouidah-Mémorial_du_Grand_Jubilé_de_l\'an_2000_(2).jpg'],
                 'h2' => 'Comment demander la nationalité béninoise quand on est afro-descendant ?',
                 'html' => '<p>La loi n° 2024-31 du 2 septembre 2024 reconnaît la nationalité béninoise aux Afro-descendants. Depuis le 4 juillet 2025, les demandes se déposent en ligne sur la plateforme officielle <a href="https://myafroorigins.bj" target="_blank" rel="noopener">myafroorigins.bj</a>, disponible en français, anglais, espagnol et portugais. Les premières attestations ont été remises à Cotonou le 26 juillet 2025.</p>
 <p>Les conditions, les pièces à fournir et les frais sont fixés par les textes officiels : consultez la plateforme avant d’engager une démarche, et méfiez-vous des intermédiaires qui proposent de s’en charger contre paiement.</p>',
             ],
             [
                 'id' => 'preparer',
+                'photo' => ['/assets/img/guide-racines-preparer-960x720.webp', 'La place Chacha à Ouidah, départ de la Route de l’Esclave', 'Gbehlon', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Marché_des_esclaves.jpg'],
                 'h2' => 'Comment préparer ce voyage ?',
                 'html' => '<ul>
 <li><strong>Entrée au Bénin :</strong> e-visa, passeport valide et certificat de vaccination contre la fièvre jaune. Voir notre page Visa et formalités.</li>
@@ -339,11 +361,13 @@ return [
             ],
             [
                 'id' => 'origines',
+                'photo' => ['/assets/img/guide-racines-origines-960x720.webp', 'Le mémorial de Zoungbodji, sur la Route de l’Esclave', 'Dan Sloan', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:20170319-2017_A630521_(32908036463).jpg'],
                 'h2' => 'Peut-on retrouver ses origines précises au Bénin ?',
                 'html' => '<p>Rarement jusqu’au village. Les registres de la traite donnent des ports de départ et des navires, plus rarement des lieux d’origine ; les tests ADN fournissent des indications régionales, à l’échelle du golfe de Guinée. Pour beaucoup de voyageurs, ce séjour est d’abord une reconnexion à une histoire collective, aux langues, aux rythmes et aux cultes qui ont traversé l’Atlantique. Historiens et guides locaux aident à replacer une histoire familiale dans ce contexte.</p>',
             ],
             [
                 'id' => 'quand',
+                'photo' => ['/assets/img/guide-racines-quand-960x720.webp', 'Revenants egungun dans l’arène des Vodun Days à Ouidah', 'Eureka9090', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Vodun_Days_-_Arène_de_Ouidah.jpg'],
                 'h2' => 'Quand partir pour un voyage de mémoire ?',
                 'html' => '<p>La saison sèche, de novembre à mars, est la plus confortable pour circuler entre Ouidah, Abomey et Porto-Novo. Janvier est le mois des Vodun Days de Ouidah, temps fort pour la diaspora : l’ambiance y est unique, mais les hébergements se remplissent vite. Pour un séjour plus recueilli, préférez novembre, février ou mars.</p>',
             ],
