@@ -12,15 +12,18 @@ return [
     'pages' => [
         'en' => [
             '/' => ['Benin travel guide: what to see and do', 'The guide to Benin written on location: Ouidah, Ganvié, Abomey, Cotonou, Grand-Popo. Places to visit, where to stay, when to go.'],
+            '/benin-en-fete/la-gaani' => ['The Gaani in Nikki 2027: dates and programme', 'The Gaani, the traditional festival of the Baatombu people held in Nikki, northern Benin: horsemen, royal drums and ceremonies.'],
         ],
         'es' => [
             '/' => ['Turismo en Benín: qué ver y qué hacer', 'La guía de Benín escrita sobre el terreno: Ouidah, Ganvié, Abomey, Cotonú, Grand-Popo. Lugares que visitar, dónde dormir, cuándo ir.'],
         ],
         'pt' => [
             '/' => ['Turismo no Benim: o que ver e o que fazer', 'O guia do Benim escrito no local: Ouidah, Ganvié, Abomey, Cotonou, Grand-Popo. Lugares a visitar, onde dormir, quando ir.'],
+            '/a-propos' => ['Sobre nós: o portal de turismo do Benim', 'Bonne Arrivée, portal do turismo e da atratividade do Benim: a sua missão, a sua equipa editorial e os parceiros do seu ecossistema.'],
         ],
         'zh' => [
             '/' => ['贝宁旅游：看什么、玩什么', '在当地撰写的贝宁旅行指南：维达、冈维埃、阿波美、科托努、大波波。景点、住宿与最佳出行时间。'],
+            '/benin-en-fete/la-gaani' => ['2027年尼基加尼节：日期与活动安排', '加尼节是巴塔姆布人在贝宁北部尼基举行的传统节日：骑手、王室鼓乐与庆典仪式。'],
         ],
     ],
 
