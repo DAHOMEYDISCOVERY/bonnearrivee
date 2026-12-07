@@ -538,6 +538,17 @@ final class SeoMarkup
             if (! preg_match('#\balt=#i', $tag)) {
                 $alt = self::altDeContexte(substr($corpsHtml, $pos + strlen($tag), 2500), $tag);
                 $tag = preg_replace('#^<img\b#i', '<img alt="'.htmlspecialchars($alt, ENT_QUOTES | ENT_HTML5, 'UTF-8').'"', $tag, 1);
+            } elseif (preg_match('#\balt=(["\'])\1#i', $tag) && ! preg_match('#\baria-hidden=|\bhidden\b|role=(["\'])presentation\1#i', $tag)) {
+                // alt="" sur une image porteuse de sens (carte, logo, drapeau) :
+                // titre de la carte qui suit, ou nom du partenaire pour un logo.
+                // Sans titre exploitable, l'image reste décorative.
+                $alt = self::altDeContexte(substr($corpsHtml, $pos + strlen($tag), 2500), $tag, false);
+                if ($alt === '' && preg_match('#/partenaires/(?:ba-)?logo-([a-z0-9-]+)\.#i', $tag, $lg)) {
+                    $alt = 'Logo '.ucwords(str_replace('-', ' ', $lg[1]));
+                }
+                if ($alt !== '') {
+                    $tag = preg_replace('#\balt=(["\'])\1#i', 'alt="'.htmlspecialchars($alt, ENT_QUOTES | ENT_HTML5, 'UTF-8').'"', $tag, 1);
+                }
             }
             if (! preg_match('#\bsrc=(["\'])([^"\']+)\1#i', $tag, $src)) {
                 return $tag;
@@ -572,7 +583,7 @@ final class SeoMarkup
     }
 
     /** Texte alternatif tiré du titre ou de la légende qui suit l'image. */
-    private static function altDeContexte(string $apres, string $tag): string
+    private static function altDeContexte(string $apres, string $tag, bool $nomDeFichier = true): string
     {
         $fin = stripos($apres, '<img');
         if ($fin !== false) {
@@ -585,7 +596,7 @@ final class SeoMarkup
                 return $t;
             }
         }
-        if (preg_match('#\bsrc=(["\'])([^"\']+)\1#i', $tag, $src)) {
+        if ($nomDeFichier && preg_match('#\bsrc=(["\'])([^"\']+)\1#i', $tag, $src)) {
             $nom = pathinfo((string) parse_url($src[2], PHP_URL_PATH), PATHINFO_FILENAME);
             $nom = preg_replace('#[-_]?\d{2,4}x\d{2,4}$#', '', (string) $nom);
             $nom = trim(str_replace(['-', '_'], ' ', (string) $nom));
@@ -686,24 +697,36 @@ final class SeoMarkup
         return $url.(str_contains($url, '?') ? '&' : '?').$params.$ancre;
     }
 
-    /** Une seule balise <link rel="alternate" hreflang> par langue. */
+    /**
+     * Une seule balise <link rel="alternate" hreflang> par langue. La dernière
+     * gagne : c'est celle que le gabarit calcule (adresse absolue, propre et
+     * traduite), placée après les balises écrites à la main dans les pages
+     * (dont certaines visaient encore l'ancienne adresse avec identifiant).
+     */
     private static function hreflangUniques(string $html): string
     {
+        $motif = '#<link\b[^>]*\bhreflang=(["\'])([^"\']+)\1[^>]*>\s*#i';
+        $total = [];
+        if (preg_match_all($motif, $html, $tous, PREG_SET_ORDER)) {
+            foreach ($tous as $m) {
+                if (preg_match('#\brel=(["\'])alternate\1#i', $m[0])) {
+                    $cle = strtolower($m[2]);
+                    $total[$cle] = ($total[$cle] ?? 0) + 1;
+                }
+            }
+        }
         $vus = [];
 
         return (string) preg_replace_callback(
-            '#<link\b[^>]*\bhreflang=(["\'])([^"\']+)\1[^>]*>\s*#i',
-            static function ($m) use (&$vus) {
+            $motif,
+            static function ($m) use (&$vus, $total) {
                 if (! preg_match('#\brel=(["\'])alternate\1#i', $m[0])) {
                     return $m[0];
                 }
                 $cle = strtolower($m[2]);
-                if (isset($vus[$cle])) {
-                    return '';
-                }
-                $vus[$cle] = true;
+                $vus[$cle] = ($vus[$cle] ?? 0) + 1;
 
-                return $m[0];
+                return $vus[$cle] < ($total[$cle] ?? 1) ? '' : $m[0];
             },
             $html
         );

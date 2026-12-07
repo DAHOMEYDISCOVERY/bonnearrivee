@@ -101,6 +101,15 @@ final class SitemapController extends Controller
         if (str_starts_with($path, '/explorez/que-voir') || str_contains($path, '/budget') || str_ends_with($path, '/retour-aux-racines') || $path === '/explorez/cotonou' || in_array($path, self::GUIDES_2026_12, true)) {
             $candidats[] = resource_path('data/guides.php');
         }
+        // Fiches des fêtes : gabarit commun, mise en page propre et données.
+        if (str_starts_with($path, '/benin-en-fete/')) {
+            $candidats[] = $vues.'/benin-en-fete/event.blade.php';
+            $candidats[] = $vues.'/benin-en-fete/designs/'.basename($rel).'.blade.php';
+            $candidats[] = resource_path('data/benin-events.php');
+        }
+        if ($path === '/ambassades-au-benin') {
+            $candidats[] = $vues.'/ambassades.blade.php';
+        }
 
         $max = 0;
         foreach ($candidats as $f) {
