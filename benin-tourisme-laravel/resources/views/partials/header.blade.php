@@ -27,7 +27,7 @@
 @foreach ($__header['menu'] as $__item)
                         <li class="menu-item is-submenu-parent{{ ($activeMenu ?? null) !== null && (string) ($activeMenu ?? '') === (string) ($__item['post_id'] ?? '') ? ' is-active' : '' }}">
                         <a class="menuLink" href="{{ $__item['url'] }}" target="_self" data-post-id="{{ $__item['post_id'] ?? '' }}">
-                                                <span class="menuLink-title">{{ $__item['label'] }}</span>
+                                                <span class="menuLink-title">{{ \App\Support\SiteLayout::libelle($__item['url'] ?? null, (string) $__item['label']) }}</span>
                                                     </a>
 @if (! empty($__item['blocks']))
                                                     <div class="submenu-wrapper">
@@ -39,10 +39,10 @@
 @foreach ($__block['items'] ?? [] as $__card)
 @php($__img = \App\Support\SiteLayout::image($__card['image'] ?? ''))
                     <li class="card overlayedCard submenu-item submenu-item-delay">
-            <a class="card-link isRel bg-black" href="{{ $__card['url'] }}" target="_self" data-post-id="{{ $__card['post_id'] ?? '' }}" aria-label="{{ \App\Support\SiteLayout::aria($__card['title']) }}">
+            <a class="card-link isRel bg-black" href="{{ $__card['url'] }}" target="_self" data-post-id="{{ $__card['post_id'] ?? '' }}" aria-label="{{ \App\Support\SiteLayout::aria(\App\Support\SiteLayout::libelle($__card['url'] ?? null, (string) $__card['title'])) }}">
                                                             <figure itemscope itemtype="http://schema.org/ImageObject" aria-hidden="true" class="isRel imageObject cardMediaWrapper"
     ><noscript><img class="imageObject-img img-responsive a42-ac-replace-img" src="{{ $__img['src'] }}" alt="{{ $__card['alt'] ?? '' }}" itemprop="thumbnail"/></noscript><img class="imageObject-img img-responsive lazyload a42-ac-replace-img" src="/assets/site/img/blank/ratio_2_1.webp" data-src="{{ $__img['src'] }}" data-sizes="auto" @if ($__img['srcset']) data-srcset="{{ $__img['srcset'] }}" @endif alt="{{ $__card['alt'] ?? '' }}" itemprop="thumbnail"/>@if (! empty($__card['published']))<meta itemprop="datePublished" content="{{ $__card['published'] }}">@endif<p class="hide imageObject-description spanned" itemprop="description" aria-hidden="true" data-nosnippet>{{ $__card['description'] ?? ($__card['alt'] ?? '') }}</p><figcaption class="imageObject-caption flex-container align-middle isAbs bottom left hide" data-nosnippet><span class="imageObject-icon copyright-icon flex-container align-center align-middle">©</span><p class="spanned imageObject-text imageObject-description" itemprop="caption">{{ $__card['caption'] ?? ($__card['alt'] ?? '') }}</p></figcaption></figure>                                                    <div class="card-section submenu-item-section fullcenterbox">
-                    <div class="card-titles"><div class="card-texts flex-container flex-dir-column"><span class="card-title">{{ $__card['title'] }}</span></div></div>                </div>
+                    <div class="card-titles"><div class="card-texts flex-container flex-dir-column"><span class="card-title">{{ \App\Support\SiteLayout::libelle($__card['url'] ?? null, (string) $__card['title']) }}</span></div></div>                </div>
             </a>
         </li>
 @endforeach
@@ -53,14 +53,14 @@
 @if (! empty($__block['title']))
         <div class="submenu-block-header text-left submenu-item-delay">
                     <a class="submenu-block-link" href="{{ $__block['url'] ?? '#' }}" target="_self" data-post-id="{{ $__block['post_id'] ?? '' }}">
-                <div class="submenu-titles"><div class="submenu-texts flex-container flex-dir-column"><span class="submenu-title">{{ $__block['title'] }}</span></div></div>            </a>
+                <div class="submenu-titles"><div class="submenu-texts flex-container flex-dir-column"><span class="submenu-title">{{ \App\Support\SiteLayout::libelle($__block['url'] ?? null, (string) $__block['title']) }}</span></div></div>            </a>
             </div>
 @endif
     <ul class="submenu-block-content justify-items-left" data-columns="{{ $__block['columns'] ?? '1cols' }}">
 @foreach ($__block['items'] ?? [] as $__link)
                     <li class="submenu-item submenu-item-delay">
-            <a href="{{ $__link['url'] }}" target="_self" data-post-id="{{ $__link['post_id'] ?? '' }}" aria-label="{{ \App\Support\SiteLayout::aria($__link['title']) }}">
-                 <div class="submenu-titles"><div class="submenu-texts flex-container align-middle"><span class="submenu-title">{{ $__link['title'] }}</span></div></div>            </a>
+            <a href="{{ $__link['url'] }}" target="_self" data-post-id="{{ $__link['post_id'] ?? '' }}" aria-label="{{ \App\Support\SiteLayout::aria(\App\Support\SiteLayout::libelle($__link['url'] ?? null, (string) $__link['title'])) }}">
+                 <div class="submenu-titles"><div class="submenu-texts flex-container align-middle"><span class="submenu-title">{{ \App\Support\SiteLayout::libelle($__link['url'] ?? null, (string) $__link['title']) }}</span></div></div>            </a>
         </li>
 @endforeach
         </ul>

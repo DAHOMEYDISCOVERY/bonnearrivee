@@ -8,7 +8,8 @@ namespace App\Support;
  * Langues du site, en un seul endroit.
  *
  * Le français est la langue source (URLs sans préfixe). Chaque langue étrangère
- * est servie sous son préfixe (/en, /es, /pt, /zh) et traduite par DeepL.
+ * est servie sous son préfixe (/en, /es, /pt, /zh) et traduite par DeepL ; ses
+ * adresses ont des segments traduits (/en/explore/…, voir config/slugs.php).
  *
  *  - deepl     : langue cible DeepL (EN-GB : anglais britannique ; ES : espagnol
  *                d'Espagne ; PT-BR : portugais du Brésil, choisi pour les liens
@@ -66,11 +67,26 @@ final class Locales
     public static function path(string $code, string $frPath): string
     {
         $frPath = '/'.ltrim($frPath, '/');
+        // Adresse publique : fiche /offres sans identifiant, segments traduits
+        // dans la langue (voir config/slugs.php et App\Support\Slugs).
+        $public = Slugs::publicFr($frPath);
         if (! self::isTarget($code)) {
-            return $frPath;
+            return $public;
         }
 
-        return '/'.$code.($frPath === '/' ? '' : $frPath);
+        return '/'.$code.($public === '/' ? '' : Slugs::traduire($code, $public));
+    }
+
+    /**
+     * Chemin interne (français d'origine) d'une adresse publique reçue dans une
+     * langue, préfixe déjà retiré (« en », « /explore/cotonou » -> « /explorez/cotonou »).
+     */
+    public static function interne(string $code, string $chemin): string
+    {
+        $chemin = '/'.ltrim($chemin, '/');
+        $fr = self::isTarget($code) ? Slugs::relire($code, $chemin) : $chemin;
+
+        return Slugs::interneFr($fr) ?? $fr;
     }
 
     /**

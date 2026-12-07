@@ -123,3 +123,338 @@
   .bg-guide__photo-leg{font-size:.92rem}
 }
 @media (prefers-reduced-motion:reduce){.bg-guide *{transition:none!important}}
+/* Note pratique des pages du nord (conseils aux voyageurs), aplat uni et cadre complet */
+.bg-guide__txt .bg-guide__note{margin:0 0 1.4rem;padding:1rem 1.2rem 1rem 3.1rem;position:relative;background:var(--g-doux);border:2px solid var(--g-accent);border-radius:18px;font-size:.95rem;line-height:1.55;color:var(--g-fonce)}
+.bg-guide__txt .bg-guide__note::before{content:"i";position:absolute;left:1rem;top:1rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--g-fonce);color:#fff;font:700 .85rem/1.4rem Georgia,serif;text-align:center}
+/* Cartes en nombre impair sur deux colonnes : la dernière occupe toute la ligne (pas de vide) */
+@media (min-width:561px) and (max-width:900px){
+  .bg-guide__cartes li:last-child:nth-child(odd){grid-column:1 / -1}
+  .bg-guide__cartes li:last-child:nth-child(odd) a{aspect-ratio:16/7}
+}
+
+/* =====================================================================
+   Pages signées (audit du 5 décembre 2026) : une identité par page.
+   Aplats unis, cadres complets, motifs SVG ; aucun dégradé.
+   ===================================================================== */
+
+/* Repères de la page (région, coordonnées, durée) : ligne discrète au-dessus
+   du chapeau, séparée par de petits losanges à la couleur de la page. */
+.bg-guide__reperes{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem;margin:0 0 1rem;padding:0;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;color:var(--g-fonce)}
+.bg-guide__reperes span{display:inline-flex;align-items:center;gap:.8rem}
+.bg-guide__reperes span+span::before{content:"";width:6px;height:6px;background:var(--g-accent);transform:rotate(45deg);flex:none}
+.bg-guide--itineraire-14-jours .bg-guide__reperes{color:#f3f1f8}
+
+/* Colonne plus large et mise en page photo / texte en vis-à-vis, alternée */
+.bg-guide--signe .bg-guide__in{max-width:1140px}
+.bg-guide--signe .bg-guide__ouverture-in{max-width:1140px}
+@media (min-width:901px){
+  .bg-guide--signe .bg-guide__sec:has(> .bg-guide__photo){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:clamp(2rem,4vw,3.6rem);align-items:start}
+  .bg-guide--signe .bg-guide__sec:has(> .bg-guide__photo) > h2{grid-column:1 / -1;grid-row:1}
+  .bg-guide--signe .bg-guide__sec:has(> .bg-guide__photo) > .bg-guide__cartes{grid-column:1 / -1;grid-row:3;margin-top:2rem}
+  .bg-guide--signe .bg-guide__sec:has(> .bg-guide__photo) > .bg-guide__photo{grid-column:1;grid-row:2;position:static}
+  .bg-guide--signe .bg-guide__sec:has(> .bg-guide__photo) > .bg-guide__txt{grid-column:2;grid-row:2;align-self:center}
+  .bg-guide--signe .bg-guide__sec:has(> .bg-guide__photo--g) > .bg-guide__photo{grid-column:2}
+  .bg-guide--signe .bg-guide__sec:has(> .bg-guide__photo--g) > .bg-guide__txt{grid-column:1}
+  .bg-guide--signe .bg-guide__photo-cadre{aspect-ratio:4/3}
+}
+.bg-guide--signe .bg-guide__txt{font-size:1.02rem}
+
+/* ---------- 7 jours : le carnet de route (tampons, polaroïds, pointillés) ---------- */
+.bg-guide--itineraire-7-jours .bg-guide__in{position:relative}
+@media (min-width:901px){
+  .bg-guide--itineraire-7-jours .bg-guide__in{padding-left:4.6rem}
+  .bg-guide--itineraire-7-jours .bg-guide__in::before{content:"";position:absolute;left:1.55rem;top:.5rem;bottom:6rem;width:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='14'%3E%3Ccircle cx='2' cy='2' r='2' fill='%23f08a5d'/%3E%3C/svg%3E") repeat-y}
+  .bg-guide--itineraire-7-jours .bg-guide__sec{position:relative}
+  .bg-guide--itineraire-7-jours .bg-guide__sec > h2{position:static}
+  .bg-guide--itineraire-7-jours .bg-guide__sec h2 .bg-guide__n{position:absolute;left:-4.4rem;top:-.1rem}
+}
+.bg-guide--itineraire-7-jours .bg-guide__n{width:3rem;height:3rem;border-radius:8px;background:#fff;border:2px dashed #f08a5d;color:#103a5c;font-weight:800;transform:rotate(-6deg)}
+.bg-guide--itineraire-7-jours .bg-guide__photo-cadre{border-radius:4px;padding:12px 12px 0;background:#fff;box-shadow:0 18px 40px -22px rgba(16,58,92,.55),0 0 0 1px rgba(16,58,92,.08);transform:rotate(-1.6deg)}
+.bg-guide--itineraire-7-jours .bg-guide__photo--g .bg-guide__photo-cadre{transform:rotate(1.4deg);box-shadow:0 18px 40px -22px rgba(16,58,92,.55),0 0 0 1px rgba(16,58,92,.08)}
+.bg-guide--itineraire-7-jours .bg-guide__photo-cadre img{border-radius:2px;height:calc(100% - 12px)!important}
+.bg-guide--itineraire-7-jours .bg-guide__photo figcaption{transform:rotate(-1deg)}
+.bg-guide--itineraire-7-jours .bg-guide__txt p strong:first-child{color:#103a5c}
+
+/* ---------- 10 jours : du sud au nord, la couleur change à chaque étape ---------- */
+.bg-guide--itineraire-10-jours .bg-guide__sec{--c:#173f3a}
+.bg-guide--itineraire-10-jours .bg-guide__sec:nth-of-type(even){--c:#e9a23b}
+.bg-guide--itineraire-10-jours .bg-guide__n{background:var(--c);color:#fff;border-radius:14px 14px 14px 2px}
+.bg-guide--itineraire-10-jours .bg-guide__photo-cadre,.bg-guide--itineraire-10-jours .bg-guide__photo--g .bg-guide__photo-cadre{border-radius:18px;box-shadow:12px 12px 0 var(--c)}
+.bg-guide--itineraire-10-jours .bg-guide__photo--g .bg-guide__photo-cadre{box-shadow:-12px 12px 0 var(--c)}
+.bg-guide--itineraire-10-jours .bg-guide__txt p strong:first-child{display:inline-block;padding:.05rem .55rem;border-radius:6px;background:var(--c);color:#fff;font-size:.86em;letter-spacing:.02em}
+
+/* ---------- 14 jours : le grand tour, grands chiffres et cadrages panoramiques ---------- */
+.bg-guide--itineraire-14-jours .bg-guide__ouverture{background:#1d1b3a}
+.bg-guide--itineraire-14-jours .bg-guide__chapo{color:#f3f1f8}
+.bg-guide--itineraire-14-jours .bg-guide__sec h2{align-items:center}
+.bg-guide--itineraire-14-jours .bg-guide__n{width:auto;height:auto;background:none;border-radius:0;font-size:3.6rem;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:2px #e6b93f;font-family:"Playfair Display",Georgia,serif;transform:none;letter-spacing:-.04em}
+.bg-guide--itineraire-14-jours .bg-guide__photo-cadre,.bg-guide--itineraire-14-jours .bg-guide__photo--g .bg-guide__photo-cadre{border-radius:6px;box-shadow:none;outline:2px solid #e6b93f;outline-offset:8px}
+@media (min-width:901px){
+  .bg-guide--itineraire-14-jours.bg-guide--signe .bg-guide__sec:has(> .bg-guide__photo){display:block}
+  .bg-guide--itineraire-14-jours.bg-guide--signe .bg-guide__sec:has(> .bg-guide__photo) > .bg-guide__photo{position:static;margin-bottom:1.6rem}
+  .bg-guide--itineraire-14-jours .bg-guide__photo-cadre{aspect-ratio:21/9}
+}
+
+/* ---------- Dassa-Zoumè : formes de galets et de granit ---------- */
+.bg-guide--dassa-zoume .bg-guide__n{border-radius:62% 38% 55% 45% / 48% 58% 42% 52%;background:#2e3a46;color:#fff}
+.bg-guide--dassa-zoume .bg-guide__photo-cadre{border-radius:58% 42% 46% 54% / 44% 52% 48% 56%;box-shadow:0 0 0 10px #eef1f4,0 0 0 12px #7fa7d6}
+.bg-guide--dassa-zoume .bg-guide__photo--g .bg-guide__photo-cadre{border-radius:42% 58% 54% 46% / 52% 44% 56% 48%;box-shadow:0 0 0 10px #eef1f4,0 0 0 12px #7fa7d6}
+.bg-guide--dassa-zoume .bg-guide__photo figcaption{justify-content:center;text-align:center;margin-top:1.6rem}
+.bg-guide--dassa-zoume .bg-guide__sec h2{font-family:"Playfair Display",Georgia,serif}
+.bg-guide--dassa-zoume .bg-guide__txt h3{color:#2e3a46}
+
+/* ---------- Natitingou : cadres en tourelle de tata somba, terre et paille ---------- */
+.bg-guide--natitingou .bg-guide__n{border-radius:0;clip-path:polygon(50% 0,100% 36%,100% 100%,0 100%,0 36%);background:#6b2a12;color:#f7ece2;width:2.9rem;height:3.1rem;padding-top:.6rem}
+.bg-guide--natitingou .bg-guide__photo-cadre,.bg-guide--natitingou .bg-guide__photo--g .bg-guide__photo-cadre{border-radius:48% 48% 16px 16px / 22% 22% 16px 16px;box-shadow:0 14px 0 #e7b75a;border:6px solid #f7ece2}
+@media (min-width:901px){.bg-guide--natitingou .bg-guide__photo-cadre{aspect-ratio:4/4.4}}
+.bg-guide--natitingou .bg-guide__txt h3{display:inline-block;padding:.1rem .7rem;border-radius:6px;background:#f7ece2;color:#6b2a12}
+
+/* ---------- Parakou : façades peintes du palais de Kobourou ---------- */
+.bg-guide--parakou .bg-guide__sec h2{flex-wrap:wrap}
+.bg-guide--parakou .bg-guide__sec h2::after{content:"";flex:0 0 100%;height:12px;margin-top:.7rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 11 L6 2 L12 11 L18 2 L24 11' fill='none' stroke='%23d7392f' stroke-width='2.4'/%3E%3C/svg%3E") repeat-x;max-width:220px}
+.bg-guide--parakou .bg-guide__n{border-radius:6px;background:#1f2a5c;color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px #d7392f}
+.bg-guide--parakou .bg-guide__photo-cadre,.bg-guide--parakou .bg-guide__photo--g .bg-guide__photo-cadre{border-radius:2px;border:8px solid #fff;outline:3px solid #1f2a5c;box-shadow:14px 14px 0 #d7392f}
+.bg-guide--parakou .bg-guide__photo--g .bg-guide__photo-cadre{box-shadow:-14px 14px 0 #d7392f}
+.bg-guide--parakou .bg-guide__txt h3{color:#d7392f;text-transform:uppercase;letter-spacing:.06em;font-size:1rem}
+
+/* ---------- Djougou : cases rondes et toits coniques des villages taneka ---------- */
+.bg-guide--djougou .bg-guide__n{border-radius:0;clip-path:polygon(50% 0,100% 62%,88% 62%,88% 100%,12% 100%,12% 62%,0 62%);background:#d9b44a;color:#3e2a1a;width:3rem;height:3rem;padding-top:1rem;font-size:.8rem}
+@media (min-width:901px){
+  .bg-guide--djougou .bg-guide__photo-cadre,.bg-guide--djougou .bg-guide__photo--g .bg-guide__photo-cadre{aspect-ratio:1/1;border-radius:50%;box-shadow:0 0 0 12px #f6f0e1,0 0 0 15px #d9b44a}
+  .bg-guide--djougou .bg-guide__photo figcaption{justify-content:center;text-align:center;margin-top:2rem}
+}
+.bg-guide--djougou .bg-guide__photo-cadre{box-shadow:0 0 0 6px #f6f0e1,0 0 0 9px #d9b44a}
+.bg-guide--djougou .bg-guide__txt h3{color:#3e2a1a}
+
+/* ---------- Lac Ahémé : rives en vagues, gouttes d'eau, couleurs du couchant ---------- */
+.bg-guide--lac-aheme-possotome .bg-guide__n{border-radius:0 50% 50% 50%;background:#0c4a52;color:#fff}
+.bg-guide--lac-aheme-possotome .bg-guide__photo-cadre,.bg-guide--lac-aheme-possotome .bg-guide__photo--g .bg-guide__photo-cadre{border-radius:22px 22px 0 0;box-shadow:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V272C360 292 330 252 290 272S220 292 180 272 110 252 70 272 20 292 0 280Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V272C360 292 330 252 290 272S220 292 180 272 110 252 70 272 20 292 0 280Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.bg-guide--lac-aheme-possotome .bg-guide__photo figcaption{margin-top:.6rem}
+.bg-guide--lac-aheme-possotome .bg-guide__photo-leg{color:#0c4a52}
+.bg-guide--lac-aheme-possotome .bg-guide__txt h3{color:#0c4a52}
+.bg-guide--lac-aheme-possotome .bg-guide__txt li::marker{color:#f4a259}
+
+/* Petits écrans : on garde chaque signature, en plus discret */
+@media (max-width:900px){
+  .bg-guide--itineraire-14-jours .bg-guide__n{font-size:2.6rem}
+  .bg-guide--dassa-zoume .bg-guide__photo-cadre,.bg-guide--dassa-zoume .bg-guide__photo--g .bg-guide__photo-cadre{border-radius:46% 54% 42% 58% / 30% 34% 26% 32%}
+}
+
+/* Textes justifiés (césure française pour éviter les grands blancs entre les mots) */
+.bg-guide__txt p,.bg-guide__txt li,.bg-guide__chapo{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3}
+.bg-guide__note{text-align:left!important}
+
+/* =====================================================================
+   Mises en page propres à chaque page signée : ouverture, sommaire,
+   sections, cartes et liens différents d'une page à l'autre.
+   Fonds pleine largeur : ombre portée + découpe (aucun dégradé).
+   ===================================================================== */
+.bg-guide--signe .bg-guide__cartes a{transition:transform .35s ease}
+.bg-guide--signe .bg-guide__cartes a:hover{transform:translateY(-4px)}
+/* Cartes « légende sous l'image » (réglage commun, couleurs par page) */
+.bg-guide--itineraire-7-jours .bg-guide__cartes a,.bg-guide--itineraire-10-jours .bg-guide__cartes a,.bg-guide--dassa-zoume .bg-guide__cartes a,.bg-guide--natitingou .bg-guide__cartes a,.bg-guide--parakou .bg-guide__cartes a,.bg-guide--djougou .bg-guide__cartes a,.bg-guide--lac-aheme-possotome .bg-guide__cartes a{aspect-ratio:auto!important;display:flex;flex-direction:column;overflow:visible;background:none;box-shadow:none;isolation:auto}
+.bg-guide--itineraire-7-jours .bg-guide__cartes img,.bg-guide--itineraire-10-jours .bg-guide__cartes img,.bg-guide--dassa-zoume .bg-guide__cartes img,.bg-guide--natitingou .bg-guide__cartes img,.bg-guide--parakou .bg-guide__cartes img,.bg-guide--djougou .bg-guide__cartes img,.bg-guide--lac-aheme-possotome .bg-guide__cartes img{position:static;z-index:auto;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.bg-guide--itineraire-7-jours .bg-guide__carte-bloc,.bg-guide--itineraire-10-jours .bg-guide__carte-bloc,.bg-guide--dassa-zoume .bg-guide__carte-bloc,.bg-guide--natitingou .bg-guide__carte-bloc,.bg-guide--parakou .bg-guide__carte-bloc,.bg-guide--djougou .bg-guide__carte-bloc,.bg-guide--lac-aheme-possotome .bg-guide__carte-bloc{position:static;flex:1;border-radius:0;background:none;padding:.9rem .2rem 0;font-size:.88rem;color:var(--g-fonce);opacity:.9}
+.bg-guide--itineraire-7-jours .bg-guide__carte-bloc strong,.bg-guide--itineraire-10-jours .bg-guide__carte-bloc strong,.bg-guide--dassa-zoume .bg-guide__carte-bloc strong,.bg-guide--natitingou .bg-guide__carte-bloc strong,.bg-guide--parakou .bg-guide__carte-bloc strong,.bg-guide--djougou .bg-guide__carte-bloc strong,.bg-guide--lac-aheme-possotome .bg-guide__carte-bloc strong{color:var(--g-fonce);font-size:1.05rem}
+@media (min-width:561px) and (max-width:900px){.bg-guide--signe .bg-guide__cartes li:last-child:nth-child(odd) a{aspect-ratio:auto}}
+
+/* ---------- 7 jours : carnet de voyage sur papier crème ---------- */
+.bg-guide--itineraire-7-jours{background:#fdf3ea;padding-bottom:2rem}
+.bg-guide--itineraire-7-jours .bg-guide__ouverture{background:#fff;margin-bottom:3rem}
+.bg-guide--itineraire-7-jours .bg-guide__sommaire{background:#fdf3ea;color:#103a5c;border:2px dashed #f08a5d;border-radius:10px;box-shadow:none}
+.bg-guide--itineraire-7-jours .bg-guide__sommaire a{color:#103a5c!important}
+.bg-guide--itineraire-7-jours .bg-guide__sommaire li+li a{box-shadow:inset 0 1px 0 rgba(16,58,92,.12)}
+.bg-guide--itineraire-7-jours .bg-guide__sommaire-t,.bg-guide--itineraire-7-jours .bg-guide__sommaire a span{color:#f08a5d}
+.bg-guide--itineraire-7-jours .bg-guide__sec{background:#fff;padding:clamp(1.4rem,3vw,2.4rem);border-radius:8px;box-shadow:0 18px 40px -30px rgba(16,58,92,.45)}
+.bg-guide--itineraire-7-jours .bg-guide__sec h2{font-family:"Playfair Display",Georgia,serif}
+.bg-guide--itineraire-7-jours .bg-guide__cartes a{background:#fff;padding:.7rem .7rem 1rem;border:2px dashed #f08a5d;border-radius:12px}
+.bg-guide--itineraire-7-jours .bg-guide__cartes img{border-radius:6px}
+.bg-guide--itineraire-7-jours .bg-guide__liens{background:#f08a5d;color:#103a5c;border-radius:10px}
+.bg-guide--itineraire-7-jours .bg-guide__liens a{background:#103a5c;color:#fff!important}
+
+/* ---------- 10 jours : bandeaux de couleur, du sud au nord ---------- */
+.bg-guide--itineraire-10-jours .bg-guide__sommaire{background:#e9a23b;color:#173f3a}
+.bg-guide--itineraire-10-jours .bg-guide__sommaire a,.bg-guide--itineraire-10-jours .bg-guide__sommaire a span,.bg-guide--itineraire-10-jours .bg-guide__sommaire-t{color:#173f3a!important}
+.bg-guide--itineraire-10-jours .bg-guide__sommaire li+li a{box-shadow:inset 0 1px 0 rgba(23,63,58,.18)}
+.bg-guide--itineraire-10-jours .bg-guide__sec>h2{background:var(--c);color:#fff;padding:1rem 1.4rem;border-radius:16px;align-items:center}
+.bg-guide--itineraire-10-jours .bg-guide__sec>h2 .bg-guide__n{background:#fff;color:var(--c);border-radius:50%;transform:none}
+.bg-guide--itineraire-10-jours .bg-guide__sec:nth-of-type(even){--c:#173f3a;background:#f4f1e6;box-shadow:0 0 0 100vmax #f4f1e6;clip-path:inset(-2rem -100vmax);padding:2rem 0}
+.bg-guide--itineraire-10-jours .bg-guide__cartes img{aspect-ratio:1/1;border-radius:16px 16px 0 0}
+.bg-guide--itineraire-10-jours .bg-guide__carte-bloc{opacity:1;background:#173f3a;color:rgba(255,255,255,.85);padding:.9rem 1rem 1rem;border-radius:0 0 16px 16px}
+.bg-guide--itineraire-10-jours .bg-guide__carte-bloc strong{color:#e9a23b}
+.bg-guide--itineraire-10-jours .bg-guide__liens{background:#173f3a}
+
+/* ---------- 14 jours : édition de nuit, dorée ---------- */
+.bg-guide--itineraire-14-jours{background:#1d1b3a;color:#f3f1f8;padding-bottom:2.5rem}
+.bg-guide--itineraire-14-jours .bg-guide__sec h2,.bg-guide--itineraire-14-jours .bg-guide__txt strong{color:#fff}
+.bg-guide--itineraire-14-jours .bg-guide__txt,.bg-guide--itineraire-14-jours .bg-guide__txt p,.bg-guide--itineraire-14-jours .bg-guide__txt li{color:#f3f1f8}
+.bg-guide--itineraire-14-jours .bg-guide__txt a{color:#e6b93f}
+.bg-guide--itineraire-14-jours .bg-guide__photo-leg{color:#f3f1f8}
+.bg-guide--itineraire-14-jours .bg-guide__photo-cred{color:#f3f1f8;opacity:.7}
+.bg-guide--itineraire-14-jours .bg-guide__note{background:#1d1b3a!important;color:#f3f1f8!important;border-color:#e6b93f!important}
+.bg-guide--itineraire-14-jours .bg-guide__sommaire{background:none;border:1px solid rgba(230,185,63,.6);box-shadow:none}
+.bg-guide--itineraire-14-jours .bg-guide__sec+.bg-guide__sec{padding-top:2.6rem;box-shadow:inset 0 1px 0 rgba(230,185,63,.25)}
+.bg-guide--itineraire-14-jours .bg-guide__cartes a{aspect-ratio:2/3;border-radius:6px;outline:1px solid #e6b93f;outline-offset:5px;background:#1d1b3a}
+.bg-guide--itineraire-14-jours .bg-guide__carte-bloc{left:0;right:0;bottom:0;border-radius:0;background:rgba(29,27,58,.9);padding:1.1rem 1rem}
+.bg-guide--itineraire-14-jours .bg-guide__carte-bloc strong{color:#e6b93f;font-family:"Playfair Display",Georgia,serif;font-size:1.1rem}
+.bg-guide--itineraire-14-jours .bg-guide__liens{background:none;border:1px solid #e6b93f}
+.bg-guide--itineraire-14-jours .bg-guide__liens a{background:none;border:1px solid #e6b93f;color:#e6b93f!important}
+.bg-guide--itineraire-14-jours .bg-guide__liens a:hover{background:#e6b93f;color:#1d1b3a!important}
+
+/* ---------- Dassa-Zoumè : mise en page centrée, sur fond de granit ---------- */
+.bg-guide--dassa-zoume .bg-guide__sec>h2{flex-direction:column;align-items:center;text-align:center;gap:.7rem}
+.bg-guide--dassa-zoume .bg-guide__sec>h2 .bg-guide__n{transform:none}
+.bg-guide--dassa-zoume .bg-guide__sec:has(> .bg-guide__photo){display:block!important}
+.bg-guide--dassa-zoume .bg-guide__photo{max-width:720px;margin:0 auto 2.2rem!important}
+.bg-guide--dassa-zoume .bg-guide__txt{max-width:760px;margin:0 auto}
+.bg-guide--dassa-zoume .bg-guide__txt h3{text-align:center}
+.bg-guide--dassa-zoume .bg-guide__sec:nth-of-type(odd){background:#eef1f4;box-shadow:0 0 0 100vmax #eef1f4;clip-path:inset(-2.5rem -100vmax);padding:2.5rem 0}
+.bg-guide--dassa-zoume .bg-guide__sommaire{background:#fff;color:#2e3a46;border-radius:40% 60% 50% 50% / 14% 12% 16% 14%;box-shadow:0 0 0 8px #eef1f4,0 0 0 10px #7fa7d6}
+.bg-guide--dassa-zoume .bg-guide__sommaire a{color:#2e3a46!important}
+.bg-guide--dassa-zoume .bg-guide__sommaire li+li a{box-shadow:inset 0 1px 0 rgba(46,58,70,.12)}
+.bg-guide--dassa-zoume .bg-guide__sommaire-t,.bg-guide--dassa-zoume .bg-guide__sommaire a span{color:#7fa7d6}
+.bg-guide--dassa-zoume .bg-guide__cartes a{text-align:center}
+.bg-guide--dassa-zoume .bg-guide__cartes img{border-radius:58% 42% 46% 54% / 46% 52% 48% 54%;aspect-ratio:1/1;box-shadow:0 0 0 6px #fff,0 0 0 8px #7fa7d6}
+.bg-guide--dassa-zoume .bg-guide__liens{background:#2e3a46;border-radius:60px;text-align:center}
+.bg-guide--dassa-zoume .bg-guide__liens ul{justify-content:center}
+
+/* ---------- Natitingou : terre de l'Atacora, titres sur bandeau ocre ---------- */
+.bg-guide--natitingou{background:#f7ece2;padding-bottom:2rem}
+.bg-guide--natitingou .bg-guide__ouverture{background:#6b2a12}
+.bg-guide--natitingou .bg-guide__chapo,.bg-guide--natitingou .bg-guide__reperes{color:#f7ece2}
+.bg-guide--natitingou .bg-guide__sommaire{background:#e7b75a;color:#6b2a12;border-radius:120px 120px 18px 18px;padding-top:2.4rem}
+.bg-guide--natitingou .bg-guide__sommaire a,.bg-guide--natitingou .bg-guide__sommaire a span,.bg-guide--natitingou .bg-guide__sommaire-t{color:#6b2a12!important}
+.bg-guide--natitingou .bg-guide__sommaire li+li a{box-shadow:inset 0 1px 0 rgba(107,42,18,.2)}
+.bg-guide--natitingou .bg-guide__sec>h2{background:#6b2a12;color:#f7ece2;padding:1.1rem 1.4rem;border-radius:999px 999px 14px 14px / 60px 60px 14px 14px;align-items:center}
+.bg-guide--natitingou .bg-guide__sec>h2 .bg-guide__n{background:#e7b75a;color:#6b2a12}
+.bg-guide--natitingou .bg-guide__cartes a{background:#fff;padding:.6rem .6rem 1rem;border-radius:160px 160px 16px 16px}
+.bg-guide--natitingou .bg-guide__cartes img{border-radius:150px 150px 10px 10px;aspect-ratio:4/4.4}
+.bg-guide--natitingou .bg-guide__carte-bloc{text-align:center}
+.bg-guide--natitingou .bg-guide__carte-bloc strong{color:#6b2a12}
+.bg-guide--natitingou .bg-guide__liens{background:#6b2a12;border-radius:120px 120px 24px 24px}
+
+/* ---------- Parakou : panneaux encadrés sur motif de façade peinte ---------- */
+.bg-guide--parakou{background:#f4f1ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 6 L42 24 L24 42 L6 24Z' fill='none' stroke='%23d7392f' stroke-opacity='.12' stroke-width='2'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%231f2a5c' fill-opacity='.1'/%3E%3C/svg%3E");padding-bottom:2rem}
+.bg-guide--parakou .bg-guide__ouverture{background:#fff}
+.bg-guide--parakou .bg-guide__sommaire{background:#d7392f;border-radius:4px;box-shadow:10px 10px 0 #1f2a5c}
+.bg-guide--parakou .bg-guide__sommaire-t,.bg-guide--parakou .bg-guide__sommaire a span{color:#fff;opacity:.85}
+.bg-guide--parakou .bg-guide__sec{background:#fff;border:3px solid #1f2a5c;padding:clamp(1.4rem,3vw,2.4rem);box-shadow:12px 12px 0 #d7392f}
+.bg-guide--parakou .bg-guide__sec h2{text-transform:uppercase;letter-spacing:.02em;font-size:clamp(1.25rem,2.3vw,1.7rem)}
+.bg-guide--parakou .bg-guide__cartes a{background:#fff;border:5px solid #1f2a5c}
+.bg-guide--parakou .bg-guide__cartes img{aspect-ratio:1/1}
+.bg-guide--parakou .bg-guide__carte-bloc{opacity:1;background:#d7392f;color:#fff;padding:.8rem 1rem}
+.bg-guide--parakou .bg-guide__carte-bloc strong{color:#fff;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem}
+.bg-guide--parakou .bg-guide__liens{background:#1f2a5c;border-radius:4px;box-shadow:10px 10px 0 #d7392f}
+
+/* ---------- Djougou : grands panneaux arrondis, cases rondes ---------- */
+.bg-guide--djougou .bg-guide__ouverture{background:#3e2a1a}
+.bg-guide--djougou .bg-guide__chapo,.bg-guide--djougou .bg-guide__reperes{color:#f6f0e1}
+.bg-guide--djougou .bg-guide__sommaire{background:#d9b44a;color:#3e2a1a;border-radius:50px}
+.bg-guide--djougou .bg-guide__sommaire a,.bg-guide--djougou .bg-guide__sommaire a span,.bg-guide--djougou .bg-guide__sommaire-t{color:#3e2a1a!important}
+.bg-guide--djougou .bg-guide__sommaire li+li a{box-shadow:inset 0 1px 0 rgba(62,42,26,.2)}
+.bg-guide--djougou .bg-guide__sec{background:#f6f0e1;border-radius:60px;padding:clamp(1.6rem,3.5vw,3rem)}
+.bg-guide--djougou .bg-guide__sec:nth-of-type(even){background:#fff;box-shadow:0 0 0 3px #d9b44a}
+.bg-guide--djougou .bg-guide__cartes a{text-align:center;align-items:center}
+.bg-guide--djougou .bg-guide__cartes img{aspect-ratio:1/1;border-radius:50%;box-shadow:0 0 0 6px #fff,0 0 0 9px #d9b44a;width:86%}
+.bg-guide--djougou .bg-guide__carte-bloc strong{color:#3e2a1a}
+.bg-guide--djougou .bg-guide__liens{background:#3e2a1a;border-radius:60px}
+
+/* ---------- Lac Ahémé : bandeaux d'eau et vagues ---------- */
+.bg-guide--lac-aheme-possotome .bg-guide__sommaire{background:#ecf6f5;color:#0c4a52;border-radius:0 40px 40px 40px}
+.bg-guide--lac-aheme-possotome .bg-guide__sommaire a{color:#0c4a52!important}
+.bg-guide--lac-aheme-possotome .bg-guide__sommaire li+li a{box-shadow:inset 0 1px 0 rgba(12,74,82,.14)}
+.bg-guide--lac-aheme-possotome .bg-guide__sommaire-t,.bg-guide--lac-aheme-possotome .bg-guide__sommaire a span{color:#0c4a52;opacity:.75}
+.bg-guide--lac-aheme-possotome .bg-guide__sec:nth-of-type(even){background:#0c4a52;box-shadow:0 0 0 100vmax #0c4a52;clip-path:inset(-3rem -100vmax);padding:3rem 0;color:#ecf6f5}
+.bg-guide--lac-aheme-possotome .bg-guide__sec:nth-of-type(even) h2,.bg-guide--lac-aheme-possotome .bg-guide__sec:nth-of-type(even) .bg-guide__txt,.bg-guide--lac-aheme-possotome .bg-guide__sec:nth-of-type(even) .bg-guide__txt p,.bg-guide--lac-aheme-possotome .bg-guide__sec:nth-of-type(even) .bg-guide__txt li,.bg-guide--lac-aheme-possotome .bg-guide__sec:nth-of-type(even) .bg-guide__txt strong,.bg-guide--lac-aheme-possotome .bg-guide__sec:nth-of-type(even) .bg-guide__photo-leg{color:#fff}
+.bg-guide--lac-aheme-possotome .bg-guide__sec:nth-of-type(even) .bg-guide__txt h3{color:#f4a259}
+.bg-guide--lac-aheme-possotome .bg-guide__sec:nth-of-type(even) .bg-guide__photo-cred{color:#ecf6f5;opacity:.75}
+.bg-guide--lac-aheme-possotome .bg-guide__sec:nth-of-type(even) .bg-guide__n{background:#f4a259;color:#0c4a52}
+.bg-guide--lac-aheme-possotome .bg-guide__sec:nth-of-type(even) .bg-guide__carte-bloc,.bg-guide--lac-aheme-possotome .bg-guide__sec:nth-of-type(even) .bg-guide__carte-bloc strong{color:#fff}
+.bg-guide--lac-aheme-possotome .bg-guide__cartes img{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V272C360 292 330 252 290 272S220 292 180 272 110 252 70 272 20 292 0 280Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V272C360 292 330 252 290 272S220 292 180 272 110 252 70 272 20 292 0 280Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;border-radius:22px 22px 0 0}
+.bg-guide--lac-aheme-possotome .bg-guide__liens{background:#f4a259;color:#0c4a52;border-radius:0 40px 40px 40px}
+.bg-guide--lac-aheme-possotome .bg-guide__liens a{background:#0c4a52;color:#fff!important}
+
+@media (max-width:900px){
+  .bg-guide--djougou .bg-guide__sec{border-radius:32px}
+  .bg-guide--natitingou .bg-guide__sec>h2{border-radius:22px}
+  .bg-guide--parakou .bg-guide__sec{box-shadow:6px 6px 0 #d7392f}
+}
+
+/* =====================================================================
+   Les quatre premiers guides : une mise en page propre à chacun,
+   trois couleurs par page (foncée, accent, fond clair).
+   ===================================================================== */
+
+/* ---------- Que voir au Bénin : palmarès, grands numéros en tuiles ---------- */
+.bg-guide--que-voir-au-benin .bg-guide__sec>h2{align-items:center;gap:1.1rem}
+.bg-guide--que-voir-au-benin .bg-guide__sec>h2 .bg-guide__n{width:3.6rem;height:3.6rem;border-radius:4px;background:#fcd116;color:#0b3d2c;font-size:1.5rem;font-weight:800;transform:rotate(-4deg)}
+.bg-guide--que-voir-au-benin .bg-guide__photo-cadre,.bg-guide--que-voir-au-benin .bg-guide__photo--g .bg-guide__photo-cadre{border-radius:4px;box-shadow:none;outline:0}
+.bg-guide--que-voir-au-benin .bg-guide__photo{position:relative;isolation:isolate}
+.bg-guide--que-voir-au-benin .bg-guide__photo::before{content:"";position:absolute;z-index:-1;left:-14px;top:-14px;width:55%;height:60%;background:#fcd116;border-radius:4px}
+.bg-guide--que-voir-au-benin .bg-guide__sec:nth-of-type(even){background:#f6f3ec;box-shadow:0 0 0 100vmax #f6f3ec;clip-path:inset(-2.5rem -100vmax);padding:2.5rem 0}
+.bg-guide--que-voir-au-benin .bg-guide__sommaire{background:#fcd116;color:#0b3d2c;border-radius:4px}
+.bg-guide--que-voir-au-benin .bg-guide__sommaire a,.bg-guide--que-voir-au-benin .bg-guide__sommaire a span,.bg-guide--que-voir-au-benin .bg-guide__sommaire-t{color:#0b3d2c!important}
+.bg-guide--que-voir-au-benin .bg-guide__sommaire li+li a{box-shadow:inset 0 1px 0 rgba(11,61,44,.18)}
+.bg-guide--que-voir-au-benin .bg-guide__cartes a{aspect-ratio:3/4;border-radius:4px;overflow:visible;margin-bottom:1.4rem}
+.bg-guide--que-voir-au-benin .bg-guide__cartes img{border-radius:4px}
+.bg-guide--que-voir-au-benin .bg-guide__carte-bloc{left:50%;right:auto;bottom:-1.2rem;transform:translateX(-50%);width:86%;text-align:center;border-radius:999px;background:#0b3d2c;padding:.7rem 1rem}
+.bg-guide--que-voir-au-benin .bg-guide__carte-bloc strong{color:#fcd116}
+.bg-guide--que-voir-au-benin .bg-guide__liens{background:#0b3d2c;border-radius:4px}
+
+/* ---------- Cotonou : affiche urbaine, titres surlignés, cadres épais ---------- */
+.bg-guide--cotonou .bg-guide__ouverture{background:#7a2e1d}
+.bg-guide--cotonou .bg-guide__chapo,.bg-guide--cotonou .bg-guide__reperes{color:#fbf1e6}
+.bg-guide--cotonou .bg-guide__sommaire{background:#f2b134;color:#7a2e1d;border-radius:0;transform:rotate(1deg)}
+.bg-guide--cotonou .bg-guide__sommaire a,.bg-guide--cotonou .bg-guide__sommaire a span,.bg-guide--cotonou .bg-guide__sommaire-t{color:#7a2e1d!important}
+.bg-guide--cotonou .bg-guide__sommaire li+li a{box-shadow:inset 0 1px 0 rgba(122,46,29,.2)}
+.bg-guide--cotonou .bg-guide__sec>h2{display:inline-flex;flex-wrap:wrap;align-items:center;padding:.35rem .9rem;background:#f2b134;color:#7a2e1d;text-transform:uppercase;letter-spacing:.01em;transform:rotate(-1deg)}
+.bg-guide--cotonou .bg-guide__sec:has(> .bg-guide__photo)>h2{justify-self:start}
+.bg-guide--cotonou .bg-guide__sec>h2 .bg-guide__n{background:#7a2e1d;color:#f2b134;border-radius:0;transform:none}
+.bg-guide--cotonou .bg-guide__photo-cadre,.bg-guide--cotonou .bg-guide__photo--g .bg-guide__photo-cadre{border-radius:0;border:10px solid #7a2e1d;box-shadow:none}
+.bg-guide--cotonou .bg-guide__cartes a{border-radius:0;aspect-ratio:3/4;overflow:visible;box-shadow:none}
+.bg-guide--cotonou .bg-guide__cartes img{border-radius:0}
+.bg-guide--cotonou .bg-guide__carte-bloc{left:-.6rem;right:1.2rem;bottom:1rem;border-radius:0;background:#f2b134;color:#7a2e1d}
+.bg-guide--cotonou .bg-guide__carte-bloc strong{color:#7a2e1d;text-transform:uppercase}
+.bg-guide--cotonou .bg-guide__liens{background:#7a2e1d;border-radius:0}
+.bg-guide--cotonou .bg-guide__liens a{border-radius:0}
+
+/* ---------- Budget : fiches pratiques façon ticket de caisse ---------- */
+.bg-guide--budget{background:#f2f5f8;padding-bottom:2rem}
+.bg-guide--budget .bg-guide__ouverture{background:#1f3b57}
+.bg-guide--budget .bg-guide__chapo,.bg-guide--budget .bg-guide__reperes{color:#f2f5f8}
+.bg-guide--budget .bg-guide__sommaire{background:#fff;color:#1f3b57;border-radius:6px;outline:2px dashed #e8b23a;outline-offset:-10px}
+.bg-guide--budget .bg-guide__sommaire a,.bg-guide--budget .bg-guide__sommaire-t{color:#1f3b57!important}
+.bg-guide--budget .bg-guide__sommaire a span{color:#e8b23a}
+.bg-guide--budget .bg-guide__sommaire li+li a{box-shadow:inset 0 1px 0 rgba(31,59,87,.12)}
+.bg-guide--budget .bg-guide__sec{background:#fff;padding:clamp(1.4rem,3vw,2.4rem);border-radius:6px;position:relative}
+.bg-guide--budget .bg-guide__sec::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 0 L10 10 L20 0Z' fill='%23ffffff'/%3E%3C/svg%3E") repeat-x}
+.bg-guide--budget .bg-guide__sec>h2{font-size:clamp(1.2rem,2.2vw,1.55rem);text-transform:uppercase;letter-spacing:.03em;align-items:center}
+.bg-guide--budget .bg-guide__sec>h2 .bg-guide__n{border-radius:0;clip-path:polygon(18% 0,100% 0,100% 100%,18% 100%,0 50%);background:#e8b23a;color:#1f3b57;width:3.2rem;padding-left:.5rem;transform:none}
+.bg-guide--budget .bg-guide__photo-cadre,.bg-guide--budget .bg-guide__photo--g .bg-guide__photo-cadre{border-radius:6px;box-shadow:none;outline:2px dashed #1f3b57;outline-offset:6px}
+.bg-guide--budget .bg-guide__cartes a{aspect-ratio:auto;display:flex;flex-direction:column;background:#fff;box-shadow:none;border-radius:6px;overflow:hidden;outline:2px dashed #1f3b57;outline-offset:-8px}
+.bg-guide--budget .bg-guide__cartes img{position:static;z-index:auto;height:auto;aspect-ratio:4/3}
+.bg-guide--budget .bg-guide__carte-bloc{position:static;background:#fff;color:#1f3b57;border-radius:0;padding:1rem 1.1rem 1.2rem}
+.bg-guide--budget .bg-guide__carte-bloc strong{color:#1f3b57}
+.bg-guide--budget .bg-guide__liens{background:#e8b23a;color:#1f3b57;border-radius:6px}
+.bg-guide--budget .bg-guide__liens a{background:#1f3b57;color:#fff!important}
+
+/* ---------- Retour aux racines : archive et mémoire, sobre et centrée ---------- */
+.bg-guide--retour-aux-racines .bg-guide__txt p,.bg-guide--retour-aux-racines .bg-guide__txt li{font-family:"Playfair Display",Georgia,serif;font-size:1.08rem}
+.bg-guide--retour-aux-racines .bg-guide__sec>h2{flex-direction:column;align-items:center;text-align:center;gap:.6rem;font-family:"Playfair Display",Georgia,serif;font-weight:600!important}
+.bg-guide--retour-aux-racines .bg-guide__sec>h2 .bg-guide__n{background:none;border:1px solid #c9a227;color:#c9a227;border-radius:50%;transform:none;font-family:"Playfair Display",Georgia,serif}
+.bg-guide--retour-aux-racines .bg-guide__sec:nth-of-type(odd){background:#f5f1ea;box-shadow:0 0 0 100vmax #f5f1ea;clip-path:inset(-2.5rem -100vmax);padding:2.5rem 0}
+.bg-guide--retour-aux-racines .bg-guide__photo-cadre,.bg-guide--retour-aux-racines .bg-guide__photo--g .bg-guide__photo-cadre{border-radius:999px 999px 6px 6px / 260px 260px 6px 6px;box-shadow:none;outline:1px solid #c9a227;outline-offset:8px}
+.bg-guide--retour-aux-racines .bg-guide__photo figcaption{justify-content:center;text-align:center;margin-top:1.5rem}
+.bg-guide--retour-aux-racines .bg-guide__sommaire{background:#2a1f3d;border-radius:6px;outline:1px solid #c9a227;outline-offset:-10px;padding:2rem}
+.bg-guide--retour-aux-racines .bg-guide__sommaire-t,.bg-guide--retour-aux-racines .bg-guide__sommaire a span{color:#c9a227}
+.bg-guide--retour-aux-racines .bg-guide__cartes a{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;background:none;box-shadow:none;overflow:visible;text-align:center}
+.bg-guide--retour-aux-racines .bg-guide__cartes img{position:static;z-index:auto;height:auto;aspect-ratio:3/4;border-radius:4px;outline:1px solid #c9a227;outline-offset:6px}
+.bg-guide--retour-aux-racines .bg-guide__carte-bloc{position:static;background:none;color:#2a1f3d;padding:1.1rem .4rem 0;font-size:.84rem;letter-spacing:.04em}
+.bg-guide--retour-aux-racines .bg-guide__carte-bloc strong{color:#2a1f3d;font-family:"Playfair Display",Georgia,serif;font-size:1.1rem;letter-spacing:0}
+.bg-guide--retour-aux-racines .bg-guide__liens{background:#2a1f3d;border-radius:6px;text-align:center}
+.bg-guide--retour-aux-racines .bg-guide__liens ul{justify-content:center}
+.bg-guide--retour-aux-racines .bg-guide__liens a{background:none;border:1px solid #c9a227;color:#c9a227!important}
+/* Budget : tableaux et grilles de prix sur toute la largeur, photo en bandeau au-dessus */
+.bg-guide--budget .bg-guide__sec:has(> .bg-guide__photo){display:block!important}
+.bg-guide--budget .bg-guide__photo{margin:0 0 1.8rem!important}
+.bg-guide--budget .bg-guide__photo-cadre,.bg-guide--budget .bg-guide__photo--g .bg-guide__photo-cadre{aspect-ratio:21/8!important}

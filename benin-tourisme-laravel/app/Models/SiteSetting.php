@@ -52,6 +52,7 @@ final class SiteSetting extends Model
     {
         self::query()->where('key', $key)->delete();
         Cache::forget(self::cacheKey($key));
+        \App\Http\Middleware\PageCache::invalider();
     }
 
     public static function cacheKey(string $key): string

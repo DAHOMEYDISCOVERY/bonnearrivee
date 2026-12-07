@@ -1,0 +1,67 @@
+<?php
+
+/**
+ * Traductions rédigées à la main, prioritaires sur la traduction automatique
+ * (App\Http\Middleware\SeoMarkup). À mettre à jour quand la version
+ * française de ces éléments change.
+ *
+ * - pages  : titre et description par langue et par chemin (français).
+ * - textes : remplacement exact d'un texte affiché (slogans, accroches).
+ */
+return [
+    'pages' => [
+        'en' => [
+            '/' => ['Benin travel guide: what to see and do', 'The guide to Benin written on location: Ouidah, Ganvié, Abomey, Cotonou, Grand-Popo. Places to visit, where to stay, when to go.'],
+        ],
+        'es' => [
+            '/' => ['Turismo en Benín: qué ver y qué hacer', 'La guía de Benín escrita sobre el terreno: Ouidah, Ganvié, Abomey, Cotonú, Grand-Popo. Lugares que visitar, dónde dormir, cuándo ir.'],
+        ],
+        'pt' => [
+            '/' => ['Turismo no Benim: o que ver e o que fazer', 'O guia do Benim escrito no local: Ouidah, Ganvié, Abomey, Cotonou, Grand-Popo. Lugares a visitar, onde dormir, quando ir.'],
+        ],
+        'zh' => [
+            '/' => ['贝宁旅游：看什么、玩什么', '在当地撰写的贝宁旅行指南：维达、冈维埃、阿波美、科托努、大波波。景点、住宿与最佳出行时间。'],
+        ],
+    ],
+
+    'textes' => [
+        'en' => [
+            "Vous n'êtes pas au bout de vos surprises" => 'Benin never stops surprising you',
+            'There are still more surprises in store for you...' => 'Benin never stops surprising you',
+            'There are still more surprises in store for you' => 'Benin never stops surprising you',
+            'Life is a source of wonder in Benin' => 'In Benin, life is full of wonder',
+            'Life is made up as you go along in Benin' => 'In Benin, life is invented every day',
+            'Life is coming to life in Benin' => 'In Benin, life awakens',
+            'Héritages vivants' => 'Living heritage',
+            'Grands espaces' => 'Wide open spaces',
+        ],
+        'es' => [
+            "Vous n'êtes pas au bout de vos surprises" => 'Benín no deja de sorprender',
+            'Aún le esperan más sorpresas...' => 'Benín no deja de sorprender',
+            'Aún le esperan más sorpresas' => 'Benín no deja de sorprender',
+            'La vida es una fuente de asombro en Benín' => 'En Benín, la vida maravilla',
+            'La vida cobra vida en Benín' => 'En Benín, la vida despierta',
+            'Héritages vivants' => 'Herencias vivas',
+            'Grands espaces' => 'Grandes espacios',
+        ],
+        'pt' => [
+            "Vous n'êtes pas au bout de vos surprises" => 'O Benim não para de surpreender',
+            'As surpresas ainda não acabaram...' => 'O Benim não para de surpreender',
+            'As surpresas ainda não acabaram' => 'O Benim não para de surpreender',
+            'Ainda não acabaram as surpresas para vocês' => 'O Benim não para de surpreender',
+            'A vida é motivo de admiração no Benim' => 'No Benim, a vida encanta',
+            'A vida se constrói no Benim' => 'No Benim, a vida se reinventa',
+            'Héritages vivants' => 'Heranças vivas',
+            'Grands espaces' => 'Grandes espaços',
+        ],
+        'zh' => [
+            "Vous n'êtes pas au bout de vos surprises" => '贝宁，惊喜不断',
+            '惊喜还在后头……' => '贝宁，惊喜不断',
+            '惊喜还在后头' => '贝宁，惊喜不断',
+            '在贝宁，生活需要自己去创造' => '在贝宁，生活充满创造',
+            '贝宁生机勃勃' => '在贝宁，万物苏醒',
+            'Héritages vivants' => '活着的传承',
+            'Grands espaces' => '辽阔天地',
+        ],
+    ],
+];

@@ -90,6 +90,18 @@
         </div>
     </section>
 
+    <section class="ba-conv-plus" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;line-height:1.7">
+        <h2 style="font-size:1.4rem;margin:0 0 .8rem">Bon à savoir sur l’argent au Bénin</h2>
+        <ul>
+            <li><strong>Une monnaie commune :</strong> le franc CFA (XOF) émis par la BCEAO circule dans les huit pays de l’UEMOA, dont le Togo, le Burkina Faso et le Niger voisins. Il s’échange difficilement en dehors de la zone : changez vos derniers billets avant de partir.</li>
+            <li><strong>Les distributeurs :</strong> on en trouve dans les banques de Cotonou, Porto-Novo, Parakou et des villes moyennes. La carte Visa est la plus largement acceptée ; prévoyez une solution de secours si vous voyagez avec une autre carte.</li>
+            <li><strong>Le paiement mobile :</strong> très répandu au Bénin, il sert pour les petits achats, les courses en taxi ou les recharges téléphoniques, avec une carte SIM locale.</li>
+            <li><strong>Les petites coupures :</strong> gardez des billets de 1 000 et 2 000 F CFA et des pièces pour les zémidjans, les marchés et les maquis.</li>
+            <li><strong>Le change :</strong> l’euro se change facilement grâce à sa parité fixe ; le dollar et la livre se changent dans les banques et bureaux de change des grandes villes, à un taux qui varie.</li>
+        </ul>
+        <p>Pour estimer le coût d’un séjour, consultez notre guide <a href="/sejourner/toutes-les-infos-pratiques/budget">Quel budget pour un voyage au Bénin ?</a></p>
+    </section>
+
     <section class="ba-cta-simple">
         <p>Où retirer du liquide à Cotonou ?</p>
         <a class="ba-cta-simple__btn" href="/sejourner/toutes-les-infos-pratiques/argent-et-paiements">

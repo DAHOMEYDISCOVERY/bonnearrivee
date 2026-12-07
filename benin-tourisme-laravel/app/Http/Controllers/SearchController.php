@@ -40,7 +40,7 @@ class SearchController extends Controller
         return response()->json([
             'q'       => $q,
             'results' => array_slice($flat, 0, 8),
-            'moreUrl' => $prefix . '/recherche?q=' . urlencode($q),
+            'moreUrl' => \App\Support\Locales::path($locale, '/recherche') . '?q=' . urlencode($q),
         ]);
     }
 
@@ -175,7 +175,7 @@ class SearchController extends Controller
                     'title'    => $r->nom,
                     'subtitle' => $subtitle,
                     'excerpt'  => ($r->ville ?: '') . ($cat ? ' · ' . $cat : ''),
-                    'url'      => $prefix . '/sejourner/restaurants',
+                    'url'      => \App\Support\Locales::path($locale, '/sejourner/restaurants'),
                     'badge'    => $r->coup_de_coeur ? ($en ? (self::UI_I18N[$locale]['top'] ?? 'Top pick') : 'Coup de cœur') : null,
                 ];
             })->all();
@@ -197,7 +197,7 @@ class SearchController extends Controller
                 'title'    => $h['title'],
                 'subtitle' => null,
                 'excerpt'  => $h['excerpt'],
-                'url'      => $prefix . $h['path'],
+                'url'      => \App\Support\Locales::path($locale, (string) $h['path']),
                 'badge'    => null,
             ], array_slice($hits, 0, 10)));
         }
@@ -214,7 +214,7 @@ class SearchController extends Controller
                 'title'    => self::titre((string) $p->title),
                 'subtitle' => null,
                 'excerpt'  => self::extrait($p->description),
-                'url'      => '/' . ltrim((string) $p->path, '/'),
+                'url'      => \App\Support\Locales::path('fr', '/' . ltrim((string) $p->path, '/')),
                 'badge'    => null,
             ])->all();
     }
@@ -237,7 +237,7 @@ class SearchController extends Controller
                 'title'    => $h['title'],
                 'subtitle' => null,
                 'excerpt'  => $h['excerpt'],
-                'url'      => '/' . $locale . $h['path'],
+                'url'      => \App\Support\Locales::path($locale, (string) $h['path']),
                 'badge'    => $badge,
             ], array_slice($hits, 0, 10)));
         }
@@ -262,7 +262,7 @@ class SearchController extends Controller
                     'title'    => self::titre((string) ($e['title'] ?? $slug)),
                     'subtitle' => $e['subtitle'] ?? ($e['lieu'] ?? null),
                     'excerpt'  => self::extrait($e['description'] ?? null),
-                    'url'      => ($en ? '/' . $locale : '') . '/benin-en-fete/' . $slug,
+                    'url'      => \App\Support\Locales::path($en ? $locale : 'fr', '/benin-en-fete/' . $slug),
                     'badge'    => $badge,
                 ];
             }

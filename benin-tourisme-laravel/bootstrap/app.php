@@ -40,6 +40,21 @@ return Application::configure(basePath: dirname(__DIR__))
         // og:locale par langue (voir SeoMarkup). Traite la page finale, traduite.
         $middleware->web(prepend: [\App\Http\Middleware\SeoMarkup::class]);
 
+        // Bibliothèques JavaScript du thème chargées seulement si la page en a
+        // l'usage (lecteur vidéo, dates, curseurs) : voir AllegerScripts.
+        $middleware->web(prepend: [\App\Http\Middleware\AllegerScripts::class]);
+
+        // Cache des pages : la page finale est resservie telle quelle aux
+        // visiteurs suivants (voir PageCache). Placé en tête du groupe web pour
+        // éviter tout recalcul ; la réécriture des liens par langue (SetLocale,
+        // global) reste appliquée.
+        $middleware->web(prepend: [\App\Http\Middleware\PageCache::class]);
+
+        // Inscription à la lettre : formulaire de l'accueil, page mise en cache.
+        // Protégée par pot de miel, limite de débit et double confirmation par
+        // e-mail ; le jeton CSRF d'une page en cache ne serait pas celui du visiteur.
+        $middleware->validateCsrfTokens(except: ['lettre/inscription']);
+
         // Une seule version, calculée, pour les CSS/JS du projet sur toutes les
         // pages (voir VersionProjectAssets).
         $middleware->web(append: [\App\Http\Middleware\VersionProjectAssets::class]);

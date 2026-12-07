@@ -5,6 +5,8 @@
 <div class="page">
 
   <header class="masthead">
+    <h1 class="ba-h1-accueil">Tourisme au Bénin <span aria-hidden="true">·</span> le guide écrit sur place</h1>
+    <style>.benin-atlas .masthead h1.ba-h1-accueil{display:inline-flex!important;align-items:center;gap:.6rem;position:static!important;width:auto!important;height:auto!important;clip:auto!important;overflow:visible!important;margin:0 0 1rem!important;padding:.42rem 1rem .42rem .8rem!important;border-radius:999px;background:#eaf6ef!important;color:#0b6b43!important;font-family:inherit;font-size:.72rem!important;font-weight:700!important;letter-spacing:.16em;text-transform:uppercase;line-height:1.4;text-align:left}.benin-atlas .masthead h1.ba-h1-accueil::before{content:"";flex:none;width:7px;height:7px;margin-right:18px;border-radius:50%;background:#00a05d;box-shadow:9px 0 0 #fcd116,18px 0 0 #e8112d}.benin-atlas .masthead h1.ba-h1-accueil span{color:#b48a12}@media (max-width:640px){.benin-atlas .masthead h1.ba-h1-accueil{font-size:.6rem!important;letter-spacing:.1em;padding:.38rem .8rem .38rem .7rem!important;gap:.4rem}}</style>
     <h2><b>Bénin</b>, du golfe à l’Atacora</h2>
     <span class="rule" aria-hidden="true"><i></i><i></i></span>
     <p class="lede">Pour celles et ceux qui rentrent, qui préparent le voyage, ou qui veulent simplement montrer le pays. Cliquez un repère : le lieu se raconte.</p>

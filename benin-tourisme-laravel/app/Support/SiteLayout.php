@@ -46,6 +46,11 @@ final class SiteLayout
             if (isset($saved['phone']) && self::telHref((string) $saved['phone']) === self::ANCIEN_TELEPHONE) {
                 unset($saved['phone']);
             }
+            // Anciens liens sociaux (comptes du partenaire Dahomey Discovery) : un pied de
+            // page enregistré avec ces liens affiche les comptes de Bonne Arrivée.
+            if (isset($saved['socials']) && str_contains((string) json_encode($saved['socials']), 'dahomeydiscovery')) {
+                unset($saved['socials']);
+            }
 
             return $saved + self::defaultFooter();
         }
@@ -104,6 +109,23 @@ final class SiteLayout
         }
 
         return self::$images[$src] = ['src' => $src, 'srcset' => $srcset];
+    }
+
+    /**
+     * Libellés du menu alignés sur le titre et l'adresse de la page visée
+     * (« Le littoral, un terrain de jeu unique » -> « Le littoral et les lacs »).
+     * S'applique aussi au menu enregistré dans le back-office.
+     */
+    private const LIBELLES = [
+        '/explorez/le-littoral-et-les-lacs' => 'Le littoral et les lacs',
+        '/activites/safari-et-randonnee' => 'Safari et randonnée',
+    ];
+
+    public static function libelle(?string $url, string $titre): string
+    {
+        $chemin = rtrim((string) parse_url((string) $url, PHP_URL_PATH), '/');
+
+        return self::LIBELLES[$chemin] ?? $titre;
     }
 
     /**

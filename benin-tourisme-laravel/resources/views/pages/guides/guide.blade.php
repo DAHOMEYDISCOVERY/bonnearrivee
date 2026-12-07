@@ -9,7 +9,7 @@
     $T = \App\Support\Seo::theme(request()->getPathInfo());
 @endphp
 
-@section('bodyClass', 'page menus-v2 prod gabarit-basic_page has-hero ba-guide')
+@section('bodyClass', 'page menus-v2 prod gabarit-basic_page has-hero ba-guide ba-guide--'.$guide.(! empty($G['signature']) ? ' ba-guide--signe' : ''))
 @section('mainAttributes')role="main" class="content-type-page basic_page" id="main-content"@endsection
 @section('headImageOg')<meta property="og:image" content="{{ $G['hero'] }}"/>@endsection
 @section('headImageTwitter')<meta property="twitter:image" content="{{ $G['hero'] }}"/>@endsection
@@ -28,7 +28,8 @@
             />
         </div>
         <div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md">
-            <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-pretitle has-title"><span class="hero-pretitle block-span">{{ $G['surtitre'] }}</span><h1 class="hero-title">{{ $G['h1'] }}</h1></div></div>
+            <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-pretitle has-title"><span class="hero-pretitle block-span">{{ $G['surtitre'] }}</span><h1 class="hero-title">{{ $G['h1'] }}</h1>
+</div></div>
         </div>
     </div>
     <header class="page-teaser" id="the-page-teaser">
@@ -42,12 +43,16 @@
         </div>
     </header>
 
-    <article class="bg-guide bg-guide--{{ $guide }}" data-guide="{{ $guide }}" style="--g-fonce:{{ $T['fonce'] }};--g-accent:{{ $T['accent'] }};--g-doux:{{ $T['doux'] }}">
+    <article class="bg-guide bg-guide--{{ $guide }}{{ ! empty($G['signature']) ? ' bg-guide--signe' : '' }}" data-guide="{{ $guide }}" style="--g-fonce:{{ $T['fonce'] }};--g-accent:{{ $T['accent'] }};--g-doux:{{ $T['doux'] }}">
         <div class="bg-guide__ouverture">
             <div class="bg-guide__in bg-guide__ouverture-in">
-                <p class="bg-guide__chapo">{{ $G['chapo'] }}</p>
+                <div class="bg-guide__intro">
+@if (! empty($G['signature']))
+                    <p class="bg-guide__reperes">@foreach ($G['signature'] as $__sig)<span>{{ $__sig }}</span>@endforeach</p>
+@endif
+                    <p class="bg-guide__chapo">{{ $G['chapo'] }}</p>
+                </div>
                 <nav class="bg-guide__sommaire" aria-label="Sommaire">
-                    @include('partials.motif', ['motif' => $T['motif'], 'classe' => 'bg-guide__motif'])
                     <p class="bg-guide__sommaire-t">Dans ce guide</p>
                     <ol>
 @foreach ($G['sections'] as $__s)
@@ -82,7 +87,6 @@
 
 @if (! empty($G['liens']))
             <aside class="bg-guide__liens" aria-label="Pour préparer votre voyage">
-                @include('partials.motif', ['motif' => $T['motif'], 'classe' => 'bg-guide__motif bg-guide__motif--liens'])
                 <p class="bg-guide__liens-t">Pour préparer votre voyage</p>
                 <ul>
 @foreach ($G['liens'] as $__u => $__t)

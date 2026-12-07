@@ -118,6 +118,28 @@ final class SeoMarkup
             $html
         );
 
+        // 2 bis bis. Langues étrangères : titres, descriptions et slogans
+        // rédigés à la main (config/seo_i18n.php) ; graphie de la marque.
+        $html = self::traductionsSoignees($html, $locale, $cheminFr);
+
+        // 2 ter. Partage sur les réseaux : og:image et twitter:image en adresse
+        // absolue, avec dimensions ; hreflang sans doublon.
+        $html = self::imagesDePartage($html, $base);
+        $html = self::hreflangUniques($html);
+
+        // 2 quater. Liens vers les partenaires avec paramètres UTM (suivi des
+        // visiteurs envoyés par le portail).
+        $html = self::liensPartenaires($html, $cheminFr);
+
+        // 2 sexies. Accueil : titres des cartes de lieux en H3 (sous les H2).
+        if ($cheminFr === '/') {
+            $html = self::cartesEnH3($html);
+        }
+
+        // 2 quinquies. Images : largeur et hauteur déclarées (pas de saut de mise
+        // en page) et chargement différé sous la ligne de flottaison.
+        $html = self::dimensionsImages($html);
+
         // 3. Graphe calculé.
         $titre = self::texte((string) (preg_match('#<title>(.*?)</title>#is', $html, $t) ? $t[1] : ''));
         $description = preg_match('#<meta\s+name="description"\s+content="([^"]*)"#i', $html, $d) ? self::texte($d[1]) : '';
@@ -411,6 +433,280 @@ final class SeoMarkup
         }
 
         return null;
+    }
+
+    /**
+     * og:image relative -> https://bonnearrivee.bj/... (Facebook, WhatsApp et
+     * LinkedIn ignorent les adresses relatives), og:image:width/height lus sur
+     * le fichier, et twitter:image (attribut name) ajouté s'il manque.
+     */
+    private static function imagesDePartage(string $html, string $base): string
+    {
+        $absolu = static fn (string $u) => preg_match('#^https?://#i', $u) ? $u : $base.'/'.ltrim($u, '/');
+        $html = (string) preg_replace_callback(
+            '#(<meta\s+(?:property|name)="(?:og:image|og:image:url|og:image:secure_url|twitter:image)"\s+content=")([^"]+)(")#i',
+            static fn ($m) => $m[1].htmlspecialchars($absolu(html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5)), ENT_QUOTES | ENT_HTML5, 'UTF-8').$m[3],
+            $html
+        );
+        if (! preg_match('#<meta\s+property="og:image"\s+content="([^"]+)"\s*/?>#i', $html, $m, PREG_OFFSET_CAPTURE)) {
+            return $html;
+        }
+        $image = html_entity_decode($m[1][0], ENT_QUOTES | ENT_HTML5);
+        $ajout = '';
+        if (stripos($html, 'og:image:width') === false) {
+            $chemin = parse_url($image, PHP_URL_PATH);
+            $hote = parse_url($image, PHP_URL_HOST);
+            $local = is_string($chemin) && ($hote === null || $hote === parse_url($base, PHP_URL_HOST) || str_ends_with((string) $hote, 'bonnearrivee.bj'))
+                ? public_path(ltrim(rawurldecode($chemin), '/')) : null;
+            $taille = $local && is_file($local) ? @getimagesize($local) : false;
+            if ($taille) {
+                $ajout .= '<meta property="og:image:width" content="'.$taille[0].'"/><meta property="og:image:height" content="'.$taille[1].'"/>';
+            }
+        }
+        if (! preg_match('#<meta\s+name="twitter:image"#i', $html)) {
+            $ajout .= '<meta name="twitter:image" content="'.htmlspecialchars($image, ENT_QUOTES | ENT_HTML5, 'UTF-8').'"/>';
+        }
+        $fin = $m[0][1] + strlen($m[0][0]);
+
+        return substr($html, 0, $fin).$ajout.substr($html, $fin);
+    }
+
+    private static function traductionsSoignees(string $html, string $locale, string $cheminFr): string
+    {
+        // « Bonne arrivée » (minuscule) -> « Bonne Arrivée » dans le titre et les métadonnées.
+        $html = (string) preg_replace_callback(
+            '#(<title>[^<]*</title>|<meta\s+(?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description|og:site_name)"\s+content="[^"]*")#i',
+            static fn ($m) => str_replace('Bonne arrivée', 'Bonne Arrivée', $m[0]),
+            $html
+        );
+        if ($locale === 'fr') {
+            return $html;
+        }
+
+        $page = (array) (config('seo_i18n.pages.'.$locale)[$cheminFr] ?? []);
+        if (count($page) === 2) {
+            $titre = \App\Support\Seo::titre((string) $page[0]);
+            $e = static fn (string $t) => htmlspecialchars($t, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $html = (string) preg_replace('#<title>.*?</title>#is', '<title>'.$e($titre).'</title>', $html, 1);
+            $html = (string) preg_replace('#(<meta\s+(?:name|property)="(?:og:title|twitter:title)"\s+content=")[^"]*(")#i', '${1}'.str_replace('$', '\$', $e($titre)).'${2}', $html);
+            $html = (string) preg_replace('#(<meta\s+(?:name|property)="(?:description|og:description|twitter:description)"\s+content=")[^"]*(")#i', '${1}'.str_replace('$', '\$', $e((string) $page[1])).'${2}', $html);
+        }
+
+        $textes = (array) config('seo_i18n.textes.'.$locale, []);
+        if ($textes === []) {
+            return $html;
+        }
+        $corps = stripos($html, '<body');
+        if ($corps === false) {
+            return $html;
+        }
+
+        return substr($html, 0, $corps).(string) preg_replace_callback(
+            '#>(\s*)([^<>]+?)(\s*)<#u',
+            static function ($m) use ($textes) {
+                $brut = html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                if (! isset($textes[$brut])) {
+                    return $m[0];
+                }
+
+                return '>'.$m[1].htmlspecialchars($textes[$brut], ENT_NOQUOTES | ENT_HTML5, 'UTF-8').$m[3].'<';
+            },
+            substr($html, $corps)
+        );
+    }
+
+    /**
+     * Ajoute width/height (lus sur le fichier) aux <img> locales qui n'en ont
+     * pas, et loading="lazy" à partir de la troisième image de la page. La
+     * hauteur reste pilotée par le CSS existant (:where, spécificité nulle).
+     */
+    private static function dimensionsImages(string $html): string
+    {
+        $corps = stripos($html, '<body');
+        if ($corps === false) {
+            return $html;
+        }
+        static $tailles = [];
+        $rang = 0;
+        $avecDim = false;
+        $corpsHtml = substr($html, $corps);
+        $suite = (string) preg_replace_callback('#<img\b[^>]*>#i', static function ($m) use (&$tailles, &$rang, &$avecDim, $corpsHtml) {
+            [$tag, $pos] = $m[0];
+            $rang++;
+            // Texte alternatif manquant : titre de la carte ou légende qui suit
+            // l'image, sinon nom du fichier rendu lisible.
+            if (! preg_match('#\balt=#i', $tag)) {
+                $alt = self::altDeContexte(substr($corpsHtml, $pos + strlen($tag), 2500), $tag);
+                $tag = preg_replace('#^<img\b#i', '<img alt="'.htmlspecialchars($alt, ENT_QUOTES | ENT_HTML5, 'UTF-8').'"', $tag, 1);
+            }
+            if (! preg_match('#\bsrc=(["\'])([^"\']+)\1#i', $tag, $src)) {
+                return $tag;
+            }
+            $chemin = (string) parse_url(html_entity_decode($src[2], ENT_QUOTES | ENT_HTML5), PHP_URL_PATH);
+            $hote = parse_url(html_entity_decode($src[2], ENT_QUOTES | ENT_HTML5), PHP_URL_HOST);
+            if (! preg_match('#\bwidth=#i', $tag) && ! preg_match('#\bheight=#i', $tag) && $hote === null && str_starts_with($chemin, '/assets/')) {
+                if (! array_key_exists($chemin, $tailles)) {
+                    $f = public_path(ltrim(rawurldecode($chemin), '/'));
+                    $tailles[$chemin] = is_file($f) && ! str_ends_with(strtolower($f), '.svg') ? (@getimagesize($f) ?: null) : null;
+                }
+                if ($tailles[$chemin]) {
+                    $tag = preg_replace('#^<img\b#i', '<img width="'.$tailles[$chemin][0].'" height="'.$tailles[$chemin][1].'" data-ba-dim', $tag, 1);
+                    $avecDim = true;
+                }
+            }
+            if ($rang > 2 && ! preg_match('#\bloading=#i', $tag) && ! preg_match('#fetchpriority=(["\'])high\1#i', $tag)) {
+                $tag = preg_replace('#^<img\b#i', '<img loading="lazy" decoding="async"', $tag, 1);
+            }
+
+            return $tag;
+        }, $corpsHtml, -1, $_n, PREG_OFFSET_CAPTURE);
+
+        if ($avecDim) {
+            $fin = stripos($html, '</head>');
+            if ($fin !== false && $fin < $corps) {
+                return substr($html, 0, $fin).'<style>:where(img[data-ba-dim]){height:auto}</style>'.substr($html, $fin, $corps - $fin).$suite;
+            }
+        }
+
+        return substr($html, 0, $corps).$suite;
+    }
+
+    /** Texte alternatif tiré du titre ou de la légende qui suit l'image. */
+    private static function altDeContexte(string $apres, string $tag): string
+    {
+        $fin = stripos($apres, '<img');
+        if ($fin !== false) {
+            $apres = substr($apres, 0, $fin);
+        }
+        if (preg_match('#<(?:h[2-4]|figcaption|span|p|div)\b[^>]*class="[^"]*(?:card-title|title|caption|legend|legende|titre|name|nom)[^"]*"[^>]*>(.*?)</#is', $apres, $m)
+            || preg_match('#<(?:h[2-4]|figcaption)\b[^>]*>(.*?)</#is', $apres, $m)) {
+            $t = trim(preg_replace('#\s+#u', ' ', html_entity_decode(strip_tags($m[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+            if (mb_strlen($t) >= 3 && mb_strlen($t) <= 140 && $t !== '©') {
+                return $t;
+            }
+        }
+        if (preg_match('#\bsrc=(["\'])([^"\']+)\1#i', $tag, $src)) {
+            $nom = pathinfo((string) parse_url($src[2], PHP_URL_PATH), PATHINFO_FILENAME);
+            $nom = preg_replace('#[-_]?\d{2,4}x\d{2,4}$#', '', (string) $nom);
+            $nom = trim(str_replace(['-', '_'], ' ', (string) $nom));
+            if ($nom !== '' && ! preg_match('#^\d+$#', $nom)) {
+                return ucfirst($nom);
+            }
+        }
+
+        return '';
+    }
+
+    private static function cartesEnH3(string $html): string
+    {
+        $main = stripos($html, '<main');
+        if ($main === false) {
+            return $html;
+        }
+        $suite = (string) preg_replace(
+            '#<span class="card-title block-span">([^<]*)</span>#',
+            '<h3 class="card-title block-span ba-h3-carte">$1</h3>',
+            substr($html, $main),
+            -1,
+            $n
+        );
+        if ($n === 0) {
+            return $html;
+        }
+
+        return substr($html, 0, $main).'<style>.ba-h3-carte{margin:0}</style>'.$suite;
+    }
+
+    /** Domaines partenaires suivis par UTM. */
+    private const PARTENAIRES = ['dahomeydiscovery.com', 'petit-train-cotonou.com'];
+
+    /**
+     * Ajoute utm_source=bonnearrivee&utm_medium=referral&utm_campaign=portail
+     * et utm_content (emplacement : bloc-partenaires, footer, fiche, carte,
+     * bulle, page) aux liens vers les partenaires. Les liens qui portent déjà
+     * un utm_source sont laissés tels quels.
+     */
+    private static function liensPartenaires(string $html, string $cheminFr): string
+    {
+        $zoneEco = [strpos($html, '<div class="ba-eco-zone"'), strpos($html, '<!--/ba-eco-zone-->')];
+
+        return self::marquerEmplacements($html, $zoneEco, stripos($html, '<footer'), $cheminFr);
+    }
+
+    /**
+     * Pose l'emplacement (utm_content) sur chaque lien partenaire selon sa
+     * position dans la page, avant l'ajout des autres paramètres.
+     *
+     * @param  array{0:int|false,1:int|false}  $zoneEco
+     */
+    private static function marquerEmplacements(string $html, array $zoneEco, int|false $pied, string $cheminFr): string
+    {
+        $motif = '#(<a\b[^>]*?\bhref=)(["\'])(https?://(?:www\.)?(?:'.implode('|', array_map('preg_quote', self::PARTENAIRES)).')[^"\']*)\2#i';
+        if (! preg_match_all($motif, $html, $liens, PREG_OFFSET_CAPTURE | PREG_SET_ORDER)) {
+            return $html;
+        }
+        $sortie = '';
+        $curseur = 0;
+        foreach ($liens as $l) {
+            [$tout, $pos] = $l[0];
+            $url = html_entity_decode($l[3][0], ENT_QUOTES | ENT_HTML5);
+            if (stripos($url, 'utm_source=') === false) {
+                $balise = substr($html, $pos, (int) (strpos($html, '>', $pos) - $pos));
+                $emplacement = match (true) {
+                    $zoneEco[0] !== false && $zoneEco[1] !== false && $pos > $zoneEco[0] && $pos < $zoneEco[1] => 'bloc-partenaires',
+                    $pied !== false && $pos > $pied => 'footer',
+                    str_contains($balise, 'ba-eco') => 'bulle',
+                    str_starts_with($cheminFr, '/offres/') => 'fiche',
+                    $cheminFr === '/carte-du-benin' => 'carte',
+                    default => 'page',
+                };
+                $tout = $l[1][0].$l[2][0].htmlspecialchars(self::avecUtm($url, $emplacement), ENT_QUOTES | ENT_HTML5, 'UTF-8').$l[2][0];
+            }
+            $sortie .= substr($html, $curseur, $pos - $curseur).$tout;
+            $curseur = $pos + strlen($l[0][0]);
+        }
+
+        return $sortie.substr($html, $curseur);
+    }
+
+    private static function avecUtm(string $url, string $emplacement): string
+    {
+        $ancre = '';
+        if (($h = strpos($url, '#')) !== false) {
+            $ancre = substr($url, $h);
+            $url = substr($url, 0, $h);
+        }
+        $params = http_build_query([
+            'utm_source' => 'bonnearrivee',
+            'utm_medium' => 'referral',
+            'utm_campaign' => 'portail',
+            'utm_content' => $emplacement,
+        ]);
+
+        return $url.(str_contains($url, '?') ? '&' : '?').$params.$ancre;
+    }
+
+    /** Une seule balise <link rel="alternate" hreflang> par langue. */
+    private static function hreflangUniques(string $html): string
+    {
+        $vus = [];
+
+        return (string) preg_replace_callback(
+            '#<link\b[^>]*\bhreflang=(["\'])([^"\']+)\1[^>]*>\s*#i',
+            static function ($m) use (&$vus) {
+                if (! preg_match('#\brel=(["\'])alternate\1#i', $m[0])) {
+                    return $m[0];
+                }
+                $cle = strtolower($m[2]);
+                if (isset($vus[$cle])) {
+                    return '';
+                }
+                $vus[$cle] = true;
+
+                return $m[0];
+            },
+            $html
+        );
     }
 
     private static function texte(string $s): string

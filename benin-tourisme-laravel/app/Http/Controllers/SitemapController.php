@@ -12,12 +12,19 @@ use Illuminate\Http\Response;
  *
  * Sortie conforme au protocole sitemaps.org 0.9 : une <url> par page et par
  * langue (fr, en, es, pt, zh), avec ses versions alternées (hreflang), chaque URL
- * construite en absolu à partir de APP_URL. Pas de lastmod
- * (les entrées du registre n'ont pas de date de modification stable)
- * ni de priority (Google les ignore).
+ * construite en absolu à partir de APP_URL, avec lastmod : date de la
+ * dernière modification du fichier de la page (vue Blade ou données). Pas de
+ * priority (Google les ignore).
  */
 final class SitemapController extends Controller
 {
+    /** Guides ajoutés après l'audit du 5 décembre 2026 (contenu : resources/data/guides.php). */
+    private const GUIDES_2026_12 = [
+        '/explorez/itineraires/benin-en-7-jours', '/explorez/itineraires/benin-en-10-jours', '/explorez/itineraires/benin-en-14-jours',
+        '/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume', '/explorez/les-cinq-benin/le-grand-nord/natitingou', '/explorez/les-cinq-benin/le-grand-nord/parakou',
+        '/explorez/les-cinq-benin/le-grand-nord/djougou', '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome',
+    ];
+
     public function __construct(private readonly PageRepository $pages) {}
 
     public function xml(): Response
@@ -40,6 +47,8 @@ final class SitemapController extends Controller
             '/carte-du-benin', '/benin-en-fete', '/a-propos',
             '/sejourner/restaurants', '/quand-partir', '/agenda', '/checklist', '/ambassades-au-benin', '/regie-publicitaire',
             '/explorez/que-voir-au-benin', '/explorez/cotonou', '/sejourner/toutes-les-infos-pratiques/budget', '/activites/sur-les-traces-de-lhistoire/retour-aux-racines',
+            '/explorez/itineraires/benin-en-7-jours', '/explorez/itineraires/benin-en-10-jours', '/explorez/itineraires/benin-en-14-jours',
+            '/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume', '/explorez/les-cinq-benin/le-grand-nord/natitingou', '/explorez/les-cinq-benin/le-grand-nord/parakou', '/explorez/les-cinq-benin/le-grand-nord/djougou', '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome',
             '/guide-conversation', '/timeline-benin', '/convertisseur',
             '/explorez/la-vie-semerveille-au-benin',
             '/sejourner/ou-sortir', '/sejourner/se-deplacer', '/sejourner/se-divertir', '/sejourner/se-depenser',
@@ -62,8 +71,10 @@ final class SitemapController extends Controller
                 $alts .= "\n    <xhtml:link rel=\"alternate\" hreflang=\"{$l['hreflang']}\" href=\"".$esc($base.\App\Support\Locales::path($code, $path))."\"/>";
             }
             $alts .= "\n    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"".$esc($base.$path)."\"/>";
+            $date = self::derniereModification($path);
+            $lastmod = $date ? '<lastmod>'.$date.'</lastmod>' : '';
             foreach (\App\Support\Locales::codes() as $code) {
-                $urls[] = '  <url><loc>'.$esc($base.\App\Support\Locales::path($code, $path)).'</loc>'.$alts."\n  </url>";
+                $urls[] = '  <url><loc>'.$esc($base.\App\Support\Locales::path($code, $path)).'</loc>'.$lastmod.$alts."\n  </url>";
             }
         }
 
@@ -73,5 +84,35 @@ final class SitemapController extends Controller
              .'</urlset>'."\n";
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    }
+
+    /** Date (AAAA-MM-JJ) du fichier le plus récent qui produit la page, ou null. */
+    private static function derniereModification(string $path): ?string
+    {
+        $rel = trim($path, '/');
+        $vues = resource_path('views/pages');
+        $candidats = $rel === ''
+            ? [$vues.'/accueil.blade.php', resource_path('views/components/accueil')]
+            : [
+                $vues.'/'.$rel.'/index.blade.php',
+                $vues.'/'.$rel.'.blade.php',
+                $vues.'/sejourner/organisez/'.basename($rel).'.blade.php',
+            ];
+        if (str_starts_with($path, '/explorez/que-voir') || str_contains($path, '/budget') || str_ends_with($path, '/retour-aux-racines') || $path === '/explorez/cotonou' || in_array($path, self::GUIDES_2026_12, true)) {
+            $candidats[] = resource_path('data/guides.php');
+        }
+
+        $max = 0;
+        foreach ($candidats as $f) {
+            if (is_dir($f)) {
+                foreach ((array) glob($f.'/*.blade.php') as $g) {
+                    $max = max($max, (int) @filemtime($g));
+                }
+            } elseif (is_file($f)) {
+                $max = max($max, (int) @filemtime($f));
+            }
+        }
+
+        return $max > 0 ? gmdate('Y-m-d', $max) : null;
     }
 }

@@ -31,21 +31,34 @@
     ];
     $globalsJson = json_encode($globals, JSON_UNESCAPED_UNICODE);
 
-    $schema = [
-        'context'     => 'https://schema.org',
-        'type'        => 'Event',
-        'name'        => $event['title'],
-        'description' => $event['description'],
-        'location'    => ['type' => 'Place', 'name' => $event['lieu']],
-        'startDate'   => $event['dates'],
-        'image'       => $event['hero'],
-        'url'         => "https://www.bonnearrivee.bj/benin-en-fete/{$slug}",
-    ];
-    $schemaJson = str_replace(
-        ['"context"', '"type"'],
-        ['"@context"', '"@type"'],
-        json_encode($schema, JSON_UNESCAPED_UNICODE)
-    );
+    // Données structurées Event (résultats enrichis de Google) : seulement
+    // quand les dates exactes de la prochaine édition sont connues
+    // (config/seo.php, clé « evenements »). Sans date ISO, pas de balisage.
+    $__ev = (array) (config('seo.evenements')[$slug] ?? []);
+    $schemaJson = null;
+    if (! empty($__ev['debut'])) {
+        $__url = rtrim((string) config('app.url'), '/').'/benin-en-fete/'.$slug;
+        $__img = $event['hero'] ?? null;
+        $schemaJson = json_encode(array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Event',
+            'name' => $__ev['nom'] ?? $event['title'],
+            'description' => $event['description'],
+            'startDate' => $__ev['debut'],
+            'endDate' => $__ev['fin'] ?? $__ev['debut'],
+            'eventStatus' => 'https://schema.org/EventScheduled',
+            'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+            'location' => [
+                '@type' => 'Place',
+                'name' => $__ev['lieu'],
+                'address' => array_filter(['@type' => 'PostalAddress', 'addressLocality' => $__ev['ville'] ?? null, 'addressRegion' => $__ev['region'] ?? null, 'addressCountry' => 'BJ']),
+            ],
+            'organizer' => array_filter(['@type' => 'Organization', 'name' => $__ev['organisateur'] ?? null, 'url' => $__ev['organisateur_url'] ?? null]),
+            'image' => $__img ? (str_starts_with($__img, 'http') ? $__img : rtrim((string) config('app.url'), '/').$__img) : null,
+            'url' => $__url,
+            'isAccessibleForFree' => $__ev['gratuit'] ?? null,
+        ], static fn ($v) => $v !== null && $v !== []), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
+    }
 
     $allEvents = require resource_path('data/benin-events.php');
     // Cartes « À combiner avec » : même photo d'en-tête que la fiche visée.
@@ -83,7 +96,7 @@
 @endphp
 
 @section('headGlobals'){!! '<script>window.globals=' . $globalsJson . ';</script>' !!}@endsection
-@section('headSchema'){!! '<script type="application/ld+json">' . $schemaJson . '</script>' !!}@endsection
+@section('headSchema')@if ($schemaJson){!! '<script type="application/ld+json">' . $schemaJson . '</script>' !!}@endif @endsection
 @section('headImageOg'){!! '<meta property="og:image" content="' . e($event['hero']) . '"/>' !!}@endsection
 
 @section('content')

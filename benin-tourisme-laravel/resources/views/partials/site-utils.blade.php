@@ -444,12 +444,21 @@
 {{-- Réglages d'affichage communs à toutes les pages (novembre 2026) :
      1. Liens vers les réseaux sociaux et boutons de partage masqués pour le moment.
         Le balisage reste en place : retirer la règle suffit à les remettre.
+        Les liens vers les réseaux de Bonne Arrivée (pied de page) sont affichés.
      2. Crédits photo superposés aux images (« © … / CC BY-SA … ») masqués.
         Les attributions complètes restent publiées sur /credits-photos.
      3. Le fil d'Ariane ne se pose jamais sur la photo d'un héros : il passe dans
         une barre blanche juste sous celui-ci (le nœud est déplacé, pas réécrit). --}}
 <style>
-.social-networks,.shares-wrapper,.sharing-links,.emerv-share{display:none!important}
+.shares-wrapper,.sharing-links,.emerv-share{display:none!important}
+.site-footer .social-networks{display:block!important;margin-top:1.1rem}
+.site-footer .social-networks ul{gap:.6rem;margin:0}
+.site-footer .social-networks a{display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:50%;background:#fff;border:2px solid #00a05d;color:#00a05d;text-decoration:none;transition:background .2s,color .2s}
+.site-footer .social-networks a:hover,.site-footer .social-networks a:focus-visible{background:#00a05d;color:#fff}
+.site-footer .social-networks .wicon,.site-footer .social-networks .wicon.wicon-011-instagram{display:inline-block!important;font-size:1.15rem;line-height:1}
+.site-footer .ba-source-preferee{display:flex;justify-content:center;margin-top:1rem;min-height:40px}
+.site-footer .ba-source-preferee__lien{display:inline-flex;align-items:center;padding:.5rem 1rem;border:2px solid #00a05d;border-radius:999px;color:#00a05d;font-size:.78rem;font-weight:700;text-decoration:none;text-align:center;line-height:1.3}
+.site-footer .ba-source-preferee__lien:hover,.site-footer .ba-source-preferee__lien:focus-visible{background:#00a05d;color:#fff}
 .imageObject-caption,.emerv-hero__credit,.ltr-credit,.ptn-credit,.abm-credit,.ba-credit-masque{display:none!important}
 .emerv-hero .emerv-hero__breadcrumb,.event-hero .event-hero__breadcrumb,.ba-page-hero .ba-page-hero__breadcrumb{visibility:hidden}
 .ba-crumbbar{background:#fff;border-bottom:1px solid rgba(0,0,0,.08);padding:.85rem 0;position:relative;z-index:2}

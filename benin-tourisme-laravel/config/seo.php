@@ -20,6 +20,39 @@ return [
     'max_description' => 155,
 
     'pages' => [
+        // Itinéraires et destinations ajoutés (audit SEO du 5 décembre 2026)
+        '/explorez/itineraires/benin-en-7-jours' => [
+            'title' => 'Le Bénin en 7 jours : itinéraire jour par jour',
+            'description' => 'Cotonou, Ganvié, Porto-Novo, Ouidah, Grand-Popo, le lac Ahémé et Abomey : un itinéraire d’une semaine dans le sud du Bénin, étape par étape.',
+        ],
+        '/explorez/itineraires/benin-en-10-jours' => [
+            'title' => 'Le Bénin en 10 jours : de la côte à l’Atacora',
+            'description' => 'Dix jours du sud au nord : Ganvié, Ouidah, Abomey, Dassa-Zoumè, Djougou, Natitingou et les tata somba. Itinéraire détaillé et conseils pratiques.',
+        ],
+        '/explorez/itineraires/benin-en-14-jours' => [
+            'title' => 'Le Bénin en 14 jours : le grand tour du pays',
+            'description' => 'Deux semaines au Bénin : côte, lacs, royaumes, collines, Parakou, villages taneka et Atacora. L’itinéraire complet jour par jour.',
+        ],
+        '/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume' => [
+            'title' => 'Dassa-Zoumè : collines, grotte d’Arigbo, que voir',
+            'description' => 'Les collines de granit, la grotte Notre-Dame d’Arigbo, le royaume idaasha : que voir à Dassa-Zoumè, comment y aller et où dormir.',
+        ],
+        '/explorez/les-cinq-benin/le-grand-nord/natitingou' => [
+            'title' => 'Natitingou : que voir, chutes de Kota, tata somba',
+            'description' => 'Musée régional, chutes de Kota, Koussoukoingou et pays tata somba : que voir à Natitingou et autour, la porte de l’Atacora.',
+        ],
+        '/explorez/les-cinq-benin/le-grand-nord/parakou' => [
+            'title' => 'Parakou : palais royal, marchés, que faire',
+            'description' => 'Palais royal de Kobourou, marché Arzèkè, quartier Zongo, cuisine du Borgou : que voir et que faire à Parakou, la grande ville du nord du Bénin.',
+        ],
+        '/explorez/les-cinq-benin/le-grand-nord/djougou' => [
+            'title' => 'Djougou et les villages taneka : que voir',
+            'description' => 'Marchés, palais de Kilir et villages taneka accrochés à la montagne : que voir à Djougou, carrefour commerçant du nord du Bénin.',
+        ],
+        '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome' => [
+            'title' => 'Lac Ahémé et Possotomè : pirogue, source, villages',
+            'description' => 'Sortie en pirogue, source thermale, marché du mercredi et villages de pêcheurs : que faire au lac Ahémé et à Possotomè, à 1 h 30 de Cotonou.',
+        ],
         '/' => [
             'title' => 'Tourisme au Bénin : que voir, que faire',
             'description' => 'Le guide du Bénin écrit sur place : Ouidah, Ganvié, Abomey, Cotonou, Grand-Popo. Lieux à visiter, où dormir, quand partir.',
@@ -212,7 +245,7 @@ return [
         ],
         '/explorez/terre-de-traditions/le-zangbeto' => [
             'title' => 'Le Zangbéto, gardien de la nuit au Bénin',
-            'description' => 'Une meule de raphia qui tourne sur la place, des tambours, un quartier qui se tait : le Zangbéto est une institution qui veille encore.',
+            'description' => 'Une meule de raphia qui tourne sur la place, des tambours, un quartier qui se tait : le Zangbéto, gardien vodun (vaudou) de la nuit.',
         ],
         '/explorez/terre-de-traditions/les-amazones-du-dahomey' => [
             'title' => 'Les Amazones du Dahomey (agojie) : leur histoire',
@@ -227,11 +260,11 @@ return [
             'description' => 'Mariage coutumier, beauté, masques, cultes et fêtes : partez à la rencontre des traditions du Bénin et des façons de les vivre avec respect.',
         ],
         '/explorez/terre-de-traditions/les-vodun-days' => [
-            'title' => 'Les Vodun Days de Ouidah : histoire et sens',
-            'description' => 'Chaque janvier, Ouidah accueille la fête des religions traditionnelles, devenue festival international en 2024 : origine, rites et masques.',
+            'title' => 'Vodun Days : la fête du vaudou de Ouidah',
+            'description' => 'Chaque janvier, Ouidah accueille la fête du vodun (vaudou), devenue festival international en 2024 : origine, rites, masques et sens de la fête.',
         ],
         '/explorez/terre-de-traditions/ouidah-ville-du-vodun' => [
-            'title' => 'Visiter Ouidah : Porte du Non-Retour, temple des Pythons',
+            'title' => 'Que voir à Ouidah, ville du vodun (vaudou)',
             'description' => 'La Route de l’Esclave, la Porte du Non-Retour, le temple des Pythons, la forêt sacrée de Kpassè : que voir à Ouidah.',
         ],
 
@@ -393,8 +426,48 @@ return [
             'description' => 'Vodun Days à Ouidah, Festival des Masques, La Gaani, JISTNA, Weloveya : l’agenda des grandes fêtes et des festivals du Bénin.',
         ],
         '/benin-en-fete/vodun-days' => [
-            'title' => 'Vodun Days à Ouidah : dates, programme, conseils',
-            'description' => 'Les Vodun Days de janvier à Ouidah : dates, programme, Zangbeto, cérémonies, où dormir et comment s’organiser.',
+            'title' => 'Vodun Days 2027 : la fête du vaudou à Ouidah',
+            'description' => 'Les Vodun Days, fête du vodun (vaudou), du 2 au 9 janvier 2027 à Ouidah : programme, Zangbeto, cérémonies, où dormir et comment s’organiser.',
+        ],
+        '/benin-en-fete/weloveya' => [
+            'title' => 'WeLovEya 2026 à Cotonou : dates et programme',
+            'description' => 'WeLovEya, le festival afro-urbain de Cotonou, les 26 et 27 décembre 2026 place de l’Amazone : programme, artistes, accès et conseils.',
+        ],
+        '/benin-en-fete/jistna' => [
+            'title' => 'JISTNA 2027 à Ouidah : date et programme',
+            'description' => 'Le 23 août 2027 à Ouidah, Journée internationale du souvenir de la traite négrière et de son abolition : commémorations et lieux de mémoire.',
+        ],
+        '/benin-en-fete/la-gaani' => [
+            'title' => 'La Gaani de Nikki 2027 : dates et programme',
+            'description' => 'La Gaani, fête traditionnelle des Baatombu célébrée à Nikki, dans le nord du Bénin : cavaliers, tambours royaux et cérémonies.',
+        ],
+        '/benin-en-fete/festival-des-masques' => [
+            'title' => 'Festival des Masques de Porto-Novo 2027',
+            'description' => 'Deux journées qui rassemblent à Porto-Novo les grandes traditions masquées du Bénin et de la sous-région : programme et conseils de visite.',
+        ],
+        '/credits-photos' => [
+            'title' => 'Crédits photos et cartographie',
+            'description' => 'Crédits photos et cartographie du portail Bonne Arrivée : auteurs, licences et sources (Wikimedia Commons, OpenStreetMap, Natural Earth).',
+        ],
+        '/plan-du-site' => [
+            'title' => 'Plan du site',
+            'description' => 'Toutes les pages du portail Bonne Arrivée : destinations, activités, fêtes, infos pratiques et guides pour préparer un voyage au Bénin.',
+        ],
+        '/mentions-legales' => [
+            'title' => 'Mentions légales',
+            'description' => 'Mentions légales du portail Bonne Arrivée : éditeur, réalisation, hébergement, données personnelles, cookies et droits d’auteur.',
+        ],
+        '/offres/hotel-du-lac-nokoue-cotonou-bj-3332266' => [
+            'title' => 'Hôtel du Lac Nokoué, Abomey-Calavi',
+            'description' => 'Hôtel du Lac Nokoué à Abomey-Calavi : situation, accès, contact et idées de visites autour du lac Nokoué et de Ganvié.',
+        ],
+        '/offres/le-maquis-royal-abomey-bj-3329842' => [
+            'title' => 'Le Maquis Royal, restaurant à Abomey',
+            'description' => 'Le Maquis Royal, restaurant à Abomey : situation, contact et idées de visites autour des palais royaux.',
+        ],
+        '/offres/pendjari-safari-tours-natitingou-bj-3313618' => [
+            'title' => 'Pendjari Safari Tours, safaris depuis Natitingou',
+            'description' => 'Pendjari Safari Tours, opérateur de safaris basé à Natitingou : sorties dans le parc de la Pendjari, contact et conseils pratiques.',
         ],
         '/quand-partir' => [
             'title' => 'Climat du Bénin mois par mois',
@@ -438,7 +511,24 @@ return [
      * Pages de lieux : données structurées TouristDestination / TouristAttraction
      * (App\Http\Middleware\SeoMarkup).
      */
+    // Prochaine édition des fêtes (balisage Event). Dates exactes uniquement :
+    // ajoutez La Gaani et le Festival des Masques dès l'annonce officielle.
+    'evenements' => [
+        'vodun-days' => ['nom' => 'Vodun Days 2027', 'debut' => '2027-01-02', 'fin' => '2027-01-09', 'lieu' => 'Ouidah', 'ville' => 'Ouidah', 'region' => 'Atlantique', 'organisateur' => 'Agence Bénin Tourisme', 'organisateur_url' => 'https://vodundays.bj/'],
+        'weloveya' => ['nom' => 'WeLovEya 2026', 'debut' => '2026-12-26', 'fin' => '2026-12-27', 'lieu' => 'Place de l’Amazone', 'ville' => 'Cotonou', 'region' => 'Littoral', 'organisateur' => 'Fondation Eya'],
+        'jistna' => ['nom' => 'JISTNA 2027', 'debut' => '2027-08-23', 'fin' => '2027-08-23', 'lieu' => 'Plage de Ouidah, Porte du Non-Retour', 'ville' => 'Ouidah', 'region' => 'Atlantique', 'organisateur' => 'Ministère du Tourisme, de la Culture et des Arts du Bénin', 'gratuit' => true],
+    ],
+
     'lieux' => [
+        '/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume' => ['type' => 'TouristDestination', 'name' => 'Dassa-Zoumè', 'locality' => 'Dassa-Zoumè', 'region' => 'Collines'],
+        '/explorez/les-cinq-benin/le-grand-nord/natitingou' => ['type' => 'TouristDestination', 'name' => 'Natitingou', 'locality' => 'Natitingou', 'region' => 'Atacora'],
+        '/explorez/les-cinq-benin/le-grand-nord/parakou' => ['type' => 'TouristDestination', 'name' => 'Parakou', 'locality' => 'Parakou', 'region' => 'Borgou'],
+        '/explorez/les-cinq-benin/le-grand-nord/djougou' => ['type' => 'TouristDestination', 'name' => 'Djougou', 'locality' => 'Djougou', 'region' => 'Donga'],
+        '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome' => ['type' => 'TouristDestination', 'name' => 'Lac Ahémé et Possotomè', 'locality' => 'Bopa', 'region' => 'Mono'],
+        // Fiches /offres : établissements (données structurées Hotel, Restaurant, TravelAgency).
+        '/offres/hotel-du-lac-nokoue-cotonou-bj-3332266' => ['type' => 'Hotel', 'name' => 'Hôtel du Lac Nokoué', 'locality' => 'Abomey-Calavi', 'region' => 'Atlantique'],
+        '/offres/le-maquis-royal-abomey-bj-3329842' => ['type' => 'Restaurant', 'name' => 'Le Maquis Royal', 'locality' => 'Abomey', 'region' => 'Zou'],
+        '/offres/pendjari-safari-tours-natitingou-bj-3313618' => ['type' => 'TravelAgency', 'name' => 'Pendjari Safari Tours', 'locality' => 'Natitingou', 'region' => 'Atacora'],
         '/explorez/le-littoral-et-les-lacs/ganvie' => ['type' => 'TouristDestination', 'name' => 'Ganvié', 'locality' => 'Sô-Ava', 'region' => 'Atlantique', 'geo' => [6.4667, 2.4167]],
         '/explorez/le-littoral-et-les-lacs/grand-popo' => ['type' => 'TouristDestination', 'name' => 'Grand-Popo', 'locality' => 'Grand-Popo', 'region' => 'Mono'],
         '/explorez/le-littoral-et-les-lacs/la-bouche-du-roy' => ['type' => 'TouristAttraction', 'name' => 'Bouche du Roy', 'locality' => 'Grand-Popo', 'region' => 'Mono'],
@@ -469,6 +559,15 @@ return [
      * sont propres (aplats unis, motifs SVG de resources/views/partials/motif).
      */
     'themes' => [
+        // Palettes propres aux pages de l'audit du 5 décembre 2026
+        'carnet-sud' => ['fonce' => '#103a5c', 'accent' => '#f08a5d', 'doux' => '#fdf3ea', 'motif' => 'soleil', 'nom' => 'Le Bénin en 7 jours'],
+        'sud-nord' => ['fonce' => '#173f3a', 'accent' => '#e9a23b', 'doux' => '#f4f1e6', 'motif' => 'rose', 'nom' => 'Le Bénin en 10 jours'],
+        'grand-tour' => ['fonce' => '#1d1b3a', 'accent' => '#e6b93f', 'doux' => '#f3f1f8', 'motif' => 'cercles', 'nom' => 'Le Bénin en 14 jours'],
+        'granit' => ['fonce' => '#2e3a46', 'accent' => '#7fa7d6', 'doux' => '#eef1f4', 'motif' => 'cercles', 'nom' => 'Dassa-Zoumè'],
+        'atacora' => ['fonce' => '#6b2a12', 'accent' => '#e7b75a', 'doux' => '#f7ece2', 'motif' => 'tata', 'nom' => 'Natitingou'],
+        'kobourou' => ['fonce' => '#1f2a5c', 'accent' => '#d7392f', 'doux' => '#f4f1ea', 'motif' => 'applique', 'nom' => 'Parakou'],
+        'taneka' => ['fonce' => '#3e2a1a', 'accent' => '#d9b44a', 'doux' => '#f6f0e1', 'motif' => 'tata', 'nom' => 'Djougou'],
+        'aheme' => ['fonce' => '#0c4a52', 'accent' => '#f4a259', 'doux' => '#ecf6f5', 'motif' => 'vagues', 'nom' => 'Lac Ahémé'],
         'eau' => ['fonce' => '#0f3b4a', 'accent' => '#6fd0c3', 'doux' => '#eef6f5', 'motif' => 'vagues', 'nom' => 'Au fil de l’eau'],
         'ocean' => ['fonce' => '#0d3355', 'accent' => '#f2c14e', 'doux' => '#edf3f8', 'motif' => 'soleil', 'nom' => 'Côté océan'],
         'memoire' => ['fonce' => '#5a2414', 'accent' => '#e0a43a', 'doux' => '#f8efe4', 'motif' => 'applique', 'nom' => 'Sur les traces de l’Histoire'],
@@ -484,6 +583,14 @@ return [
     ],
     // Thème par page (préfixe le plus long qui correspond), sinon « decouvrir ».
     'theme_pages' => [
+        '/explorez/itineraires/benin-en-7-jours' => 'carnet-sud',
+        '/explorez/itineraires/benin-en-10-jours' => 'sud-nord',
+        '/explorez/itineraires/benin-en-14-jours' => 'grand-tour',
+        '/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume' => 'granit',
+        '/explorez/les-cinq-benin/le-grand-nord/natitingou' => 'atacora',
+        '/explorez/les-cinq-benin/le-grand-nord/parakou' => 'kobourou',
+        '/explorez/les-cinq-benin/le-grand-nord/djougou' => 'taneka',
+        '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome' => 'aheme',
         '/activites/sejour-sur-le-lac' => 'eau',
         '/explorez/le-littoral-et-les-lacs/ganvie' => 'eau',
         '/explorez/le-littoral-et-les-lacs/le-lac-nokoue' => 'eau',
@@ -520,6 +627,14 @@ return [
     ],
     // Vignette de chaque destination du bloc « À voir aussi » (image 640x480).
     'vignettes' => [
+        '/explorez/itineraires/benin-en-7-jours' => 'ganvie-640x480.webp',
+        '/explorez/itineraires/benin-en-10-jours' => 'tata-somba-640x480.webp',
+        '/explorez/itineraires/benin-en-14-jours' => 'atacora-640x480.webp',
+        '/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume' => 'guide-dassa-640x480.webp',
+        '/explorez/les-cinq-benin/le-grand-nord/natitingou' => 'guide-natitingou-640x480.webp',
+        '/explorez/les-cinq-benin/le-grand-nord/parakou' => 'guide-parakou-640x480.webp',
+        '/explorez/les-cinq-benin/le-grand-nord/djougou' => 'guide-djougou-640x480.webp',
+        '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome' => 'guide-aheme-640x480.webp',
         '/explorez/que-voir-au-benin' => 'ganvie-640x480.webp',
         '/sejourner/toutes-les-infos-pratiques/quand-partir' => 'sunset-640x480.webp',
         '/explorez/cotonou' => 'cotonou-640x480.webp',
@@ -548,13 +663,21 @@ return [
         '/sejourner/hebergements' => 'hebergement-640x480.webp',
     ],
     'voisins' => [
+        '/explorez/itineraires/benin-en-7-jours' => ['/explorez/itineraires/benin-en-10-jours' => 'Le Bénin en 10 jours', '/explorez/que-voir-au-benin' => 'Que voir au Bénin'],
+        '/explorez/itineraires/benin-en-10-jours' => ['/explorez/itineraires/benin-en-14-jours' => 'Le Bénin en 14 jours', '/explorez/les-cinq-benin/le-grand-nord/natitingou' => 'Natitingou'],
+        '/explorez/itineraires/benin-en-14-jours' => ['/explorez/itineraires/benin-en-10-jours' => 'Le Bénin en 10 jours', '/explorez/les-cinq-benin/le-grand-nord/parakou' => 'Parakou'],
+        '/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume' => ['/explorez/les-cinq-benin/le-centre-mystique' => 'Les Collines', '/explorez/terre-de-traditions/les-palais-royaux-dabomey' => 'Les palais royaux d’Abomey'],
+        '/explorez/les-cinq-benin/le-grand-nord/natitingou' => ['/explorez/terre-de-traditions/le-pays-betammaribe' => 'Les tata somba', '/explorez/les-cinq-benin/le-grand-nord/djougou' => 'Djougou'],
+        '/explorez/les-cinq-benin/le-grand-nord/parakou' => ['/explorez/les-cinq-benin/le-grand-nord/djougou' => 'Djougou', '/benin-en-fete/la-gaani' => 'La Gaani à Nikki'],
+        '/explorez/les-cinq-benin/le-grand-nord/djougou' => ['/explorez/les-cinq-benin/le-grand-nord/natitingou' => 'Natitingou', '/explorez/les-cinq-benin/le-grand-nord/parakou' => 'Parakou'],
+        '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome' => ['/explorez/le-littoral-et-les-lacs/grand-popo' => 'Grand-Popo', '/explorez/terre-de-traditions/ouidah-ville-du-vodun' => 'Visiter Ouidah'],
         '/explorez/le-littoral-et-les-lacs/ganvie' => ['/explorez/le-littoral-et-les-lacs/le-lac-nokoue' => 'Le lac Nokoué', '/explorez/cotonou' => 'Que faire à Cotonou'],
-        '/explorez/le-littoral-et-les-lacs/grand-popo' => ['/explorez/le-littoral-et-les-lacs/la-bouche-du-roy' => 'La Bouche du Roy', '/explorez/terre-de-traditions/ouidah-ville-du-vodun' => 'Visiter Ouidah'],
+        '/explorez/le-littoral-et-les-lacs/grand-popo' => ['/explorez/le-littoral-et-les-lacs/la-bouche-du-roy' => 'La Bouche du Roy', '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome' => 'Lac Ahémé et Possotomè'],
         '/explorez/le-littoral-et-les-lacs/la-bouche-du-roy' => ['/explorez/le-littoral-et-les-lacs/grand-popo' => 'Grand-Popo', '/explorez/le-littoral-et-les-lacs/la-mangrove' => 'La mangrove du sud'],
         '/explorez/le-littoral-et-les-lacs/le-lac-nokoue' => ['/explorez/le-littoral-et-les-lacs/ganvie' => 'Ganvié', '/explorez/les-cinq-benin/porto-novo' => 'Visiter Porto-Novo'],
         '/explorez/le-littoral-et-les-lacs/la-mangrove' => ['/explorez/le-littoral-et-les-lacs/la-bouche-du-roy' => 'La Bouche du Roy', '/explorez/le-littoral-et-les-lacs/grand-popo' => 'Grand-Popo'],
         '/explorez/le-littoral-et-les-lacs/peche-et-pirogue' => ['/explorez/le-littoral-et-les-lacs/le-lac-nokoue' => 'Le lac Nokoué', '/explorez/le-littoral-et-les-lacs/ganvie' => 'Ganvié'],
-        '/explorez/le-littoral-et-les-lacs' => ['/explorez/le-littoral-et-les-lacs/ganvie' => 'Ganvié', '/explorez/le-littoral-et-les-lacs/grand-popo' => 'Grand-Popo'],
+        '/explorez/le-littoral-et-les-lacs' => ['/explorez/le-littoral-et-les-lacs/ganvie' => 'Ganvié', '/explorez/le-littoral-et-les-lacs/grand-popo' => 'Grand-Popo', '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome' => 'Lac Ahémé et Possotomè'],
         '/explorez/les-cinq-benin/porto-novo' => ['/explorez/cotonou' => 'Que faire à Cotonou', '/explorez/le-littoral-et-les-lacs/le-lac-nokoue' => 'Le lac Nokoué'],
         '/explorez/cotonou' => ['/explorez/le-littoral-et-les-lacs/ganvie' => 'Ganvié', '/explorez/les-cinq-benin/porto-novo' => 'Visiter Porto-Novo'],
         '/explorez/terre-de-traditions/ouidah-ville-du-vodun' => ['/activites/sur-les-traces-de-lhistoire/la-route-de-lesclave' => 'La Route de l’Esclave', '/explorez/le-littoral-et-les-lacs/grand-popo' => 'Grand-Popo'],
@@ -562,7 +685,7 @@ return [
         '/explorez/terre-de-traditions/les-palais-royaux-dabomey' => ['/explorez/terre-de-traditions/le-royaume-du-danxome' => 'Le royaume du Dahomey', '/explorez/les-cinq-benin/le-plateau-royal' => 'Le plateau royal'],
         '/explorez/terre-de-traditions/le-royaume-du-danxome' => ['/explorez/terre-de-traditions/les-palais-royaux-dabomey' => 'Les palais royaux d’Abomey', '/explorez/terre-de-traditions/les-amazones-du-dahomey' => 'Les Amazones du Dahomey'],
         '/explorez/terre-de-traditions/le-marche-dantokpa' => ['/explorez/cotonou' => 'Que faire à Cotonou', '/explorez/le-littoral-et-les-lacs/ganvie' => 'Ganvié'],
-        '/explorez/terre-de-traditions/le-pays-betammaribe' => ['/explorez/naturellement-sauvage/la-chaine-de-latacora' => 'La chaîne de l’Atacora', '/explorez/naturellement-sauvage/les-chutes-de-tanougou' => 'Les chutes de Tanougou'],
+        '/explorez/terre-de-traditions/le-pays-betammaribe' => ['/explorez/les-cinq-benin/le-grand-nord/natitingou' => 'Natitingou', '/explorez/naturellement-sauvage/la-chaine-de-latacora' => 'La chaîne de l’Atacora'],
         '/explorez/naturellement-sauvage/le-parc-de-la-pendjari' => ['/explorez/naturellement-sauvage/les-chutes-de-tanougou' => 'Les chutes de Tanougou', '/explorez/terre-de-traditions/le-pays-betammaribe' => 'Les tata somba'],
         '/explorez/naturellement-sauvage/les-chutes-de-tanougou' => ['/explorez/naturellement-sauvage/le-parc-de-la-pendjari' => 'Le parc de la Pendjari', '/explorez/naturellement-sauvage/la-chaine-de-latacora' => 'La chaîne de l’Atacora'],
         '/explorez/naturellement-sauvage/la-chaine-de-latacora' => ['/explorez/terre-de-traditions/le-pays-betammaribe' => 'Les tata somba', '/explorez/naturellement-sauvage/les-chutes-de-tanougou' => 'Les chutes de Tanougou'],
@@ -570,13 +693,13 @@ return [
         '/explorez/les-cinq-benin/la-cote-memorielle' => ['/explorez/terre-de-traditions/ouidah-ville-du-vodun' => 'Visiter Ouidah', '/explorez/le-littoral-et-les-lacs/grand-popo' => 'Grand-Popo'],
         '/explorez/les-cinq-benin/le-littoral-atlantique' => ['/explorez/cotonou' => 'Que faire à Cotonou', '/explorez/les-cinq-benin/porto-novo' => 'Visiter Porto-Novo'],
         '/explorez/les-cinq-benin/le-plateau-royal' => ['/explorez/terre-de-traditions/les-palais-royaux-dabomey' => 'Les palais royaux d’Abomey', '/explorez/terre-de-traditions/le-royaume-du-danxome' => 'Le royaume du Dahomey'],
-        '/explorez/les-cinq-benin/le-centre-mystique' => ['/explorez/les-cinq-benin/le-plateau-royal' => 'Le plateau royal', '/explorez/les-cinq-benin/le-grand-nord' => 'Le Grand Nord'],
-        '/explorez/les-cinq-benin/le-grand-nord' => ['/explorez/naturellement-sauvage/le-parc-de-la-pendjari' => 'Le parc de la Pendjari', '/explorez/terre-de-traditions/le-pays-betammaribe' => 'Les tata somba'],
+        '/explorez/les-cinq-benin/le-centre-mystique' => ['/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume' => 'Dassa-Zoumè', '/explorez/les-cinq-benin/le-plateau-royal' => 'Le plateau royal'],
+        '/explorez/les-cinq-benin/le-grand-nord' => ['/explorez/les-cinq-benin/le-grand-nord/natitingou' => 'Natitingou', '/explorez/les-cinq-benin/le-grand-nord/parakou' => 'Parakou', '/explorez/terre-de-traditions/le-pays-betammaribe' => 'Les tata somba'],
         '/explorez/terre-de-traditions/le-vodun' => ['/explorez/terre-de-traditions/ouidah-ville-du-vodun' => 'Visiter Ouidah', '/explorez/terre-de-traditions/les-vodun-days' => 'Les Vodun Days'],
         '/explorez/terre-de-traditions/les-vodun-days' => ['/explorez/terre-de-traditions/ouidah-ville-du-vodun' => 'Visiter Ouidah', '/benin-en-fete/vodun-days' => 'Vodun Days : dates et programme'],
         '/activites/sejour-sur-le-lac' => ['/explorez/le-littoral-et-les-lacs/ganvie' => 'Ganvié', '/explorez/le-littoral-et-les-lacs/le-lac-nokoue' => 'Le lac Nokoué'],
         '/activites/sur-les-traces-de-lhistoire' => ['/activites/sur-les-traces-de-lhistoire/retour-aux-racines' => 'Retour aux racines', '/explorez/terre-de-traditions/ouidah-ville-du-vodun' => 'Visiter Ouidah', '/explorez/terre-de-traditions/les-palais-royaux-dabomey' => 'Les palais royaux d’Abomey'],
-        '/explorez' => ['/explorez/cotonou' => 'Que faire à Cotonou', '/explorez/terre-de-traditions/ouidah-ville-du-vodun' => 'Visiter Ouidah'],
+        '/explorez' => ['/explorez/cotonou' => 'Que faire à Cotonou', '/explorez/itineraires/benin-en-7-jours' => 'Le Bénin en 7 jours', '/explorez/itineraires/benin-en-10-jours' => 'Le Bénin en 10 jours'],
         '/sejourner/toutes-les-infos-pratiques' => ['/sejourner/toutes-les-infos-pratiques/budget' => 'Budget voyage au Bénin', '/sejourner/toutes-les-infos-pratiques/formalites-et-visa' => 'Visa et formalités'],
         '/sejourner' => ['/sejourner/toutes-les-infos-pratiques/budget' => 'Budget voyage au Bénin', '/sejourner/hebergements' => 'Où dormir au Bénin'],
         '/activites/sur-les-traces-de-lhistoire/retour-aux-racines' => ['/activites/sur-les-traces-de-lhistoire/la-route-de-lesclave' => 'La Route de l’Esclave', '/explorez/terre-de-traditions/les-palais-royaux-dabomey' => 'Les palais royaux d’Abomey'],

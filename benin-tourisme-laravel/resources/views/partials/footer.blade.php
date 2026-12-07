@@ -11,6 +11,12 @@
     $__footer = \App\Support\SiteLayout::footer();
     $__legal = $__footer['legal'] ?? (array) config('site_layout.footer.legal', []);
     $__credit = $__footer['credit'] ?? (array) config('site_layout.footer.credit', []);
+    // Une seule graphie de la marque : « Bonne Arrivée » (pas « BONNE ARRIVEE »).
+    if (! empty($__footer['company']) && strtoupper(\Illuminate\Support\Str::ascii(trim((string) $__footer['company']))) === 'BONNE ARRIVEE') {
+        $__footer['company'] = 'Bonne Arrivée';
+    }
+    // WhatsApp : même numéro que le téléphone du portail.
+    $__whatsapp = ! empty($__footer['phone']) ? ltrim(\App\Support\SiteLayout::telHref((string) $__footer['phone']), '+') : null;
     $__legalUrls = array_map(fn ($l) => rtrim((string) ($l['url'] ?? ''), '/'), $__legal);
     // Les liens légaux passent dans la barre du bas : on les retire de la colonne de boutons.
     $__buttons = array_values(array_filter($__footer['buttons'] ?? [], fn ($b) => ! in_array(rtrim((string) ($b['url'] ?? ''), '/'), $__legalUrls, true)));
@@ -55,6 +61,16 @@
                                     </ul>
                     </div>
 @endif
+        {{-- Google « Sources préférées » : le lecteur ajoute Bonne Arrivée à ses
+             sources favorites (mises en avant dans Google Actualités, À la une et
+             les réponses IA de Google). Bouton officiel de Google ; sans
+             JavaScript, le lien mène directement à la page de préférences. --}}
+        <div class="ba-source-preferee">
+            <div google-add-preferred-source-btn data-theme="light">
+                <a class="ba-source-preferee__lien no-ext" href="https://google.com/preferences/source?q=bonnearrivee.bj" target="_blank" rel="noopener noreferrer">Ajouter Bonne Arrivée à mes sources préférées sur Google</a>
+            </div>
+        </div>
+        <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
     </div>
 
     <div class="infos-block bg-primary small-12 medium-6 large-3 padd-all-lg flex-container flex-dir-column align-center text-center">
@@ -68,6 +84,9 @@
         <p>@if (! empty($__footer['phone']))Tél. <a href="tel:{{ \App\Support\SiteLayout::telHref($__footer['phone']) }}" style="color:inherit;text-decoration:underline">{{ $__footer['phone'] }}</a>@endif @if (! empty($__footer['phone']) && ! empty($__footer['email']))<br>
 @endif
 @if (! empty($__footer['email']))           <a href="mailto:{{ $__footer['email'] }}" style="color:inherit;text-decoration:underline">{{ $__footer['email'] }}</a>@endif</p>
+@endif
+@if ($__whatsapp)
+        <p><a class="ba-whatsapp" href="https://wa.me/{{ $__whatsapp }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1.1rem;border-radius:999px;background:#ffffff;color:#0b3d2c;font-weight:700;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="#1f9e57"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>WhatsApp</a></p>
 @endif
     </div>
 
@@ -92,7 +111,7 @@
 @endforeach
             </ul>
 @if (! empty($__credit['label']))
-            <p class="footer-bas-credit">{{ $__credit['prefix'] ?? 'Site web réalisé par' }} @if (! empty($__credit['url']))<a href="{{ $__credit['url'] }}" target="_blank" rel="noopener">{{ $__credit['label'] }}</a>@else<strong>{{ $__credit['label'] }}</strong>@endif</p>
+            <p class="footer-bas-credit">Éditeur : <strong>Tip Top Média</strong> · {{ $__credit['prefix'] ?? 'Site web réalisé par' }} @if (! empty($__credit['url']))<a href="{{ $__credit['url'] }}" target="_blank" rel="noopener">{{ $__credit['label'] }}</a>@else<strong>{{ $__credit['label'] }}</strong>@endif</p>
 @endif
         </nav>
     </div>

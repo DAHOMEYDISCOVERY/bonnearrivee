@@ -206,13 +206,18 @@ return [
         'socials' => [
             [
                 'icon' => 'wicon-000-facebook',
-                'url' => 'https://www.facebook.com/dahomeydiscovery',
-                'label' => 'Notre partenaire Dahomey Discovery sur Facebook (nouvel onglet)',
+                'url' => 'https://www.facebook.com/bonnearrivee.bj',
+                'label' => 'Bonne Arrivée sur Facebook (nouvel onglet)',
             ],
             [
                 'icon' => 'wicon-011-instagram',
-                'url' => 'https://www.instagram.com/dahomeydiscovery/',
-                'label' => 'Notre partenaire Dahomey Discovery sur Instagram (nouvel onglet)',
+                'url' => 'https://www.instagram.com/bonnearrivee.bj/',
+                'label' => 'Bonne Arrivée sur Instagram (nouvel onglet)',
+            ],
+            [
+                'icon' => 'wicon-081-tiktok',
+                'url' => 'https://www.tiktok.com/@bonnearrivee.bj',
+                'label' => 'Bonne Arrivée sur TikTok (nouvel onglet)',
             ],
         ],
         'company' => 'Bonne Arrivée',

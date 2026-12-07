@@ -60,6 +60,20 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Cache des pages : toute modification enregistrée (pages, textes et images,
+        // mise en page, publicités, restaurants…) le vide. Les inscriptions à la
+        // lettre et les commandes ne changent pas les pages.
+        foreach (['eloquent.saved: *', 'eloquent.deleted: *'] as $__evt) {
+            \Illuminate\Support\Facades\Event::listen($__evt, static function (string $evenement): void {
+                foreach (['NewsletterSubscriber', 'RestoOrder', 'RestoAccessToken', 'User'] as $__ignore) {
+                    if (str_ends_with($evenement, '\\'.$__ignore)) {
+                        return;
+                    }
+                }
+                \App\Http\Middleware\PageCache::invalider();
+            });
+        }
+
         // Référencement : title et meta description visés par page (config/seo.php,
         // voir App\Support\Seo), appliqués aux trois gabarits de <head>.
         \Illuminate\Support\Facades\View::composer(

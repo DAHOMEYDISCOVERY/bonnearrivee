@@ -13,7 +13,8 @@
 @php
     // Catégories (identiques à celles de benin-atlas.js)
     $cats = [
-        'plage'   => 'Plages & lagunes',
+        'plage'   => 'Plages & littoral',
+        'lac'     => 'Lacs & lagunes',
         'culture' => 'Culture & histoire',
         'nature'  => 'Nature & parcs',
         'ville'   => 'Villes & marchés',
@@ -23,6 +24,7 @@
     // Fallback image par catégorie
     $catFallback = [
         'plage'   => 'mangrove-640x480.webp',
+        'lac'     => 'ganvie-640x480.webp',
         'culture' => 'vodun-640x480.webp',
         'nature'  => 'atacora-640x480.webp',
         'ville'   => 'cotonou-640x480.webp',
@@ -52,9 +54,9 @@
         ['grand-popo', 'Grand-Popo', 'plage',   'Mono'],
         ['ouidah',     'Ouidah',     'culture', 'Atlantique'],
         ['cotonou',    'Cotonou',    'ville',   'Littoral'],
-        ['ganvie',     'Ganvié',     'plage',   'Atlantique'],
+        ['ganvie',     'Ganvié',     'lac',   'Atlantique'],
         ['porto-novo', 'Porto-Novo', 'culture', 'Ouémé'],
-        ['aheme',      'Lac Ahémé',  'plage',   'Mono'],
+        ['aheme',      'Lac Ahémé',  'lac',   'Mono'],
         ['ketou',      'Kétou',      'culture', 'Plateau'],
         ['lama',       'Forêt de la Lama', 'nature', 'Zou'],
         ['abomey',     'Abomey',     'culture', 'Zou'],
@@ -118,6 +120,13 @@
         </ul>
     </header>
 
+    <section class="emerv-intro" style="max-width:860px;margin:2.2rem auto 1.4rem;padding:0 1.25rem;line-height:1.7">
+        <h2 style="font-size:1.45rem;margin:0 0 .8rem">Vingt-neuf escales, du golfe de Guinée à l’Atacora</h2>
+        <p>Cette page rassemble les lieux de notre carte de découverte. Filtrez par thème pour composer votre voyage, puis ouvrez chaque escale pour lire sa fiche : ce qu’il faut voir, la meilleure saison et comment s’y rendre.</p>
+        <p>Au sud, le littoral aligne Grand-Popo, la Bouche du Roy et la route des pêches, tandis que les lacs Nokoué et Ahémé abritent Ganvié et les villages de pêcheurs. Ouidah, Porto-Novo et Abomey racontent l’histoire du royaume du Danxomè, du vodun et de la traite. Au centre, les collines de Dassa-Zoumè et la forêt de la Lama mènent vers le Borgou et Nikki. Au nord-ouest, l’Atacora déroule les tata somba de Boukoumbé, les chutes de Tanougou et de Kota, puis les parcs de la Pendjari et du W, où vivent éléphants, buffles et lions.</p>
+        <p>Comptez une semaine pour le sud et le centre, deux pour aller jusqu’aux parcs du Nord. La saison sèche, de novembre à mars, est la plus confortable pour voyager.</p>
+    </section>
+
     <div class="emerv-filters">
         <div class="emerv-filters__bar">
             <span class="emerv-filters__label">Filtrer par thème :</span>
@@ -127,7 +136,7 @@
 @endverbatim
             @foreach($cats as $key => $label)
                 <button type="button" class="emerv-chip" data-filter="{{ $key }}" aria-pressed="false">
-                    <span class="emerv-chip__dot emerv-chip__dot--{{ $key }}" aria-hidden="true"></span>
+                    <span class="emerv-chip__dot emerv-chip__dot--{{ $key === 'lac' ? 'plage' : $key }}" aria-hidden="true"></span>
                     <span>{{ $label }}</span>
                 </button>
             @endforeach

@@ -4,7 +4,7 @@
         en quatre mises en page : volet, frise, mosaïque, bandeau ;
       - « À voir aussi » : deux lieux voisins, « Que voir au Bénin » et « Quand
         partir », en cartes illustrées.
-    Chaque page a sa palette et son motif (App\Support\Seo::theme). Contenus et
+    Chaque page a sa palette (App\Support\Seo::theme), sans illustration décorative. Contenus et
     réglages : config/seo.php. Styles : public/assets/ba-seoplus.css.
     Absent de la page d'accueil.
 --}}
@@ -39,7 +39,6 @@
 @if ($__seoMise === 'volet')
             <div class="bsp-volet">
                 <div class="bsp-volet__panneau">
-                    @include('partials.motif', ['motif' => $__seoT['motif'], 'classe' => 'bsp-motif'])
                     <span class="bsp-k">Bon à savoir</span>
                     <h2 id="bsp-faq-titre">{{ $__seoFaq['titre'] }}</h2>
                     <p>{{ $__seoFaq['chapo'] ?? '' }}</p>
@@ -56,7 +55,6 @@
             </div>
 @elseif ($__seoMise === 'frise')
             <header class="bsp-tete bsp-tete--centre">
-                @include('partials.motif', ['motif' => $__seoT['motif'], 'classe' => 'bsp-motif bsp-motif--tete'])
                 <span class="bsp-k">Bon à savoir</span>
                 <h2 id="bsp-faq-titre">{{ $__seoFaq['titre'] }}</h2>
                 <p>{{ $__seoFaq['chapo'] ?? '' }}</p>
@@ -73,7 +71,6 @@
                     <h2 id="bsp-faq-titre">{{ $__seoFaq['titre'] }}</h2>
                     <p>{{ $__seoFaq['chapo'] ?? '' }}</p>
                 </div>
-                @include('partials.motif', ['motif' => $__seoT['motif'], 'classe' => 'bsp-motif bsp-motif--cote'])
             </header>
             <div class="bsp-mosaique">
 @foreach ($__seoFaq['questions'] as $__i => [$__q, $__r])
@@ -82,7 +79,6 @@
             </div>
 @else
             <div class="bsp-bandeau">
-                @include('partials.motif', ['motif' => $__seoT['motif'], 'classe' => 'bsp-motif bsp-motif--bandeau'])
                 <header class="bsp-tete bsp-tete--clair">
                     <span class="bsp-k">Bon à savoir</span>
                     <h2 id="bsp-faq-titre">{{ $__seoFaq['titre'] }}</h2>
@@ -109,7 +105,6 @@
                     <span class="bsp-k">Continuer la découverte</span>
                     <h2 id="bsp-voir-titre">À voir aussi</h2>
                 </div>
-                @include('partials.motif', ['motif' => $__seoT['motif'], 'classe' => 'bsp-motif bsp-motif--cote'])
             </header>
 @php
     $__seoL = \App\Support\Equilibre::largeurs(count($__seoLiens), 4);

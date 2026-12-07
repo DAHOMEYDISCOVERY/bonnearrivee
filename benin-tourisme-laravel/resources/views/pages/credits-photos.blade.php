@@ -1645,6 +1645,139 @@
       <td><span class="lic">CC BY-SA 4.0</span></td>
       <td><a href="https://commons.wikimedia.org/wiki/File:Vodun_Days_-_Ar%C3%A8ne_de_Ouidah.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
     </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-parakou-palais-960x720.webp" alt="Le palais royal de Kobourou à Parakou" loading="lazy"></td>
+      <td><strong>Le palais royal de Kobourou à Parakou</strong><br><span class="file">File:Palais Royal de Kobourou à Parakou.jpg</span><br><span class="file">Aussi en bannière et vignette de la page</span></td>
+      <td>Africasounvi</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Palais_Royal_de_Kobourou_%C3%A0_Parakou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-parakou-hero-960x720.webp" alt="Le carrefour du centre de Parakou" loading="lazy"></td>
+      <td><strong>Le carrefour du centre de Parakou</strong><br><span class="file">File:Parakou2.jpg</span><br><span class="file">Aussi en bannière et vignette de la page</span></td>
+      <td>UXrocks</td>
+      <td><span class="lic">CC BY 3.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Parakou2.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-parakou-zongo-960x720.webp" alt="Le marché et la mosquée Zongo de Parakou" loading="lazy"></td>
+      <td><strong>Le marché et la mosquée Zongo de Parakou</strong><br><span class="file">File:Marché Zongo et Mosquée Zongo de Parakou.jpg</span></td>
+      <td>Aboudouraman</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:March%C3%A9_Zongo_et_Mosqu%C3%A9e_Zongo_de_Parakou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-djougou-hero-960x720.webp" alt="Cases rondes au village taneka de Béri" loading="lazy"></td>
+      <td><strong>Cases rondes au village taneka de Béri</strong><br><span class="file">File:Village Tanéka Béri 03.jpg</span><br><span class="file">Aussi en bannière et vignette de la page</span></td>
+      <td>Aimeabibis</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Village_Tan%C3%A9ka_B%C3%A9ri_03.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-djougou-marche-960x720.webp" alt="Le marché de Partago, région de Djougou" loading="lazy"></td>
+      <td><strong>Le marché de Partago, région de Djougou</strong><br><span class="file">File:Marché de Partago au bénin.jpg</span></td>
+      <td>Aimeabibis</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Partago_au_b%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-djougou-rue-960x720.webp" alt="Une avenue de Djougou" loading="lazy"></td>
+      <td><strong>Une avenue de Djougou</strong><br><span class="file">File:Straßenbild djougou.JPG</span></td>
+      <td>Gregor Rom</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbild_djougou.JPG" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-natitingou-hero-960x720.webp" alt="Natitingou au pied des collines" loading="lazy"></td>
+      <td><strong>Natitingou au pied des collines</strong><br><span class="file">File:Benin Natitingou.JPG</span><br><span class="file">Aussi en bannière et vignette de la page</span></td>
+      <td>Baliola</td>
+      <td><span class="lic">CC BY-SA 3.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Benin_Natitingou.JPG" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-natitingou-musee-960x720.webp" alt="L’entrée du musée régional de Natitingou" loading="lazy"></td>
+      <td><strong>L’entrée du musée régional de Natitingou</strong><br><span class="file">File:Musée Régional Natitingou.jpg</span></td>
+      <td>Farid AMADOU BAHLEMAN</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_R%C3%A9gional_Natitingou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-natitingou-kaba-960x720.webp" alt="La statue de Kaba à Natitingou" loading="lazy"></td>
+      <td><strong>La statue de Kaba à Natitingou</strong><br><span class="file">File:Vue de face de la statue de KABA de Natitingou 01.jpg</span></td>
+      <td>Barke11</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Vue_de_face_de_la_statue_de_KABA_de_Natitingou_01.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-aheme-hero-960x720.webp" alt="Un pêcheur en pirogue sur le lac Ahémé, près de Guézin" loading="lazy"></td>
+      <td><strong>Un pêcheur en pirogue sur le lac Ahémé, près de Guézin</strong><br><span class="file">File:Lac aheme à Guezin.jpg</span><br><span class="file">Aussi en bannière et vignette de la page</span></td>
+      <td>Rachad sanoussi</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Lac_aheme_%C3%A0_Guezin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-aheme-pirogues-960x720.webp" alt="Pirogues sur la rive du lac Ahémé" loading="lazy"></td>
+      <td><strong>Pirogues sur la rive du lac Ahémé</strong><br><span class="file">File:Pirogues garées en bordure du Lac Ahémé..jpg</span></td>
+      <td>Magnificat.229</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Pirogues_gar%C3%A9es_en_bordure_du_Lac_Ah%C3%A9m%C3%A9..jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-aheme-source-960x720.webp" alt="La source thermale de Possotomè" loading="lazy"></td>
+      <td><strong>La source thermale de Possotomè</strong><br><span class="file">File:Source thermale de Possotomè.jpg</span></td>
+      <td>Rachad sanoussi</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Source_thermale_de_Possotom%C3%A8.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-aheme-pecheurs-960x720.webp" alt="Pêcheurs à Gbakpodji, sur le lac Ahémé" loading="lazy"></td>
+      <td><strong>Pêcheurs à Gbakpodji, sur le lac Ahémé</strong><br><span class="file">File:Pêcheurs à Gbakpodji au Bénin.jpg</span></td>
+      <td>Mah3110</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:P%C3%AAcheurs_%C3%A0_Gbakpodji_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-dassa-hero-960x720.webp" alt="Dassa-Zoumè vue depuis la colline de Kamaté" loading="lazy"></td>
+      <td><strong>Dassa-Zoumè vue depuis la colline de Kamaté</strong><br><span class="file">File:Vue de Dassa depuis la colline de Kamaté.jpg</span><br><span class="file">Aussi en bannière et vignette de la page</span></td>
+      <td>Padonou Dotou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Vue_de_Dassa_depuis_la_colline_de_Kamat%C3%A9.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-dassa-collines-960x720.webp" alt="Les collines de Dassa" loading="lazy"></td>
+      <td><strong>Les collines de Dassa</strong><br><span class="file">File:Collines de Dassa.jpg</span></td>
+      <td>Rachad sanoussi</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Collines_de_Dassa.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-dassa-calvaire-960x720.webp" alt="Le calvaire de Dassa-Zoumè" loading="lazy"></td>
+      <td><strong>Le calvaire de Dassa-Zoumè</strong><br><span class="file">File:Cérémonie au calvaire de Dassa-Zoumé (1).jpg</span></td>
+      <td>Ji-Elle</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:C%C3%A9r%C3%A9monie_au_calvaire_de_Dassa-Zoum%C3%A9_%281%29.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-iti-popo-960x720.webp" alt="La plage de Grand-Popo" loading="lazy"></td>
+      <td><strong>La plage de Grand-Popo</strong><br><span class="file">File:Plage de Grand-Popo (4).jpg</span></td>
+      <td>Ji-Elle</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Plage_de_Grand-Popo_%284%29.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-iti-tata-960x720.webp" alt="Une tata somba à étage" loading="lazy"></td>
+      <td><strong>Une tata somba à étage</strong><br><span class="file">File:Tata somba, la maison traditionnelle à étage.jpg</span></td>
+      <td>Justin ABADJAYE</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Tata_somba%2C_la_maison_traditionnelle_%C3%A0_%C3%A9tage.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-iti-kota-960x720.webp" alt="Les chutes de Kota" loading="lazy"></td>
+      <td><strong>Les chutes de Kota</strong><br><span class="file">File:Chutes de Kota (1).jpg</span></td>
+      <td>Ji-Elle</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Chutes_de_Kota_%281%29.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
     </tbody>
   </table></div>
 

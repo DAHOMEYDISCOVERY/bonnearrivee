@@ -3,7 +3,8 @@
 'use strict';
 /* ---------- familles de lieux ---------- */
 const CATS = {
-  plage:  {label:"Plages & lagunes",  k:"var(--ba-c-plage)"},
+  plage:  {label:"Plages & littoral",  k:"var(--ba-c-plage)"},
+  lac:    {label:"Lacs & lagunes",    k:"var(--ba-c-plage)"},
   culture:{label:"Culture & histoire",k:"var(--ba-c-culture)"},
   nature: {label:"Nature & parcs",    k:"var(--ba-c-nature)"},
   ville:  {label:"Villes & marchés",  k:"var(--ba-c-ville)"},
@@ -99,7 +100,7 @@ const SITES  = [
 {
 "id": "ganvie",
 "name": "Ganvié",
-"cat": "plage",
+"cat": "lac",
 "dept": "Atlantique",
 "x": 397.0,
 "y": 974.0,
@@ -139,7 +140,7 @@ const SITES  = [
 {
 "id": "aheme",
 "name": "Lac Ahémé",
-"cat": "plage",
+"cat": "lac",
 "dept": "Mono",
 "x": 330.3,
 "y": 961.0,
@@ -664,6 +665,7 @@ const counter  = document.getElementById('ba-count');
 const progress = document.getElementById('ba-progress');
 const progFill = document.getElementById('ba-progressFill');
 
+GLYPHS.lac = GLYPHS.plage; /* lacs et lagunes : même glyphe que l’eau */
 let selected = null;
 let visible  = new Set(SITES.map(s => s.id));
 let activeCats  = new Set(Object.keys(CATS));

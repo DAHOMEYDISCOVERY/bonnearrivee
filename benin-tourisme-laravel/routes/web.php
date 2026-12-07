@@ -195,6 +195,14 @@ foreach ([
     '/explorez/cotonou' => ['cotonou', 'Que faire à Cotonou ? Visites, marchés, sorties', 'guide.cotonou'],
     '/sejourner/toutes-les-infos-pratiques/budget' => ['budget', 'Budget voyage au Bénin : combien prévoir ?', 'guide.budget'],
     '/activites/sur-les-traces-de-lhistoire/retour-aux-racines' => ['retour-aux-racines', 'Retour aux racines : tourisme de mémoire au Bénin', 'guide.racines'],
+    '/explorez/itineraires/benin-en-7-jours' => ['itineraire-7-jours', 'Le Bénin en 7 jours : itinéraire jour par jour', 'guide.itineraire-7'],
+    '/explorez/itineraires/benin-en-10-jours' => ['itineraire-10-jours', 'Le Bénin en 10 jours : de la côte à l’Atacora', 'guide.itineraire-10'],
+    '/explorez/itineraires/benin-en-14-jours' => ['itineraire-14-jours', 'Le Bénin en 14 jours : le grand tour du pays', 'guide.itineraire-14'],
+    '/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume' => ['dassa-zoume', 'Dassa-Zoumè : collines, grotte d’Arigbo, que voir', 'guide.dassa-zoume'],
+    '/explorez/les-cinq-benin/le-grand-nord/natitingou' => ['natitingou', 'Natitingou : que voir, chutes de Kota, tata somba', 'guide.natitingou'],
+    '/explorez/les-cinq-benin/le-grand-nord/parakou' => ['parakou', 'Parakou : palais royal, marchés, que faire', 'guide.parakou'],
+    '/explorez/les-cinq-benin/le-grand-nord/djougou' => ['djougou', 'Djougou et les villages taneka : que voir', 'guide.djougou'],
+    '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome' => ['lac-aheme-possotome', 'Lac Ahémé et Possotomè : pirogue, source, villages', 'guide.lac-aheme'],
 ] as $__chemin => [$__guide, $__titre, $__nom]) {
     Route::view($__chemin, 'pages.guides.guide', [
         'title' => $__titre,
@@ -318,6 +326,14 @@ Route::get('/langue/{loc}', function (string $loc) {
  * chemin auprès du registre des pages. Les URL du miroir sont conservées à
  * l'identique, sans « index.html » ni extension.
  */
+// Lettre mensuelle : inscription (POST), confirmation et désinscription par lien.
+Route::post('/lettre/inscription', [\App\Http\Controllers\NewsletterController::class, 'inscrire'])
+    ->middleware('throttle:6,1')->name('lettre.inscription');
+Route::get('/lettre/confirmer/{token}', [\App\Http\Controllers\NewsletterController::class, 'confirmer'])
+    ->where('token', '[A-Za-z0-9]{20,64}')->name('lettre.confirmer');
+Route::get('/lettre/desinscription/{token}', [\App\Http\Controllers\NewsletterController::class, 'desinscrire'])
+    ->where('token', '[A-Za-z0-9]{20,64}')->name('lettre.desinscription');
+
 Route::get('/{path?}', [PageController::class, 'show'])
     ->where('path', '.*')
     ->name('page');

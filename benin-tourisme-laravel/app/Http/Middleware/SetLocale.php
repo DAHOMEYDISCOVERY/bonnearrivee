@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Support\Locales;
+use App\Support\Slugs;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
@@ -74,6 +75,18 @@ class SetLocale
                 $stripped = substr($path, strlen($locale) + 1);
                 $stripped = ($stripped === '' || $stripped === false) ? '/' : $stripped;
                 $qs = $request->getQueryString();
+
+                // Adresse traduite (/en/explore/…) -> chemin interne français.
+                // Une ancienne adresse non traduite (/en/explorez/…) renvoie
+                // définitivement vers l'adresse traduite.
+                $interne = Locales::interne($locale, $stripped);
+                $attendu = Locales::path($locale, $interne);
+                if ($request->isMethod('GET') && ! $this->isSkipped($interne)
+                    && ! preg_match('#\.[a-z0-9]{2,5}$#i', $interne)
+                    && rtrim($attendu, '/') !== rtrim($path, '/')) {
+                    return redirect($attendu.($qs ? '?'.$qs : ''), 301);
+                }
+                $stripped = $interne;
                 $newUri = $stripped.($qs ? '?'.$qs : '');
 
                 $server = array_merge($request->server->all(), ['REQUEST_URI' => $newUri]);
@@ -97,7 +110,23 @@ class SetLocale
             }
 
             Cookie::queue(self::COOKIE, 'fr', self::COOKIE_MIN);
+
+            // Fiche /offres : l'adresse sans identifiant sert la page ; l'ancienne
+            // adresse (avec identifiant) y renvoie définitivement.
+            if (($interne = Slugs::interneFr($path)) !== null) {
+                $qs = $request->getQueryString();
+                $server = array_merge($request->server->all(), ['REQUEST_URI' => $interne.($qs ? '?'.$qs : '')]);
+                $suivante = $request->duplicate(null, null, null, null, null, $server);
+                app()->instance('request', $suivante);
+                $path = $interne;
+            } elseif ($request->isMethod('GET') && Slugs::aUneAdressePropre($path)) {
+                $qs = $request->getQueryString();
+
+                return redirect(Slugs::publicFr($path).($qs ? '?'.$qs : ''), 301);
+            }
+
             $this->share('fr', $path);
+            $liensFr = true;
         } catch (\Throwable $e) {
             $locale = self::DEFAULT;
             $this->share(self::DEFAULT, '/');
@@ -105,7 +134,10 @@ class SetLocale
 
         app()->setLocale($locale);
 
-        return $next($request);
+        $reponse = $next($suivante ?? $request);
+
+        // Français : liens vers les fiches /offres réécrits avec leur adresse propre.
+        return ($liensFr ?? false) ? $this->localiseLinks($reponse, 'fr') : $reponse;
     }
 
     /** Langue étrangère choisie (cookie) si la page peut y être redirigée, sinon null. */
@@ -148,6 +180,9 @@ class SetLocale
     /** Dans une langue étrangère, réécrit les liens internes de la page (<body>) avec son préfixe. */
     private function localiseLinks(Response $response, string $locale): Response
     {
+        if (! Locales::isTarget($locale) && (array) config('slugs.alias', []) === []) {
+            return $response; // français sans adresse propre : rien à réécrire
+        }
         try {
             if ($response instanceof StreamedResponse || $response instanceof BinaryFileResponse) {
                 return $response;
@@ -225,7 +260,11 @@ class SetLocale
         return $response;
     }
 
-    /** Préfixe un chemin interne avec la langue, sauf assets, ancres et zones techniques. */
+    /**
+     * Adresse publique d'un lien interne dans la langue : préfixe, segments
+     * traduits, fiche /offres sans identifiant. Assets, ancres, zones techniques
+     * et liens déjà dans une langue restent inchangés.
+     */
     private function prefixPath(string $url, string $locale): string
     {
         if ($url === '' || $url[0] !== '/' || str_starts_with($url, '//')) {
@@ -241,8 +280,10 @@ class SetLocale
         if (preg_match('#\.[a-z0-9]{2,5}$#i', $pathOnly)) {
             return $url; // lien vers un fichier
         }
+        $suite = (string) substr($url, strlen($pathOnly));
+        $public = Locales::path($locale, $pathOnly === '' ? '/' : $pathOnly);
 
-        return '/'.$locale.($url === '/' ? '' : $url);
+        return $public.$suite;
     }
 
     /** Partage la langue courante et les URLs alternées (sélecteur + hreflang). */
