@@ -476,7 +476,7 @@ final class SeoMarkup
         // « Bonne arrivée » (minuscule) -> « Bonne Arrivée » dans le titre et les métadonnées.
         $html = (string) preg_replace_callback(
             '#(<title>[^<]*</title>|<meta\s+(?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description|og:site_name)"\s+content="[^"]*")#i',
-            static fn ($m) => str_replace('Bonne arrivée', 'Bonne Arrivée', $m[0]),
+            static fn ($m) => str_replace(['¡Bonne Arrivée!', '¡Bonne arrivée!', 'Bonne arrivée', '— Bonne Arrivée</title>'], ['Bonne Arrivée', 'Bonne Arrivée', 'Bonne Arrivée', '| Bonne Arrivée</title>'], $m[0]),
             $html
         );
         if ($locale === 'fr') {

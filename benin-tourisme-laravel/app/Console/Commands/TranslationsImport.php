@@ -74,7 +74,14 @@ class TranslationsImport extends Command
                 if (! is_array($entry) || ($entry['type'] ?? 'text') !== 'rich') {
                     $tr = self::texteBrut($tr);
                 }
-                $items[(string) $key] = ['value' => $tr];
+                // Titre Google : la marque ne se traduit pas (« | Bonne Arrivée »).
+                $fr = is_array($entry) && isset($entry['fr']) ? (string) $entry['fr'] : null;
+                if ((string) $key === 'head:title' && $fr !== null && preg_match('/\s[|—]\s*Bonne Arrivée$/u', $fr)) {
+                    $tr = trim((string) preg_replace('/\s*[|｜—]\s*[^|｜—]*$/u', '', $tr)).' | Bonne Arrivée';
+                }
+                // Le texte français d'origine est gardé : une traduction devenue
+                // obsolète (français modifié) est repérée et refaite par trad:extract.
+                $items[(string) $key] = $fr !== null ? ['value' => $tr, 'fr' => trim($fr)] : ['value' => $tr];
                 $count++;
                 $changed = true;
             }

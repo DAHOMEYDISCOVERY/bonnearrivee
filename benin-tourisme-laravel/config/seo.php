@@ -445,6 +445,10 @@ return [
             'title' => 'Festival des Masques de Porto-Novo 2027',
             'description' => 'Deux journées qui rassemblent à Porto-Novo les grandes traditions masquées du Bénin et de la sous-région : programme et conseils de visite.',
         ],
+        '/a-propos' => [
+            'title' => 'À propos : le portail du tourisme au Bénin',
+            'description' => 'Bonne Arrivée, portail du tourisme et de l’attractivité au Bénin : sa mission, son équipe éditoriale et les partenaires de son écosystème.',
+        ],
         '/credits-photos' => [
             'title' => 'Crédits photos et cartographie',
             'description' => 'Crédits photos et cartographie du portail Bonne Arrivée : auteurs, licences et sources (Wikimedia Commons, OpenStreetMap, Natural Earth).',

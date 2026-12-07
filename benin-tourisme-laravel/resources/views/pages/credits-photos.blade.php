@@ -6,7 +6,7 @@
 <!doctype html>
 <html lang="{{ app()->getLocale() }}">@verbatim<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crédits — Bonne Arrivée</title>
+<title>Crédits photos et cartographie | Bonne Arrivée</title>
 <meta name="description" content="Crédits photos et cartographie du portail Bonne Arrivée — sources Wikimedia Commons, geoBoundaries, OpenStreetMap, Natural Earth.">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-carte-32.png?v=carte1">
 @endverbatim<link rel="canonical" href="{{ url()->current() }}">@verbatim

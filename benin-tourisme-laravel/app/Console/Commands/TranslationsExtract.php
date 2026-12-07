@@ -80,6 +80,14 @@ class TranslationsExtract extends Command
                     continue;
                 }
                 $tr = $existing[$item['key']]['value'] ?? null;
+                // Texte français changé depuis la traduction : elle est à refaire.
+                // La source est mémorisée à l'import ; pour l'en-tête (titre et
+                // description Google) une traduction sans source connue date d'avant
+                // les titres de l'audit SEO et est refaite une fois.
+                $source = $existing[$item['key']]['fr'] ?? null;
+                if (is_string($tr) && (is_string($source) ? trim($source) !== $fr : $item['type'] === 'head')) {
+                    $tr = null;
+                }
                 $pageOut[$item['key']] = [
                     'type' => $item['type'],
                     'group' => (string) ($item['group'] ?? ''),
