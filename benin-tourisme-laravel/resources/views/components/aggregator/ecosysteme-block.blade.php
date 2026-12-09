@@ -56,6 +56,9 @@
             $ecoLinks[$i]['sub'] = $ecoT['subs'][$i];
         }
     }
+    // Wanilo Studio ne figure plus dans la bulle (décembre 2026). L'entrée est gardée plus haut
+    // pour garder l'ordre des descriptions traduites ; elle est simplement écartée ici.
+    $ecoLinks = array_values(array_filter($ecoLinks, static fn (array $l) => $l['title'] !== 'Wanilo Studio'));
 @endphp
 
 <div class="ba-eco" data-ba-eco data-t-voir="{{ $ecoT['voir'] }}" data-t-fermer="{{ $ecoT['fermer'] }}" data-t-bulle="{{ $ecoT['bulle'] }}" data-t-decouvrez="{{ $ecoT['decouvrez'] }}">
