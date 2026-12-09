@@ -67,7 +67,7 @@ return [
 <p><strong>Avant de partir dans le nord :</strong> les zones frontalières font l’objet de restrictions officielles. Consultez notre page Sécurité et les avis aux voyageurs de votre pays, et organisez cette partie du voyage avec un opérateur local.</p>',
                 'cartes' => [
                     ['/explorez/naturellement-sauvage/le-parc-de-la-pendjari', '/assets/img/pendjari-lion-640x480.webp', 'Le parc de la Pendjari', 'Safari au nord du Bénin'],
-                    ['/explorez/terre-de-traditions/le-pays-betammaribe', '/assets/img/tata-somba-640x480.webp', 'Les tata somba', 'Le pays betammaribe'],
+                    ['/explorez/les-cinq-benin/le-grand-nord/tata-somba', '/assets/img/guide-tata-somba-640x480.webp', 'Les tata somba', 'Maisons-forteresses de l’Atacora'],
                     ['/explorez/naturellement-sauvage/les-chutes-de-tanougou', '/assets/img/chutes-tanougou-640x480.webp', 'Les chutes de Tanougou', 'Baignade dans l’Atacora'],
                 ],
             ],
@@ -546,7 +546,7 @@ return [
                     ['/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume', '/assets/img/guide-dassa-640x480.webp', 'Dassa-Zoumè', 'Collines sacrées et pèlerinage'],
                     ['/explorez/les-cinq-benin/le-grand-nord/djougou', '/assets/img/guide-djougou-640x480.webp', 'Djougou', 'Marchés et villages taneka'],
                     ['/explorez/les-cinq-benin/le-grand-nord/natitingou', '/assets/img/guide-natitingou-640x480.webp', 'Natitingou', 'La capitale de l’Atacora'],
-                    ['/explorez/terre-de-traditions/le-pays-betammaribe', '/assets/img/tata-somba-640x480.webp', 'Les tata somba', 'Le pays betammaribe'],
+                    ['/explorez/les-cinq-benin/le-grand-nord/tata-somba', '/assets/img/guide-tata-somba-640x480.webp', 'Les tata somba', 'Maisons-forteresses de l’Atacora'],
                     ['/explorez/le-littoral-et-les-lacs/lac-aheme-possotome', '/assets/img/guide-aheme-640x480.webp', 'Lac Ahémé et Possotomè', 'L’étape repos du sud'],
                     ['/explorez/terre-de-traditions/les-palais-royaux-dabomey', '/assets/img/abomey-palais-640x480.webp', 'Les palais d’Abomey', 'Le royaume du Danxomè'],
                 ],
@@ -769,7 +769,7 @@ return [
 <h3>Les tata somba</h3>
 <p>Ces maisons-forteresses de terre, à étage, avec leurs tourelles coiffées de paille et leurs greniers sur le toit, sont l’emblème du pays betammaribe. Elles se visitent avec leurs habitants, accompagné d’un guide qui fait les présentations : une rencontre plus qu’une visite.</p>',
                 'cartes' => [
-                    ['/explorez/terre-de-traditions/le-pays-betammaribe', '/assets/img/tata-somba-640x480.webp', 'Les tata somba', 'Le pays betammaribe'],
+                    ['/explorez/les-cinq-benin/le-grand-nord/tata-somba', '/assets/img/guide-tata-somba-640x480.webp', 'Les tata somba', 'Maisons-forteresses de l’Atacora'],
                     ['/explorez/naturellement-sauvage/la-chaine-de-latacora', '/assets/img/atacora-640x480.webp', 'La chaîne de l’Atacora', 'Montagnes et randonnées'],
                     ['/explorez/naturellement-sauvage/les-chutes-de-tanougou', '/assets/img/chutes-tanougou-640x480.webp', 'Les chutes de Tanougou', 'Cascades du nord'],
                 ],
@@ -931,7 +931,7 @@ return [
                 'cartes' => [
                     ['/explorez/les-cinq-benin/le-grand-nord/natitingou', '/assets/img/guide-natitingou-640x480.webp', 'Natitingou', 'La porte de l’Atacora'],
                     ['/explorez/les-cinq-benin/le-grand-nord/parakou', '/assets/img/guide-parakou-640x480.webp', 'Parakou', 'La grande ville du nord'],
-                    ['/explorez/terre-de-traditions/le-pays-betammaribe', '/assets/img/tata-somba-640x480.webp', 'Les tata somba', 'Le pays betammaribe'],
+                    ['/explorez/les-cinq-benin/le-grand-nord/tata-somba', '/assets/img/guide-tata-somba-640x480.webp', 'Les tata somba', 'Maisons-forteresses de l’Atacora'],
                 ],
             ],
             [

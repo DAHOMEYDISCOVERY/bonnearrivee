@@ -22,7 +22,7 @@ final class SitemapController extends Controller
     private const GUIDES_2026_12 = [
         '/explorez/itineraires/benin-en-7-jours', '/explorez/itineraires/benin-en-10-jours', '/explorez/itineraires/benin-en-14-jours',
         '/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume', '/explorez/les-cinq-benin/le-grand-nord/natitingou', '/explorez/les-cinq-benin/le-grand-nord/parakou',
-        '/explorez/les-cinq-benin/le-grand-nord/djougou', '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome',
+        '/explorez/les-cinq-benin/le-grand-nord/djougou', '/explorez/les-cinq-benin/le-grand-nord/tata-somba', '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome',
     ];
 
     public function __construct(private readonly PageRepository $pages) {}
@@ -48,7 +48,7 @@ final class SitemapController extends Controller
             '/sejourner/restaurants', '/quand-partir', '/agenda', '/checklist', '/ambassades-au-benin', '/regie-publicitaire',
             '/explorez/que-voir-au-benin', '/explorez/cotonou', '/sejourner/toutes-les-infos-pratiques/budget', '/activites/sur-les-traces-de-lhistoire/retour-aux-racines',
             '/explorez/itineraires/benin-en-7-jours', '/explorez/itineraires/benin-en-10-jours', '/explorez/itineraires/benin-en-14-jours',
-            '/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume', '/explorez/les-cinq-benin/le-grand-nord/natitingou', '/explorez/les-cinq-benin/le-grand-nord/parakou', '/explorez/les-cinq-benin/le-grand-nord/djougou', '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome',
+            '/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume', '/explorez/les-cinq-benin/le-grand-nord/natitingou', '/explorez/les-cinq-benin/le-grand-nord/parakou', '/explorez/les-cinq-benin/le-grand-nord/djougou', '/explorez/les-cinq-benin/le-grand-nord/tata-somba', '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome',
             '/guide-conversation', '/timeline-benin', '/convertisseur',
             '/explorez/la-vie-semerveille-au-benin',
             '/sejourner/ou-sortir', '/sejourner/se-deplacer', '/sejourner/se-divertir', '/sejourner/se-depenser',

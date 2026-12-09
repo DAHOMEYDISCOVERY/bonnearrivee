@@ -458,3 +458,90 @@
 .bg-guide--budget .bg-guide__sec:has(> .bg-guide__photo){display:block!important}
 .bg-guide--budget .bg-guide__photo{margin:0 0 1.8rem!important}
 .bg-guide--budget .bg-guide__photo-cadre,.bg-guide--budget .bg-guide__photo--g .bg-guide__photo-cadre{aspect-ratio:21/8!important}
+
+/* ===== Tata somba (takienta) : terre, terracotta, crème — angles droits, ombres pleines ===== */
+.bg-guide--tata-somba{background:#fff}
+.bg-guide--tata-somba.bg-guide--signe .bg-guide__in{max-width:1000px}
+.bg-guide--tata-somba .bg-guide__ouverture{background:#2e1f16;margin-bottom:0;padding:clamp(2.6rem,6vw,4.2rem) 0}
+.bg-guide--tata-somba .bg-guide__ouverture-in{max-width:1140px}
+.bg-guide--tata-somba .bg-guide__chapo{color:#f3ebe0;text-align:justify;hyphens:auto;font-size:clamp(1.1rem,1.7vw,1.28rem);line-height:1.7;word-spacing:-.02em}
+.bg-guide--tata-somba .bg-guide__reperes,.bg-guide--tata-somba .bg-guide__reperes span{color:#c8643b}
+.bg-guide--tata-somba .bg-guide__sommaire{background:#f3ebe0;color:#2e1f16;border-radius:0;box-shadow:14px 14px 0 #c8643b}
+.bg-guide--tata-somba .bg-guide__sommaire a,.bg-guide--tata-somba .bg-guide__sommaire-t{color:#2e1f16!important}
+.bg-guide--tata-somba .bg-guide__sommaire a span{color:#c8643b}
+.bg-guide--tata-somba .bg-guide__sommaire li+li a{box-shadow:inset 0 1px 0 rgba(46,31,22,.14)}
+.bg-guide--tata-somba .bg-guide__sommaire a:hover,.bg-guide--tata-somba .bg-guide__sommaire a:focus-visible{color:#c8643b!important}
+
+/* Sections : bandeaux alternés pleine largeur, photo en tête avec ombre pleine */
+.bg-guide--tata-somba .bg-guide__sec{position:relative;margin:0;padding:clamp(2.8rem,6vw,4.4rem) 0}
+.bg-guide--tata-somba .bg-guide__sec:nth-of-type(even)::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#f3ebe0}
+.bg-guide--tata-somba .bg-guide__in{position:relative;isolation:isolate}
+.bg-guide--tata-somba .bg-guide__sec>h2{display:block;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;color:#2e1f16;margin-bottom:1.6rem}
+.bg-guide--tata-somba .bg-guide__n{display:block;width:auto;height:auto;margin:0 0 .5rem;border-radius:0;background:none;color:#c8643b;font-family:Montserrat,Helvetica,Arial,sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.28em;transform:none}
+.bg-guide--tata-somba .bg-guide__n::after{content:" — Takienta";letter-spacing:.2em;color:rgba(46,31,22,.45)}
+@media (min-width:901px){
+  .bg-guide--tata-somba.bg-guide--signe .bg-guide__sec:has(> .bg-guide__photo){display:block}
+}
+.bg-guide--tata-somba .bg-guide__photo,.bg-guide--tata-somba .bg-guide__photo--g{position:static;float:none;width:auto;margin:0 14px 2.2rem 0}
+.bg-guide--tata-somba .bg-guide__photo-cadre,.bg-guide--tata-somba .bg-guide__photo--g .bg-guide__photo-cadre{aspect-ratio:16/7;border-radius:0;box-shadow:14px 14px 0 #c8643b}
+.bg-guide--tata-somba .bg-guide__photo-cadre img{width:100%;height:100%;object-fit:cover}
+.bg-guide--tata-somba .bg-guide__sec--histoire .bg-guide__photo-cadre img{object-position:50% 85%}
+.bg-guide--tata-somba .bg-guide__photo figcaption{margin-top:1.4rem;color:rgba(46,31,22,.7)}
+.bg-guide--tata-somba .bg-guide__txt h3{font-family:"Playfair Display",Georgia,serif;font-size:1.3rem;color:#2e1f16}
+.bg-guide--tata-somba .bg-guide__txt li::before{border-radius:0;background:#c8643b;transform:none;width:.55rem;height:.55rem}
+
+/* Chiffres clés */
+.bg-guide--tata-somba .tata-chiffres{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:2rem 0 0;padding:0;background:#2e1f16}
+.bg-guide--tata-somba .tata-chiffres li{margin:0;padding:1.4rem 1.2rem;text-align:left;color:#f3ebe0;font-size:.86rem;line-height:1.45}
+.bg-guide--tata-somba .tata-chiffres li+li{box-shadow:inset 1px 0 0 rgba(243,235,224,.15)}
+.bg-guide--tata-somba .tata-chiffres li::before{display:none}
+.bg-guide--tata-somba .tata-chiffres strong{display:block;margin-bottom:.35rem;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.1;color:#c8643b;white-space:nowrap}
+.bg-guide--tata-somba .tata-chiffres span{display:block;text-align:left;hyphens:none}
+
+/* Coupe de la maison : de la terrasse à l'étable */
+.bg-guide--tata-somba .tata-coupe{list-style:none;display:flex;flex-direction:column-reverse;margin:1.8rem 0 2.2rem;padding:0}
+.bg-guide--tata-somba .tata-coupe li{display:grid;grid-template-columns:11rem minmax(0,1fr);column-gap:1.6rem;margin:0;padding:1.3rem 1.4rem;line-height:1.65;text-align:justify;hyphens:auto}
+.bg-guide--tata-somba .tata-coupe li::before{display:none}
+.bg-guide--tata-somba .tata-coupe li:nth-child(1){background:#2e1f16;color:#f3ebe0}
+.bg-guide--tata-somba .tata-coupe li:nth-child(2){background:#f3ebe0;color:#2e1f16}
+.bg-guide--tata-somba .tata-coupe li:nth-child(3){background:#c8643b;color:#fff}
+.bg-guide--tata-somba .tata-coupe li:nth-child(4){background:#2e1f16;color:#f3ebe0}
+.bg-guide--tata-somba .bg-guide__sec:nth-of-type(even) .tata-coupe li:nth-child(2){background:#fff}
+.bg-guide--tata-somba .tata-coupe__n{grid-row:1 / span 2;text-align:left;hyphens:none;font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;align-self:center}
+.bg-guide--tata-somba .tata-coupe strong{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.15rem;margin-bottom:.25rem}
+
+/* Figures intégrées */
+.bg-guide--tata-somba .tata-figure{margin:2rem 0 0}
+.bg-guide--tata-somba .tata-figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.bg-guide--tata-somba .tata-figure figcaption{margin-top:.7rem;font-size:.8rem;color:rgba(46,31,22,.7);text-align:left}
+.bg-guide--tata-somba .tata-figure figcaption a{font-weight:600}
+@media (min-width:901px){
+  .bg-guide--tata-somba .tata-figure{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.6rem;align-items:end}
+  .bg-guide--tata-somba .tata-figure figcaption{margin:0 0 .4rem;font-size:.88rem}
+}
+.bg-guide--tata-somba .tata-figure--archive img{filter:sepia(.15)}
+
+/* Cartes : carrées, légende en aplat terre */
+.bg-guide--tata-somba .bg-guide__cartes{gap:1.4rem;margin-top:2.2rem}
+.bg-guide--tata-somba .bg-guide__cartes a{aspect-ratio:1/1;border-radius:0;box-shadow:none;background:#2e1f16}
+.bg-guide--tata-somba .bg-guide__carte-bloc{left:0;right:0;bottom:0;border-radius:0;background:#2e1f16;color:rgba(243,235,224,.85);padding:1rem 1.1rem}
+.bg-guide--tata-somba .bg-guide__carte-bloc strong{color:#f3ebe0;font-family:"Playfair Display",Georgia,serif;font-size:1.1rem}
+.bg-guide--tata-somba .bg-guide__cartes a:hover .bg-guide__carte-bloc{background:#c8643b;color:#fff}
+
+/* Encadré sécurité, liens et appel final */
+.bg-guide--tata-somba .bg-guide__note{border-radius:0;background:#2e1f16;color:#f3ebe0}
+.bg-guide--tata-somba .bg-guide__liens{border-radius:0;background:#c8643b;margin-top:clamp(2.8rem,6vw,4rem);box-shadow:14px 14px 0 #2e1f16}
+.bg-guide--tata-somba .bg-guide__liens-t{color:#fff}
+.bg-guide--tata-somba .bg-guide__liens a{border-radius:0;background:#f3ebe0;color:#2e1f16!important}
+.bg-guide--tata-somba .bg-guide__liens a:hover{background:#2e1f16;color:#f3ebe0!important}
+
+@media (max-width:900px){
+  .bg-guide--tata-somba .bg-guide__photo-cadre,.bg-guide--tata-somba .bg-guide__photo--g .bg-guide__photo-cadre{aspect-ratio:4/3;box-shadow:10px 10px 0 #c8643b}
+  .bg-guide--tata-somba .tata-chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bg-guide--tata-somba .tata-chiffres li:nth-child(3){box-shadow:inset 0 1px 0 rgba(243,235,224,.15)}
+  .bg-guide--tata-somba .tata-chiffres li:nth-child(4){box-shadow:inset 1px 1px 0 rgba(243,235,224,.15)}
+}
+@media (max-width:600px){
+  .bg-guide--tata-somba .tata-coupe li{grid-template-columns:1fr}
+  .bg-guide--tata-somba .tata-coupe__n{grid-row:auto;margin-bottom:.4rem}
+}

@@ -201,10 +201,12 @@ foreach ([
     '/explorez/les-cinq-benin/le-centre-mystique/dassa-zoume' => ['dassa-zoume', 'Dassa-Zoumè : collines, grotte d’Arigbo, que voir', 'guide.dassa-zoume'],
     '/explorez/les-cinq-benin/le-grand-nord/natitingou' => ['natitingou', 'Natitingou : que voir, chutes de Kota, tata somba', 'guide.natitingou'],
     '/explorez/les-cinq-benin/le-grand-nord/parakou' => ['parakou', 'Parakou : palais royal, marchés, que faire', 'guide.parakou'],
+    '/explorez/les-cinq-benin/le-grand-nord/tata-somba' => ['tata-somba', 'Tata somba : visiter les maisons de l’Atacora', 'guide.tata-somba'],
     '/explorez/les-cinq-benin/le-grand-nord/djougou' => ['djougou', 'Djougou et les villages taneka : que voir', 'guide.djougou'],
     '/explorez/le-littoral-et-les-lacs/lac-aheme-possotome' => ['lac-aheme-possotome', 'Lac Ahémé et Possotomè : pirogue, source, villages', 'guide.lac-aheme'],
 ] as $__chemin => [$__guide, $__titre, $__nom]) {
-    Route::view($__chemin, 'pages.guides.guide', [
+    // Les tata somba ont leur propre mise en page éditoriale.
+    Route::view($__chemin, $__guide === 'tata-somba' ? 'pages.guides.tata-somba' : 'pages.guides.guide', [
         'title' => $__titre,
         'description' => null,
         'activeMenu' => null,

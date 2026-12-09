@@ -1778,6 +1778,76 @@
       <td><span class="lic">CC BY-SA 4.0</span></td>
       <td><a href="https://commons.wikimedia.org/wiki/File:Chutes_de_Kota_%281%29.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
     </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-tata-somba-640x480.webp" alt="Une tata somba et ses tourelles, dans l’Atacora" loading="lazy"></td>
+      <td><strong>Une tata somba et ses tourelles, dans l’Atacora</strong><br><span class="file">File:Tata somba otamari.jpg</span></td>
+      <td>Justin ABADJAYE</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Tata_somba_otamari.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-tata-entree-960x720.webp" alt="L’entrée d’une takienta et ses autels" loading="lazy"></td>
+      <td><strong>L’entrée d’une takienta et ses autels</strong><br><span class="file">File:Tata Somba 1.jpg</span></td>
+      <td>Dominik Schwarz</td>
+      <td><span class="lic">CC BY-SA 3.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Tata_Somba_1.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-tata-champs-960x720.webp" alt="Des tata somba dans les champs, près de Natitingou" loading="lazy"></td>
+      <td><strong>Des tata somba dans les champs, près de Natitingou</strong><br><span class="file">File:Des tata somba Natitingou.jpg</span></td>
+      <td>Rachad sanoussi</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Des_tata_somba_Natitingou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-tata-terrasse-960x720.webp" alt="Sur la terrasse d’une takienta" loading="lazy"></td>
+      <td><strong>Sur la terrasse d’une takienta</strong><br><span class="file">File:Tata somba (49008464983).jpg</span></td>
+      <td>Raini Svensson</td>
+      <td><span class="lic">Domaine public</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Tata_somba_(49008464983).jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-tata-grenier-960x720.webp" alt="Un grenier vu depuis la terrasse" loading="lazy"></td>
+      <td><strong>Un grenier vu depuis la terrasse</strong><br><span class="file">File:Tata Somba 1b.jpg</span></td>
+      <td>Dominik Schwarz</td>
+      <td><span class="lic">CC BY-SA 3.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Tata_Somba_1b.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-tata-fonio-960x720.webp" alt="Devant une takienta, le vannage du fonio" loading="lazy"></td>
+      <td><strong>Devant une takienta, le vannage du fonio</strong><br><span class="file">File:Tata Somba et femme africaine.jpg</span></td>
+      <td>Florentin66</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Tata_Somba_et_femme_africaine.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-tata-1930-960x720.webp" alt="Takienta et plate-forme à sécher le mil, Kougnakou, 1930" loading="lazy"></td>
+      <td><strong>Takienta et plate-forme à sécher le mil, Kougnakou, 1930</strong><br><span class="file">File:Tata (case) somba et plate-forme à sécher le mil - A63698S.jpg</span></td>
+      <td>Frédéric Gadmer (Archives de la Planète)</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Tata_(case)_somba_et_plate-forme_%C3%A0_s%C3%A9cher_le_mil_-_A63698S.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-tata-1930-grenier-640x480.webp" alt="Détail d’un grenier, Natitingou, 1930" loading="lazy"></td>
+      <td><strong>Détail d’un grenier, Natitingou, 1930</strong><br><span class="file">File:Un tata (case) somba, détail sur le grenier - A63682S.jpg</span></td>
+      <td>Frédéric Gadmer (Archives de la Planète)</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Un_tata_(case)_somba,_d%C3%A9tail_sur_le_grenier_-_A63682S.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-tata-restaurant-960x720.webp" alt="Une takienta reconstruite pour les visiteurs, près de Natitingou" loading="lazy"></td>
+      <td><strong>Une takienta reconstruite pour les visiteurs, près de Natitingou</strong><br><span class="file">File:Benin Tata Somba.JPG</span></td>
+      <td>Martin Wegmann (Baliola)</td>
+      <td><span class="lic">CC BY-SA 3.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Benin_Tata_Somba.JPG" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/guide-tata-atacora-640x480.webp" alt="Les collines de l’Atacora autour de Natitingou" loading="lazy"></td>
+      <td><strong>Les collines de l’Atacora autour de Natitingou</strong><br><span class="file">File:Les cases de Tata Somba à Natitingou.jpg</span></td>
+      <td>Line 1921</td>
+      <td><span class="lic">CC0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Les_cases_de_Tata_Somba_%C3%A0_Natitingou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
     </tbody>
   </table></div>
 
