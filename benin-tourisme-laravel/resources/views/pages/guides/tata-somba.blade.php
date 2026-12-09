@@ -1,6 +1,6 @@
 {{-- Page « Tata somba » (audit SEO, décembre 2026) : mise en page éditoriale propre.
      Textes : ici même. Styles : public/assets/ba-tata-somba.css (terre, terracotta, crème).
-     Photos : Wikimedia Commons, stockées en local, créditées sous chaque image et sur /credits-photos. --}}
+     Photos : Wikimedia Commons, stockées en local, créditées sur /credits-photos. --}}
 @extends('layouts.app')
 
 @php
@@ -83,7 +83,6 @@
                 </div>
                 <figure class="tk-photo tk-photo--haut">
                     <img src="/assets/img/guide-tata-entree-960x720.webp" alt="L’entrée d’une takienta, avec ses autels de terre en forme de cône" width="960" height="720" loading="lazy" decoding="async">
-                    <figcaption>L’entrée d’une takienta et ses autels. Photo : <a href="{{ $C }}Tata_Somba_1.jpg" target="_blank" rel="noopener">Dominik Schwarz</a>, CC BY-SA 3.0, via Wikimedia Commons</figcaption>
                 </figure>
             </div>
         </div>
@@ -96,7 +95,6 @@
                 <li><strong>≈ 1 400</strong><span>takienta encore habitées selon l’inventaire de l’Unesco</span></li>
                 <li><strong>2023</strong><span>extension au Bénin du site inscrit au Togo en 2004</span></li>
             </ul>
-            <p class="tk-banco__cred">Fond : enduit gravé d’une takienta. Photo : <a href="{{ $C }}Tata_somba_(49008464983).jpg" target="_blank" rel="noopener">Raini Svensson</a>, domaine public</p>
         </div>
 
         <div class="tk-in">
@@ -109,7 +107,6 @@
                 </div>
                 <figure class="tk-photo tk-photo--haut">
                     <img src="/assets/img/guide-tata-champs-960x720.webp" alt="Des tata somba au milieu des champs, près de Natitingou" width="960" height="720" loading="lazy" decoding="async">
-                    <figcaption>Des takienta dans les champs, près de Natitingou. Photo : <a href="{{ $C }}Des_tata_somba_Natitingou.jpg" target="_blank" rel="noopener">Rachad sanoussi</a>, CC BY-SA 4.0, via Wikimedia Commons</figcaption>
                 </figure>
             </div>
         </div>
@@ -131,7 +128,6 @@
                     <span class="tk-point" style="left:77%;top:57%" aria-hidden="true">4</span>
                     <span class="tk-point" style="left:71%;top:84%" aria-hidden="true">5</span>
                     <span class="tk-point" style="left:93%;top:66%" aria-hidden="true">6</span>
-                    <figcaption>Photo : <a href="{{ $C }}Tata_Somba_1.jpg" target="_blank" rel="noopener">Dominik Schwarz</a>, CC BY-SA 3.0, via Wikimedia Commons</figcaption>
                 </figure>
                 <ol class="tk-legende">
                     <li><strong>La tourelle-grenier</strong>Coiffée d’un cône de paille, elle garde le mil, le sorgho ou le fonio, hors de portée de l’humidité.</li>
@@ -155,7 +151,6 @@
                 </div>
                 <figure class="tk-photo tk-photo--portrait">
                     <img src="/assets/img/guide-tata-grenier-800x1100.webp" alt="Un grenier en terre coiffé de paille, vu depuis la terrasse d’une takienta" width="800" height="1100" loading="lazy" decoding="async">
-                    <figcaption>Un grenier vu depuis la terrasse. Photo : <a href="{{ $C }}Tata_Somba_1b.jpg" target="_blank" rel="noopener">Dominik Schwarz</a>, CC BY-SA 3.0, via Wikimedia Commons</figcaption>
                 </figure>
             </div>
 
@@ -171,7 +166,6 @@
                 </div>
                 <figure class="tk-photo tk-photo--haut">
                     <img src="/assets/img/guide-tata-terrasse-960x720.webp" alt="Sur la terrasse d’une takienta, à côté d’un grenier coiffé de paille" width="960" height="720" loading="lazy" decoding="async">
-                    <figcaption>Le décor gravé de l’enduit, sur la terrasse. Photo : <a href="{{ $C }}Tata_somba_(49008464983).jpg" target="_blank" rel="noopener">Raini Svensson</a>, domaine public, via Wikimedia Commons</figcaption>
                 </figure>
             </div>
         </div>
@@ -190,7 +184,6 @@
                 </div>
                 <figure class="tk-photo tk-photo--portrait">
                     <img src="/assets/img/guide-tata-fonio-800x1000.webp" alt="Devant une takienta, une femme vanne le fonio près des autels familiaux" width="800" height="1000" loading="lazy" decoding="async">
-                    <figcaption>Le vannage du fonio devant la maison. Photo : <a href="{{ $C }}Tata_Somba_et_femme_africaine.jpg" target="_blank" rel="noopener">Florentin66</a>, CC BY-SA 4.0, via Wikimedia Commons</figcaption>
                 </figure>
             </div>
 
@@ -199,12 +192,10 @@
                 <figure class="tk-temps__img">
                     <span class="tk-temps__an">1930</span>
                     <img src="/assets/img/guide-tata-1930-960x720.webp" alt="Une takienta et sa plate-forme à sécher le mil à Kougnakou, photographiées en 1930" width="960" height="720" loading="lazy" decoding="async">
-                    <figcaption>Kougnakou, 1930. Photo : <a href="{{ $C }}Tata_(case)_somba_et_plate-forme_%C3%A0_s%C3%A9cher_le_mil_-_A63698S.jpg" target="_blank" rel="noopener">Frédéric Gadmer</a>, Archives de la Planète, CC BY-SA 4.0</figcaption>
                 </figure>
                 <figure class="tk-temps__img">
                     <span class="tk-temps__an">Aujourd’hui</span>
                     <img src="/assets/img/guide-tata-boukoumbe-640x480.webp" alt="Une takienta et sa cour aujourd’hui, dans la région de Boukoumbé" width="640" height="480" loading="lazy" decoding="async">
-                    <figcaption>Une cour de takienta aujourd’hui. Photo : <a href="{{ $C }}Tata_somba,_la_maison_traditionnelle_%C3%A0_%C3%A9tage.jpg" target="_blank" rel="noopener">Justin ABADJAYE</a>, CC BY-SA 4.0</figcaption>
                 </figure>
             </div>
             <div class="tk-colonne">
@@ -241,7 +232,7 @@
                     <p>Le cœur du pays betammaribe et l’un des grands marchés du nord du Bénin, où les villages viennent vendre mil, karité, volailles et poteries.</p>
                 </li>
             </ol>
-            <p class="tk-route__cred">Photos : Baliola (Natitingou), CC BY-SA 3.0 ; <a href="{{ $C }}Les_cases_de_Tata_Somba_%C3%A0_Natitingou.jpg" target="_blank" rel="noopener">Line 1921</a>, CC0 ; <a href="{{ $C }}Tata_somba,_la_maison_traditionnelle_%C3%A0_%C3%A9tage.jpg" target="_blank" rel="noopener">Justin ABADJAYE</a>, CC BY-SA 4.0. Plus belles lumières : le matin et la fin d’après-midi, quand la terre des murs devient orangée.</p>
+            <p class="tk-route__cred">Plus belles lumières : le matin et la fin d’après-midi, quand la terre des murs devient orangée.</p>
         </div>
 
         <div class="tk-nuit">
@@ -253,7 +244,6 @@
                     <p>Prévoyez une lampe frontale, un drap de sac et un vêtement chaud de décembre à février. Réservez par un guide de Natitingou ou par l’association, qui confirmeront la disponibilité et le tarif du moment. Pour plus de confort, Natitingou propose des hôtels pour tous les budgets, à moins d’une heure des villages.</p>
                 </div>
             </div>
-            <p class="tk-nuit__cred">Photo : <a href="{{ $C }}Benin_Tata_Somba.JPG" target="_blank" rel="noopener">Martin Wegmann (Baliola)</a>, CC BY-SA 3.0, via Wikimedia Commons</p>
         </div>
 
         <div class="tk-in">
