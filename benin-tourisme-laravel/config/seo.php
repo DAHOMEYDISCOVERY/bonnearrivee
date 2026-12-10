@@ -184,8 +184,8 @@ return [
             'description' => 'Bouche du Roy, parcs du Nord, chutes, lacs et forêts : les sites naturels à ne pas manquer au Bénin, et comment les visiter.',
         ],
         '/explorez/terre-de-traditions' => [
-            'title' => 'Vaudou et traditions au Bénin : Ouidah, Abomey',
-            'description' => 'Cérémonies vaudou, Zangbeto, Egungun, palais d’Abomey, fêtes de janvier : les traditions du Bénin et où les vivre.',
+            'title' => 'Vodun et traditions au Bénin : Ouidah, Abomey',
+            'description' => 'Cérémonies vodun, Zangbeto, Egungun, palais d’Abomey, fêtes de janvier : les traditions du Bénin et où les vivre.',
         ],
         '/explorez/terre-de-traditions/a-faire-absolument' => [
             'title' => 'À faire absolument au Bénin',

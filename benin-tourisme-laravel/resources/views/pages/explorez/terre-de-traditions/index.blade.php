@@ -35,7 +35,7 @@
             
             
         <div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md">
-                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-pretitle has-title"><span class="hero-pretitle block-span">Bénin aux mille visages</span><h1 class="hero-title">Vaudou et traditions du Bénin</h1></div></div>                </div>
+                    <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-pretitle has-title"><span class="hero-pretitle block-span">Bénin aux mille visages</span><h1 class="hero-title">Vodun et traditions du Bénin</h1></div></div>                </div>
     
     
                     
@@ -480,13 +480,13 @@ html:not(#ba) body:not(#ba) main .ttx .ttx-long{-webkit-line-clamp:6!important}
         data-wgid="page-gallery-6a8c31f835c12"
     >@endverbatim<x-media.figure
     src="/assets/img/vodun-640x360.webp"
-    alt="La fête du Vodoun à Ouidah"
+    alt="La fête du vodun à Ouidah"
     placeholder="/assets/site/img/blank/ratio_16_9.webp"
     srcset="/assets/img/vodun-360x203.webp 360w, /assets/img/vodun-640x360.webp 640w, /assets/img/vodun-1200x675.webp 1200w, /assets/img/vodun-1920x1080.webp 1920w"
     classes="isRel imageObject thumb"
     published="2021-12-22 16:26:52"
-    description="La fête du Vodoun à Ouidah"
-    caption="La fête du Vodoun à Ouidah"
+    description="La fête du vodun à Ouidah"
+    caption="La fête du vodun à Ouidah"
     author="Dieu229 / CC BY-SA 4.0 — Wikimedia Commons"
     :nosnippet="true"
 />@verbatim</span></div></div></div></div></div></div></article></section>
