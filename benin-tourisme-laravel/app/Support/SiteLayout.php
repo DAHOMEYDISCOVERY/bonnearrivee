@@ -26,14 +26,36 @@ final class SiteLayout
     private static array $images = [];
 
     /** @return array{menu: list<array<string, mixed>>} */
-    public static function header(): array
+    public static function header(bool $avecEpingles = true): array
     {
         $saved = SiteSetting::read(self::HEADER_KEY);
-        if (is_array($saved) && isset($saved['menu']) && is_array($saved['menu']) && $saved['menu'] !== []) {
-            return $saved;
+        $header = (is_array($saved) && isset($saved['menu']) && is_array($saved['menu']) && $saved['menu'] !== [])
+            ? $saved
+            : self::defaultHeader();
+
+        // Le back-office édite le menu sans les entrées épinglées par le code.
+        return $avecEpingles ? self::avecEntreesEpinglees($header) : $header;
+    }
+
+    /**
+     * Entrées de menu ajoutées par le code (config site_layout.header.pinned) :
+     * affichées après celles du back-office, même quand un menu y a été
+     * enregistré, sans doublon si l'admin a déjà une entrée à la même adresse.
+     *
+     * @param  array<string, mixed>  $header
+     * @return array<string, mixed>
+     */
+    private static function avecEntreesEpinglees(array $header): array
+    {
+        $chemin = fn ($url) => rtrim((string) parse_url((string) $url, PHP_URL_PATH), '/');
+        $presentes = array_map(fn ($i) => $chemin($i['url'] ?? ''), (array) ($header['menu'] ?? []));
+        foreach ((array) config('site_layout.header.pinned', []) as $entree) {
+            if (! empty($entree['url']) && ! in_array($chemin($entree['url']), $presentes, true)) {
+                $header['menu'][] = $entree;
+            }
         }
 
-        return self::defaultHeader();
+        return $header;
     }
 
     /** @return array<string, mixed> */

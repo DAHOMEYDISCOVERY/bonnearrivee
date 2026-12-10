@@ -61,7 +61,7 @@ class SiteLayoutPage extends Page implements HasForms
 
     private function fillFromSite(): void
     {
-        $header = SiteLayout::header();
+        $header = SiteLayout::header(false);
         foreach ($header['menu'] as &$item) {
             foreach ($item['blocks'] as &$block) {
                 foreach ($block['items'] as &$entry) {

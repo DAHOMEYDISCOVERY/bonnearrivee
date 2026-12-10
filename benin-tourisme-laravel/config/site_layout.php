@@ -200,6 +200,63 @@ return [
                 ],
             ],
         ],
+        // Entrée toujours présente dans le menu (ajoutée après celles de l'admin).
+        'pinned' => [
+            [
+                'label' => 'Informez-vous',
+                'url' => '/actualites',
+                'post_id' => '9200',
+                'blocks' => [
+                    [
+                        'type' => 'cards',
+                        'position' => 'grid-col-start-1 grid-col-end-13 grid-row-start-1 grid-row-end-13',
+                        'items' => [
+                            [
+                                'url' => '/actualites',
+                                'post_id' => '9201',
+                                'title' => 'Actualités',
+                                'image' => '/assets/img/menu-actualites-640x320.webp',
+                                'alt' => 'Boulevard animé au centre de Cotonou',
+                                'published' => '2026-12-10 11:00:00',
+                                'description' => 'Boulevard animé au centre de Cotonou',
+                                'caption' => 'Boulevard animé au centre de Cotonou',
+                            ],
+                            [
+                                'url' => '/conseils-voyage',
+                                'post_id' => '9202',
+                                'title' => 'Le Bénin en questions',
+                                'image' => '/assets/img/menu-benin-en-questions-640x320.webp',
+                                'alt' => 'Pirogue à voile sur le lac Nokoué',
+                                'published' => '2026-12-10 11:00:00',
+                                'description' => 'Pirogue à voile sur le lac Nokoué',
+                                'caption' => 'Pirogue à voile sur le lac Nokoué',
+                            ],
+                            [
+                                'url' => '/benin-en-fete',
+                                'post_id' => '9203',
+                                'title' => 'Bénin en Fête',
+                                'image' => '/assets/img/menu-benin-en-fete-640x320.webp',
+                                'alt' => 'Danseurs masqués en costumes rayés lors d’une fête',
+                                'published' => '2026-12-10 11:00:00',
+                                'description' => 'Danseurs masqués en costumes rayés lors d’une fête',
+                                'caption' => 'Danseurs masqués en costumes rayés lors d’une fête',
+                            ],
+                            [
+                                'url' => '/sejourner/toutes-les-infos-pratiques',
+                                'post_id' => '9204',
+                                'title' => 'Infos pratiques',
+                                'image' => '/assets/img/menu-infos-pratiques-640x320.webp',
+                                'alt' => 'Entrée de l’aéroport international de Cotonou',
+                                'published' => '2026-12-10 11:00:00',
+                                'description' => 'Entrée de l’aéroport international de Cotonou',
+                                'caption' => 'Entrée de l’aéroport international de Cotonou',
+                            ],
+                        ],
+                        'columns' => '2cols',
+                    ],
+                ],
+            ],
+        ],
     ],
     'footer' => [
         'tagline' => 'Portail du Tourisme et de l\'Attractivité au Bénin',
@@ -227,6 +284,16 @@ Cotonou — Bénin',
         'email' => 'contact@bonnearrivee.bj',
         // Boutons toujours présents dans le pied de page (ajoutés après ceux de l'admin).
         'pinned' => [
+            [
+                'label' => 'Actualités',
+                'url' => '/actualites',
+                'title' => 'Les actualités du tourisme au Bénin',
+            ],
+            [
+                'label' => 'Le Bénin en questions',
+                'url' => '/conseils-voyage',
+                'title' => 'Le Bénin en questions : 39 réponses pour préparer son voyage',
+            ],
             [
                 'label' => 'Ambassades au Bénin',
                 'url' => '/ambassades-au-benin',
