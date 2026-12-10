@@ -596,3 +596,10 @@
   .benin-atlas .pc-see li{font-size:12.5px}
   .benin-atlas .pc-when{padding-top:10px;font-size:12.5px}
 }
+
+/* Grand carrousel d'accueil : avant l'initialisation de Swiper, l'image gardait sa
+   hauteur naturelle (16/9, 760 px sur un écran de 900 px) puis passait à toute la
+   hauteur une fois le carrousel lancé, ce qui faisait « sauter » l'accueil à chaque
+   arrivée. L'image occupe désormais toute la hauteur dès le premier affichage. */
+.woody-landing-swiper .swiper-slide .landswprMediaWrapper{height:100%}
+.woody-landing-swiper .swiper-slide .landswprMediaWrapper:not(.hero-img-contain) .imageObject-img{width:100%;height:100%;object-fit:cover}
