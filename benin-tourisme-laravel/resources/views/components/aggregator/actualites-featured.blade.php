@@ -69,7 +69,7 @@
                                         <div style="position:absolute;left:0;right:0;bottom:0;padding:1.5rem 1.75rem;color:#fff">
                                             <h3 style="margin:0 0 .5rem 0;font-size:1.3rem;font-weight:700;line-height:1.25;color:#fff">{{ $it->title }}</h3>
                                             @if($it->excerpt)
-                                                <p style="margin:0 0 1rem 0;font-size:.9rem;opacity:.9;line-height:1.5;max-width:52ch">{{ mb_substr($it->excerpt, 0, 130) }}{{ mb_strlen($it->excerpt) > 130 ? '…' : '' }}</p>
+                                                <p style="margin:0 0 1rem 0;font-size:.9rem;opacity:.9;line-height:1.5;max-width:52ch">{{ \App\Support\Extrait::de($it->excerpt, 130) }}</p>
                                             @endif
                                             <span style="display:inline-flex;align-items:center;gap:.4em;padding:.55rem 1.1rem;background:#fff;color:#111;font-weight:700;font-size:.85rem;border-radius:3px;text-transform:uppercase;letter-spacing:.05em">
                                                 {{ $cta }} <span aria-hidden="true">→</span>

@@ -74,7 +74,7 @@ const SITES  = [
 "Le musée installé dans l’ancien fort portugais",
 "La forêt sacrée de Kpassè et ses statues"
 ],
-"when": "Le 10 janvier pour la fête nationale du Vodoun ; toute l’année sinon."
+"when": "Le 10 janvier pour la fête nationale du vodun ; toute l’année sinon."
 },
 {
 "id": "cotonou",
@@ -174,7 +174,7 @@ const SITES  = [
 "see": [
 "La porte d’Akaba Idéna, vestige de l’enceinte fortifiée",
 "Le palais de l’Alaketou",
-"Les masques Guèlèdè, inscrits au patrimoine immatériel de l’UNESCO"
+"Les masques Gèlèdè, inscrits au patrimoine immatériel de l’UNESCO"
 ],
 "when": "Pendant les fêtes traditionnelles, entre mars et juin."
 },

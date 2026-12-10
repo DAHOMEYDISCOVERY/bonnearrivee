@@ -63,7 +63,7 @@ return [
                 'html' => '<h3>Le parc national de la Pendjari</h3>
 <p>À l’extrême nord-ouest, la Pendjari est l’un des derniers bastions des lions, éléphants et hippopotames d’Afrique de l’Ouest. Le safari se fait en véhicule avec un guide, de préférence en saison sèche, quand les animaux se regroupent autour des points d’eau.</p>
 <h3>L’Atacora et les tata somba</h3>
-<p>Autour de Natitingou et de Boukoumbé, les Betammaribé vivent dans des maisons de terre à étage, les tata somba. La chaîne de l’Atacora se parcourt à pied, entre villages, cascades de Kota et de Tanougou, et points de vue sur la plaine.</p>
+<p>Autour de Natitingou et de Boukoumbé, les Betammaribe vivent dans des maisons de terre à étage, les tata somba. La chaîne de l’Atacora se parcourt à pied, entre villages, cascades de Kota et de Tanougou, et points de vue sur la plaine.</p>
 <p><strong>Avant de partir dans le nord :</strong> les zones frontalières font l’objet de restrictions officielles. Consultez notre page Sécurité et les avis aux voyageurs de votre pays, et organisez cette partie du voyage avec un opérateur local.</p>',
                 'cartes' => [
                     ['/explorez/naturellement-sauvage/le-parc-de-la-pendjari', '/assets/img/pendjari-lion-640x480.webp', 'Le parc de la Pendjari', 'Safari au nord du Bénin'],

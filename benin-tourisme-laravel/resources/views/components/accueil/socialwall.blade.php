@@ -15,7 +15,7 @@
         ['/assets/img/ba-cavalier-640x640.webp', 'Cavalier en tenue d’apparat', 'Cavaliers du Nord', 'p4'],
         ['/assets/img/ba-portrait-714x714.webp', 'Portrait au visage peint, une bougie sur la tête', 'Cérémonie', 'p5'],
         ['/assets/img/artisanat-1200x1200.webp', 'Une artisane et sa fille tressent des paniers', 'Vannerie', 'centre'],
-        ['/assets/img/ba-zangbeto-640x640.webp', 'Sortie de zangbeto, gardien de la nuit', 'Zangbeto', 'p6'],
+        ['/assets/img/ba-zangbeto-640x640.webp', 'Sortie de zangbéto, gardien de la nuit', 'Zangbéto', 'p6'],
         ['/assets/img/ba-tata-somba-640x640.webp', 'Tata somba sous les arbres', 'Tata somba', 'p7'],
         ['/assets/img/ba-statues-640x640.webp', 'Statues de bronze sur une place', 'Mémoire', 'p8'],
         ['/assets/img/ba-rocher-640x640.webp', 'Rocher au coucher du soleil', 'Collines', 'p9'],

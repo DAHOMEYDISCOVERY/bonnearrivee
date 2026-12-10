@@ -78,7 +78,7 @@
                                 @endif
                                 <h3 style="margin:0 0 .5rem 0;font-size:1.05rem;font-weight:700;line-height:1.35;color:#111">{{ $item->title }}</h3>
                                 @if($item->excerpt)
-                                    <p style="margin:0;font-size:.9rem;color:#555;line-height:1.55;flex:1">{{ mb_substr($item->excerpt, 0, 160) }}{{ mb_strlen($item->excerpt) > 160 ? '…' : '' }}</p>
+                                    <p style="margin:0;font-size:.9rem;color:#555;line-height:1.55;flex:1">{{ \App\Support\Extrait::de($item->excerpt, 160) }}</p>
                                 @endif
                                 <span style="display:inline-flex;align-items:center;gap:.4em;margin-top:.9rem;color:#00844d;font-weight:600;font-size:.85rem">
                                     Lire l’article <span aria-hidden="true">→</span>

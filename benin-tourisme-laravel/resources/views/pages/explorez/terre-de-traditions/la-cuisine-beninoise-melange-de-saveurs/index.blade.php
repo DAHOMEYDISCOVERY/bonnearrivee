@@ -447,7 +447,7 @@
     sectionClasses="card-section  text-center"
     :equalize="true"
     textsClasses="card-texts has-title"
-    title="Le wagashi, fromage peul"
+    title="Le wagassi, fromage peul"
     type="CUISINE DU NORD"
     town="Parakou"
     href="/explorez/terre-de-traditions/la-cuisine-beninoise-melange-de-saveurs"

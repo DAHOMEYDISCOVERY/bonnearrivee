@@ -78,7 +78,7 @@
                                 <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#888;font-weight:600;margin-bottom:.35rem">Wanilo Studio</span>
                                 <h3 style="margin:0 0 .5rem 0;font-size:1rem;font-weight:600;line-height:1.35">{{ $item->title }}</h3>
                                 @if($item->excerpt)
-                                    <p style="margin:0;font-size:.85rem;line-height:1.5;opacity:.75;flex:1">{{ mb_substr($item->excerpt, 0, 120) }}{{ mb_strlen($item->excerpt) > 120 ? '…' : '' }}</p>
+                                    <p style="margin:0;font-size:.85rem;line-height:1.5;opacity:.75;flex:1">{{ \App\Support\Extrait::de($item->excerpt, 120) }}</p>
                                 @endif
                             </div>
                         </a>

@@ -602,7 +602,7 @@ return [
         'surPlace' => [
             'titre' => 'Sur place',
             'points' => [
-                ['ic' => '🍽️', 'label' => 'Manger', 'texte' => 'Wagashi (fromage peul), riz au wollof, brochettes. Cuisine simple, honnête, partagée à même le sol.'],
+                ['ic' => '🍽️', 'label' => 'Manger', 'texte' => 'Wagassi (fromage peul), riz wolof, brochettes. Cuisine simple, honnête, partagée à même le sol.'],
                 ['ic' => '🩹', 'label' => 'Sécurité', 'texte' => 'Le contexte sécuritaire du Bénin nord évolue — consultez la page Sécurité du site et l\'avis officiel de votre ministère avant de partir.'],
                 ['ic' => '♿', 'label' => 'Accessibilité', 'texte' => 'Route et pistes rugueuses, cérémonies en plein air sur sable rouge. Peu adapté aux mobilités réduites sans accompagnement.'],
                 ['ic' => '💳', 'label' => 'Paiement', 'texte' => 'Aucun distributeur à Nikki. Retirez du liquide à Parakou (BOA, Ecobank) avant de continuer vers le nord.'],

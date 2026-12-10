@@ -122,9 +122,9 @@
 >
     <x-media.figure
     src="/assets/img/vodun-640x480.webp"
-    alt="La fête du Vodoun à Ouidah"
+    alt="La fête du vodun à Ouidah"
     loading="native"
-    caption="La fête du Vodoun à Ouidah"
+    caption="La fête du vodun à Ouidah"
     author="Wikimedia Commons"
 />
 </x-card>@verbatim</div><div class="cell">@endverbatim<x-card
@@ -156,9 +156,9 @@
 >
     <x-media.figure
     src="/assets/img/vodun-640x480.webp"
-    alt="La fête du Vodoun à Ouidah"
+    alt="La fête du vodun à Ouidah"
     loading="native"
-    caption="La fête du Vodoun à Ouidah"
+    caption="La fête du vodun à Ouidah"
     author="Wikimedia Commons"
 />
 </x-card>@verbatim</div></div></article></section></div></div>

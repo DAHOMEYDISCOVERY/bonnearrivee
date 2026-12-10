@@ -22,12 +22,12 @@
                     <div class="hero-bg backgroundMedia img">
                                                                                                             @endverbatim<x-media.figure
     src="/assets/img/vodun-1920x480.webp"
-    alt="La fête du Vodoun à Ouidah"
+    alt="La fête du vodun à Ouidah"
     loading="eager"
     srcset="/assets/img/vodun-360x90.webp 360w, /assets/img/vodun-640x160.webp 640w, /assets/img/vodun-1200x300.webp 1200w, /assets/img/vodun-1920x480.webp 1920w"
     published="2021-12-16 15:42:17"
     description="Pêcheurs sur le lac Nokoué"
-    caption="La fête du Vodoun à Ouidah"
+    caption="La fête du vodun à Ouidah"
     author="Wikimedia Commons"
     :nosnippet="true"
 />@verbatim                
@@ -75,9 +75,9 @@
 <section class="vdd-aff"><div class="vdd-in"><div class="vdd-aff-g"><div class="vdd-rv"><span class="vdd-k" style="color:#fff;opacity:.85">Fête nationale des religions traditionnelles</span><span class="ville">Ouidah</span><span class="quand">Deuxième vendredi de janvier</span><div class="vdd-lead"><p>Chaque janvier, Ouidah accueille la fête nationale des religions traditionnelles, devenue festival international en 2024. Plusieurs jours de processions, de masques et de concerts, entre rite et événement d'État.</p></div></div>
 <div class="vdd-poster vdd-rv" data-big style="--dl:150ms"><div class="vdd-ph">@endverbatim<x-media.figure
     src="/assets/img/vodun-640x480.webp"
-    alt="La fête du Vodoun à Ouidah"
+    alt="La fête du vodun à Ouidah"
     loading="native"
-    caption="La fête du Vodoun à Ouidah"
+    caption="La fête du vodun à Ouidah"
     author="Wikimedia Commons"
 />@verbatim</div></div></div>
 <div class="vdd-chiffres vdd-rv"><div><b>740 000</b><span>participants en 2026, selon l'INStaD</span></div><div><b>19,5 %</b><span>de visiteurs étrangers</span></div><div><b>2 jours</b><span>chômés : le vendredi et le jeudi qui le précède</span></div></div></div></section>
@@ -121,9 +121,9 @@
 >
     <x-media.figure
     src="/assets/img/vodun-640x480.webp"
-    alt="La fête du Vodoun à Ouidah"
+    alt="La fête du vodun à Ouidah"
     loading="native"
-    caption="La fête du Vodoun à Ouidah"
+    caption="La fête du vodun à Ouidah"
     author="Wikimedia Commons"
 />
 </x-card>@verbatim</div><div class="cell">@endverbatim<x-card

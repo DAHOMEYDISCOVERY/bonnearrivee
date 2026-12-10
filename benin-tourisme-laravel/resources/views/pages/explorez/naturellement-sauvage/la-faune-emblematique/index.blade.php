@@ -54,7 +54,7 @@
                 
 
     <div class="page-main-description-wrapper">
-        <div class="page-main-description"><p>Si vous êtes friand de biodiversité, alors rendez-vous au Bénin! Riche de sa faune de savane et de zones humides, l’Homme et les espèces présentes sur le territoire cohabitent en toute harmonie. Pour garder cet enviro</p>
+        <div class="page-main-description"><p>Si vous êtes friand de biodiversité, alors rendez-vous au Bénin ! Riche de sa faune de savane et de zones humides, l’Homme et les espèces présentes sur le territoire cohabitent en toute harmonie. Pour garder cet environnement intact, chaque visite se fait dans le respect des règles des parcs et des guides.</p>
 </div>
     </div>
                                                     </div>

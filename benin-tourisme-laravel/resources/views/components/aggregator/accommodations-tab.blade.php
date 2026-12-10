@@ -85,7 +85,7 @@
                                                         <span class="wicon wicon-039-pin" aria-hidden="true"></span>{{ $item->city }}
                                                     </span>
                                                 @endif
-                                                <p style="margin:0 0 .9rem 0;font-size:.85rem;color:#555;line-height:1.5;flex:1">{{ mb_substr($desc, 0, 180) }}{{ mb_strlen($desc) > 180 ? '…' : '' }}</p>
+                                                <p style="margin:0 0 .9rem 0;font-size:.85rem;color:#555;line-height:1.5;flex:1">{{ \App\Support\Extrait::de($desc, 180) }}</p>
                                                 <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:.4em;padding:.55rem 1.1rem;background:#00844d;color:#fff;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;border-radius:3px">
                                                     Réserver <span aria-hidden="true">→</span>
                                                 </span>

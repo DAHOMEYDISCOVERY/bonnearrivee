@@ -23,9 +23,9 @@
     // Photos des cartes : mêmes fichiers (src, srcset, alt) que l'ancienne grille, pour que les
     // images remplacées dans l'admin (« Textes et images ») continuent de s'appliquer.
     $befImg = [
-        'vodun-days' => ['/assets/img/vodun-640x480.webp', '/assets/img/vodun-640x480.webp 640w, /assets/img/vodun-1200x900.webp 1200w', 'Vodun Days — ceremonie'],
+        'vodun-days' => ['/assets/img/vodun-640x480.webp', '/assets/img/vodun-640x480.webp 640w, /assets/img/vodun-1200x900.webp 1200w', 'Vodun Days — cérémonie'],
         'weloveya' => ['/assets/img/danse-640x480.webp', '/assets/img/danse-640x480.webp 640w, /assets/img/danse-1200x900.webp 1200w', 'Weloveya — danses et musique'],
-        'festival-des-masques' => ['/assets/img/gelede-640x480.webp', '/assets/img/gelede-640x480.webp 640w, /assets/img/gelede-1200x675.webp 1200w', 'Festival des Masques — gelede'],
+        'festival-des-masques' => ['/assets/img/gelede-640x480.webp', '/assets/img/gelede-640x480.webp 640w, /assets/img/gelede-1200x675.webp 1200w', 'Festival des Masques — Gèlèdè'],
         'jistna' => ['/assets/img/jistna-ceremonie-1024x682.webp', null, 'JISTNA'],
         'la-gaani' => ['/assets/img/la-gaani-1024x682.jpg', null, 'La Gaani'],
     ];

@@ -27,7 +27,7 @@
     $srLieux = [
         ['Parc national de la Pendjari', 'Atakora · Nord-Ouest', '/assets/img/pendjari-elephant-640x480.webp', 'Le plus visité des deux parcs : pistes, mares et grandes plaines de savane. Éléphants, buffles, hippopotames et antilopes s’y observent à l’aube et en fin de journée.', '/explorez/naturellement-sauvage/le-parc-de-la-pendjari', ['rouge', 'Formellement déconseillé'], 'Safari'],
         ['Parc national du W', 'Alibori · Nord-Est', '/assets/img/parc-w-640x480.webp', 'La part béninoise d’un immense complexe partagé avec le Niger et le Burkina Faso. Plus retiré, plus sauvage, plus difficile d’accès.', '/explorez/naturellement-sauvage/le-parc-w', ['rouge', 'Formellement déconseillé'], 'Safari'],
-        ['Chaîne de l’Atacora', 'Atakora', '/assets/img/atacora-640x480.webp', 'Collines, falaises et villages de tata somba : la marche à la rencontre du pays Betammaribé, au rythme d’un guide local.', '/explorez/naturellement-sauvage/la-chaine-de-latacora', ['orange', 'Déconseillé sauf raison impérative'], 'Randonnée'],
+        ['Chaîne de l’Atacora', 'Atakora', '/assets/img/atacora-640x480.webp', 'Collines, falaises et villages de tata somba : la marche à la rencontre du pays Betammaribe, au rythme d’un guide local.', '/explorez/naturellement-sauvage/la-chaine-de-latacora', ['orange', 'Déconseillé sauf raison impérative'], 'Randonnée'],
         ['Chutes de Tanougou', 'Tanguiéta · Atakora', '/assets/img/chutes-tanougou-640x480.webp', 'Un sentier en escaliers mène à des vasques d’eau claire au pied des chutes, au cœur de la végétation.', '/explorez/naturellement-sauvage/les-chutes-de-tanougou', ['orange', 'Déconseillé sauf raison impérative'], 'Randonnée'],
         ['Collines de Dassa-Zoumè', 'Collines · Centre', '/assets/img/dassa-collines-640x480.webp', 'La « ville aux quarante et une collines » : des balades sur les rochers, des points de vue dégagés et le lieu de pèlerinage d’Arigbo.', '/explorez/les-cinq-benin/le-centre-mystique', ['vert', 'Vigilance renforcée'], 'Randonnée'],
         ['Forêt classée de la Lama', 'Zou · Sud', null, 'Une des dernières forêts denses du sud du pays, refuge de primates menacés comme le singe à ventre rouge, endémique de la région.', null, ['vert', 'Vigilance renforcée'], 'Nature'],
@@ -68,7 +68,7 @@
   <header class="page-teaser" id="the-page-teaser">
     <div class="woody-component woody-component-teaser trip-info-banner tpl_01 padd-bottom-md">
       <div class="woody-component-breadcrumb breadcrumb-wrapper padd-all-sm"><ol vocab="https://schema.org/" typeof="BreadcrumbList" class="flex-container align-middle wrap grid-container"><li property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/"><span property="name">Accueil</span></a><meta property="position" content="1"></li><span class="wicon wicon-034-fleche-suivant"></span><li property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/activites"><span property="name">Vivez</span></a><meta property="position" content="2"></li><span class="wicon wicon-034-fleche-suivant"></span><li property="itemListElement" typeof="ListItem"><span property="item" typeof="WebPage" itemid="index.html"><span property="name">Sur terre</span></span><meta property="position" content="3"></li></ol></div>
-      <div class="grid-container isRel"><div class="grid-x"><div class="cell texts-wrapper has-desc"><div class="page-main-description-wrapper"><div class="page-main-description"><p>Le Bénin ne se découvre pas qu’en mer ou au fil des lagunes. Dans ses terres, savanes, collines et forêts réservent de vraies rencontres&nbsp;: éléphants au point d’eau, sentiers en pays Betammaribé, chutes cachées dans la végétation.</p></div></div></div></div></div>
+      <div class="grid-container isRel"><div class="grid-x"><div class="cell texts-wrapper has-desc"><div class="page-main-description-wrapper"><div class="page-main-description"><p>Le Bénin ne se découvre pas qu’en mer ou au fil des lagunes. Dans ses terres, savanes, collines et forêts réservent de vraies rencontres&nbsp;: éléphants au point d’eau, sentiers en pays Betammaribe, chutes cachées dans la végétation.</p></div></div></div></div></div>
     </div>
   </header>
 @endverbatim
@@ -138,7 +138,7 @@
       <div class="sr-tete sr-tete--clair">
         <p class="sr-surtitre">Safari</p>
         <h2 class="sr-h2" id="sr-faune-titre">Ce qu’on peut observer</h2>
-        <p class="sr-lead">Éléphants, buffles, hippopotames, cobes de Buffon, hippotragues, ourébis, phacochères et babouins. La Pendjari abrite aussi l’un des derniers noyaux de lions d’Afrique de l’Ouest&nbsp;: les voir reste rare. La faune se montre surtout à l’aube et en fin d’après-midi, autour des mares.</p>
+        <p class="sr-lead">Éléphants, buffles, hippopotames, cobs de Buffon, hippotragues, ourébis, phacochères et babouins. La Pendjari abrite aussi l’un des derniers noyaux de lions d’Afrique de l’Ouest&nbsp;: les voir reste rare. La faune se montre surtout à l’aube et en fin d’après-midi, autour des mares.</p>
       </div>
       <div class="sr-faune__grille">
         @foreach ($srFaune as [$nom, $img, $lien])
@@ -156,7 +156,7 @@
   <section class="sr-rando" aria-labelledby="sr-rando-titre">
     <div class="sr-wrap sr-rando__in">
       <div class="sr-rando__visuel">
-        <img src="/assets/img/tata-somba-640x854.webp" alt="Tata somba en pays Betammaribé" loading="lazy" decoding="async">
+        <img src="/assets/img/tata-somba-640x854.webp" alt="Tata somba en pays Betammaribe" loading="lazy" decoding="async">
         <img src="/assets/img/chutes-tanougou-640x640.webp" alt="Les chutes de Tanougou" loading="lazy" decoding="async">
       </div>
       <div>
@@ -165,7 +165,7 @@
         <p class="sr-lead">Des sentiers courts et variés, presque toujours en compagnie d’un guide local qui connaît les usages des villages.</p>
         <ol class="sr-sentiers">
           <li><b>Les chutes de Tanougou</b><span>Sentier en escaliers jusqu’aux vasques au pied des chutes.</span></li>
-          <li><b>Les collines de Boukoumbé</b><span>Montée pour le coucher du soleil sur le pays Betammaribé.</span></li>
+          <li><b>Les collines de Boukoumbé</b><span>Montée pour le coucher du soleil sur le pays Betammaribe.</span></li>
           <li><b>Perma et Kouaba</b><span>Boucles à la rencontre des tata somba.</span></li>
           <li><b>Les collines de Dassa-Zoumè</b><span>Balades sur les rochers et points de vue sur le Centre.</span></li>
         </ol>

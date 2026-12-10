@@ -60,7 +60,7 @@
                                                             <span class="card-title block-span" style="display:block;font-weight:700;color:#111;font-size:1rem;line-height:1.3;margin-bottom:.35rem">{{ $item->title }}</span>
                                                             <span class="card-type block-span" style="display:block;font-size:.7rem;color:#00844d;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:.35rem">Activité culturelle</span>
                                                             @if($item->excerpt)
-                                                                <div class="card-description" style="font-size:.85rem;color:#555;line-height:1.45;margin-bottom:.5rem">{{ mb_substr($item->excerpt, 0, 110) }}{{ mb_strlen($item->excerpt) > 110 ? '…' : '' }}</div>
+                                                                <div class="card-description" style="font-size:.85rem;color:#555;line-height:1.45;margin-bottom:.5rem">{{ \App\Support\Extrait::de($item->excerpt, 110) }}</div>
                                                             @endif
                                                             @if($item->city)
                                                                 <span class="card-town block-span" style="display:inline-flex;align-items:center;gap:.35em;font-size:.8rem;color:#666">

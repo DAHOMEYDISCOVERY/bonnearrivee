@@ -664,7 +664,7 @@
 >
     <x-media.figure
     src="/assets/img/vodun-640x854.webp"
-    alt="La fête du Vodoun à Ouidah"
+    alt="La fête du vodun à Ouidah"
     placeholder="/assets/site/img/blank/ratio_4_3.webp"
     srcset="/assets/img/chutes-kota-640x854.webp 360w, /assets/img/vodun-640x854.webp 640w, /assets/img/sunset-640x854.webp 1200w, /assets/img/hotel-640x854.webp 1920w"
     classes="isRel imageObject cardMediaWrapper"

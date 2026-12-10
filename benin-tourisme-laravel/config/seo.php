@@ -145,7 +145,7 @@ return [
         ],
         '/explorez/naturellement-sauvage/la-chaine-de-latacora' => [
             'title' => 'La chaîne de l’Atacora : randonnée au nord du Bénin',
-            'description' => 'Collines de quartzite, cascades, villages betammaribé et point culminant du Bénin : randonner dans la chaîne de l’Atacora.',
+            'description' => 'Collines de quartzite, cascades, villages betammaribe et point culminant du Bénin : randonner dans la chaîne de l’Atacora.',
         ],
         '/explorez/naturellement-sauvage/la-faune-emblematique' => [
             'title' => 'Faune du Bénin : lions, éléphants, hippopotames',
@@ -185,7 +185,7 @@ return [
         ],
         '/explorez/terre-de-traditions' => [
             'title' => 'Vodun et traditions au Bénin : Ouidah, Abomey',
-            'description' => 'Cérémonies vodun, Zangbeto, Egungun, palais d’Abomey, fêtes de janvier : les traditions du Bénin et où les vivre.',
+            'description' => 'Cérémonies vodun, Zangbéto, Egungun, palais d’Abomey, fêtes de janvier : les traditions du Bénin et où les vivre.',
         ],
         '/explorez/terre-de-traditions/a-faire-absolument' => [
             'title' => 'À faire absolument au Bénin',
@@ -264,7 +264,7 @@ return [
             'description' => 'Mariage coutumier, beauté, masques, cultes et fêtes : partez à la rencontre des traditions du Bénin et des façons de les vivre avec respect.',
         ],
         '/explorez/terre-de-traditions/les-vodun-days' => [
-            'title' => 'Vodun Days : la fête du vaudou de Ouidah',
+            'title' => 'Vodun Days : la fête du vodun de Ouidah',
             'description' => 'Chaque janvier, Ouidah accueille la fête du vodun (vaudou), devenue festival international en 2024 : origine, rites, masques et sens de la fête.',
         ],
         '/explorez/terre-de-traditions/ouidah-ville-du-vodun' => [
@@ -430,8 +430,8 @@ return [
             'description' => 'Vodun Days à Ouidah, Festival des Masques, La Gaani, JISTNA, Weloveya : l’agenda des grandes fêtes et des festivals du Bénin.',
         ],
         '/benin-en-fete/vodun-days' => [
-            'title' => 'Vodun Days 2027 : la fête du vaudou à Ouidah',
-            'description' => 'Les Vodun Days, fête du vodun (vaudou), du 2 au 9 janvier 2027 à Ouidah : programme, Zangbeto, cérémonies, où dormir et comment s’organiser.',
+            'title' => 'Vodun Days 2027 : la fête du vodun à Ouidah',
+            'description' => 'Les Vodun Days, fête du vodun (vaudou), du 2 au 9 janvier 2027 à Ouidah : programme, Zangbéto, cérémonies, où dormir et comment s’organiser.',
         ],
         '/benin-en-fete/weloveya' => [
             'title' => 'WeLovEya 2026 à Cotonou : dates et programme',
