@@ -285,16 +285,6 @@ Cotonou — Bénin',
         // Boutons toujours présents dans le pied de page (ajoutés après ceux de l'admin).
         'pinned' => [
             [
-                'label' => 'Actualités',
-                'url' => '/actualites',
-                'title' => 'Les actualités du tourisme au Bénin',
-            ],
-            [
-                'label' => 'Le Bénin en questions',
-                'url' => '/conseils-voyage',
-                'title' => 'Le Bénin en questions : 39 réponses pour préparer son voyage',
-            ],
-            [
                 'label' => 'Ambassades au Bénin',
                 'url' => '/ambassades-au-benin',
                 'title' => 'Les ambassades et représentations diplomatiques au Bénin',
