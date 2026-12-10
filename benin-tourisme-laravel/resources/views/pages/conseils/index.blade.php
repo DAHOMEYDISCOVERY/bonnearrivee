@@ -22,8 +22,8 @@
 
 @section('bodyClass', 'page menus-v2 prod gabarit-basic_page has-hero ba-guide ba-cv')
 @section('mainAttributes')role="main" class="content-type-page basic_page" id="main-content"@endsection
-@section('headImageOg')<meta property="og:image" content="/assets/img/paysage-1920x960.webp"/>@endsection
-@section('headImageTwitter')<meta property="twitter:image" content="/assets/img/paysage-1920x960.webp"/>@endsection
+@section('headImageOg')<meta property="og:image" content="/assets/img/cv-rubrique-1920x960.webp"/>@endsection
+@section('headImageTwitter')<meta property="twitter:image" content="/assets/img/cv-rubrique-1920x960.webp"/>@endsection
 
 @section('content')
 <link rel="stylesheet" href="/assets/ba-conseils.css?v={{ @filemtime($css) }}">
@@ -31,7 +31,7 @@
 <div class="content-wrapper">
     <div class="woody-component woody-component-hero has-title has-pretitle tpl_02 isRel bgimg-op100 bg-black has-bgimg">
         <div class="hero-bg backgroundMedia img">
-            <x-media.figure src="/assets/img/paysage-1920x960.webp" alt="" loading="eager" caption="" :nosnippet="true" />
+            <x-media.figure src="/assets/img/cv-rubrique-1920x960.webp" alt="" loading="eager" caption="" :nosnippet="true" />
         </div>
         <div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md">
             <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-pretitle has-title"><span class="hero-pretitle block-span">Conseils de voyage</span><h1 class="hero-title">Le Bénin en questions</h1>

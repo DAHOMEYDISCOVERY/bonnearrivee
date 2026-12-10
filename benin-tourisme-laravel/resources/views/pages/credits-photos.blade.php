@@ -1779,6 +1779,286 @@
       <td><a href="https://commons.wikimedia.org/wiki/File:Chutes_de_Kota_%281%29.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
     </tr>
     <tr>
+      <td class="thumb"><img src="/assets/img/cv-le-benin-est-il-sur-640x480.webp" alt="Le Bénin est-il un pays sûr pour les touristes ?" loading="lazy"></td>
+      <td><strong>Le Bénin est-il un pays sûr pour les touristes ?</strong><br><span class="file">Vue panoramique quartier cadjéhoun-Cotonou au Bénin 1.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Vue_panoramique_quartier_cadj%C3%A9houn-Cotonou_au_B%C3%A9nin_1.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-cout-voyage-une-semaine-640x480.webp" alt="Combien coûte une semaine de voyage au Bénin ?" loading="lazy"></td>
+      <td><strong>Combien coûte une semaine de voyage au Bénin ?</strong><br><span class="file">Marché Dantokpa 1.jpg</span></td>
+      <td>Alacoolwiki</td>
+      <td><span class="lic">CC BY 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:March%C3%A9_Dantokpa_1.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-meilleur-moment-pour-visiter-640x480.webp" alt="Quel est le meilleur moment pour visiter le Bénin ?" loading="lazy"></td>
+      <td><strong>Quel est le meilleur moment pour visiter le Bénin ?</strong><br><span class="file">Coucher de soleil sur le parc national de la Pendjari (Bénin).jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Coucher_de_soleil_sur_le_parc_national_de_la_Pendjari_(B%C3%A9nin).jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-obtenir-visa-rapidement-640x480.webp" alt="Visa pour le Bénin : comment l’obtenir rapidement" loading="lazy"></td>
+      <td><strong>Visa pour le Bénin : comment l’obtenir rapidement</strong><br><span class="file">Aeroport International Cardinal Bernardin Gantin, Cotonou, Bénin Jan 10, 2020 09-22-41 AM.jpeg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Aeroport_International_Cardinal_Bernardin_Gantin,_Cotonou,_B%C3%A9nin_Jan_10,_2020_09-22-41_AM.jpeg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-guide-obligatoire-640x480.webp" alt="Faut-il obligatoirement un guide au Bénin ?" loading="lazy"></td>
+      <td><strong>Faut-il obligatoirement un guide au Bénin ?</strong><br><span class="file">Fort Portugais Ouidah Benin.jpg</span></td>
+      <td>Rachad sanoussi</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Fort_Portugais_Ouidah_Benin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-itineraire-10-jours-premier-voyage-640x480.webp" alt="Premier voyage au Bénin : l’itinéraire de 10 jours" loading="lazy"></td>
+      <td><strong>Premier voyage au Bénin : l’itinéraire de 10 jours</strong><br><span class="file">Route des pêche Bénin Togbin.jpg</span></td>
+      <td>Fulgeda1</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Route_des_p%C3%AAche_B%C3%A9nin_Togbin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-vaccins-obligatoires-640x480.webp" alt="Quels vaccins sont obligatoires pour le Bénin ?" loading="lazy"></td>
+      <td><strong>Quels vaccins sont obligatoires pour le Bénin ?</strong><br><span class="file">Pharmacie la concorde à cocotomey au Bénin.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Pharmacie_la_concorde_%C3%A0_cocotomey_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-louer-une-voiture-640x480.webp" alt="Louer une voiture et conduire soi-même au Bénin ?" loading="lazy"></td>
+      <td><strong>Louer une voiture et conduire soi-même au Bénin ?</strong><br><span class="file">Bornes kilométriques, département du Borgou, Bénin 06.jpg</span></td>
+      <td>Saliousoft</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Bornes_kilom%C3%A9triques,_d%C3%A9partement_du_Borgou,_B%C3%A9nin_06.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-ganvie-meilleur-moment-et-prix-640x480.webp" alt="Ganvié : quand y aller et comment payer le juste prix" loading="lazy"></td>
+      <td><strong>Ganvié : quand y aller et comment payer le juste prix</strong><br><span class="file">Femme conduisant pirogue à Ganvié au Bénin.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Femme_conduisant_pirogue_%C3%A0_Ganvi%C3%A9_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-que-voir-a-ouidah-640x480.webp" alt="Que voir et que faire absolument à Ouidah ?" loading="lazy"></td>
+      <td><strong>Que voir et que faire absolument à Ouidah ?</strong><br><span class="file">Porte du non-retour au Benin.jpg</span></td>
+      <td>Borisghost</td>
+      <td><span class="lic">CC0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Porte_du_non-retour_au_Benin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-combien-de-jours-tour-du-benin-640x480.webp" alt="Combien de jours pour faire le tour du Bénin ?" loading="lazy"></td>
+      <td><strong>Combien de jours pour faire le tour du Bénin ?</strong><br><span class="file">Benin Natitingou.JPG</span></td>
+      <td>Baliola</td>
+      <td><span class="lic">CC BY-SA 3.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Benin_Natitingou.JPG" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-budget-par-jour-repas-logement-640x480.webp" alt="Budget par jour au Bénin : repas et logement" loading="lazy"></td>
+      <td><strong>Budget par jour au Bénin : repas et logement</strong><br><span class="file">Amiwô accompagné de poisson frit.jpg</span></td>
+      <td>Aimeabibis</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Amiw%C3%B4_accompagn%C3%A9_de_poisson_frit.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-pendjari-ouvert-et-securise-640x480.webp" alt="Le parc de la Pendjari est-il ouvert et sécurisé ?" loading="lazy"></td>
+      <td><strong>Le parc de la Pendjari est-il ouvert et sécurisé ?</strong><br><span class="file">Parc national de la Pendjari.JPG</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY-SA 3.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Parc_national_de_la_Pendjari.JPG" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-voyager-seule-femme-640x480.webp" alt="Voyager seule au Bénin quand on est une femme" loading="lazy"></td>
+      <td><strong>Voyager seule au Bénin quand on est une femme</strong><br><span class="file">Plage de Grand-Popo (2).jpg</span></td>
+      <td>Ji-Elle</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Plage_de_Grand-Popo_(2).jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-carte-sim-cotonou-640x480.webp" alt="Carte SIM au Bénin : l’acheter à l’arrivée à Cotonou" loading="lazy"></td>
+      <td><strong>Carte SIM au Bénin : l’acheter à l’arrivée à Cotonou</strong><br><span class="file">Siège Social de MTN Bénin.jpg</span></td>
+      <td>Charbel1719</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Si%C3%A8ge_Social_de_MTN_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-payer-especes-ou-carte-640x480.webp" alt="Payer au Bénin : espèces ou carte bancaire ?" loading="lazy"></td>
+      <td><strong>Payer au Bénin : espèces ou carte bancaire ?</strong><br><span class="file">BilletBCEAO.jpg</span></td>
+      <td>Zenman</td>
+      <td><span class="lic">CC BY-SA 3.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:BilletBCEAO.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-eviter-les-arnaques-640x480.webp" alt="Le meilleur conseil pour éviter les arnaques au Bénin" loading="lazy"></td>
+      <td><strong>Le meilleur conseil pour éviter les arnaques au Bénin</strong><br><span class="file">Vue panoramique marché Dantokpa au Bénin1.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Vue_panoramique_march%C3%A9_Dantokpa_au_B%C3%A9nin1.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-choisir-une-agence-locale-640x480.webp" alt="Comment choisir une bonne agence locale au Bénin ?" loading="lazy"></td>
+      <td><strong>Comment choisir une bonne agence locale au Bénin ?</strong><br><span class="file">Fort Portugais - Musée de Ouidah.jpg</span></td>
+      <td>Bencas1</td>
+      <td><span class="lic">CC0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Fort_Portugais_-_Mus%C3%A9e_de_Ouidah.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-se-deplacer-gozem-yango-zemidjan-bus-640x480.webp" alt="Gozem, Yango, zémidjan ou bus : se déplacer au Bénin" loading="lazy"></td>
+      <td><strong>Gozem, Yango, zémidjan ou bus : se déplacer au Bénin</strong><br><span class="file">Zémidjan Abomey Calavi.jpg</span></td>
+      <td>Oloudare king</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Z%C3%A9midjan_Abomey_Calavi.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-regles-de-politesse-et-traditions-640x480.webp" alt="Politesse et traditions à respecter au Bénin" loading="lazy"></td>
+      <td><strong>Politesse et traditions à respecter au Bénin</strong><br><span class="file">Gelede masquerade, Benin, Nigeria.jpg</span></td>
+      <td>Gogeafrica</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Gelede_masquerade,_Benin,_Nigeria.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-ou-dormir-hotels-maisons-hotes-ecolodges-640x480.webp" alt="Où dormir au Bénin : hôtels, maisons d’hôtes, écolodges" loading="lazy"></td>
+      <td><strong>Où dormir au Bénin : hôtels, maisons d’hôtes, écolodges</strong><br><span class="file">20251005 - Cotonou- Arbre du voyageur.jpg</span></td>
+      <td>Fabricio Cardenas</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:20251005_-_Cotonou-_Arbre_du_voyageur.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-que-mettre-dans-sa-valise-640x480.webp" alt="Que mettre dans sa valise pour le Bénin ?" loading="lazy"></td>
+      <td><strong>Que mettre dans sa valise pour le Bénin ?</strong><br><span class="file">La plage Fidjrossè à Cotonou au Bénin.jpg</span></td>
+      <td>MyLady333</td>
+      <td><span class="lic">CC0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:La_plage_Fidjross%C3%A8_%C3%A0_Cotonou_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-visiter-abomey-et-ses-palais-640x480.webp" alt="Visiter Abomey et ses palais royaux" loading="lazy"></td>
+      <td><strong>Visiter Abomey et ses palais royaux</strong><br><span class="file">Royal Palaces of Abomey-133470.jpg</span></td>
+      <td>Karalyn Monteil</td>
+      <td><span class="lic">CC BY-SA 3.0 igo</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Royal_Palaces_of_Abomey-133470.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-ou-se-baigner-640x480.webp" alt="Où se baigner au Bénin ? Pas forcément dans la mer" loading="lazy"></td>
+      <td><strong>Où se baigner au Bénin ? Pas forcément dans la mer</strong><br><span class="file">Piscine de la ferme écotouristique Jacqueville de Tori 07.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Piscine_de_la_ferme_%C3%A9cotouristique_Jacqueville_de_Tori_07.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-trois-plats-a-gouter-640x480.webp" alt="Cuisine béninoise : trois plats à goûter absolument" loading="lazy"></td>
+      <td><strong>Cuisine béninoise : trois plats à goûter absolument</strong><br><span class="file">Arts culinaire du Bénin - Les plats de la cuisine béninoise 16.jpg</span></td>
+      <td>Saliousoft</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Arts_culinaire_du_B%C3%A9nin_-_Les_plats_de_la_cuisine_b%C3%A9ninoise_16.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-cout-chauffeur-prive-une-semaine-640x480.webp" alt="Chauffeur privé au Bénin : combien pour une semaine ?" loading="lazy"></td>
+      <td><strong>Chauffeur privé au Bénin : combien pour une semaine ?</strong><br><span class="file">Route nationale inter Etat, axe Cotonou-Malanville.jpg</span></td>
+      <td>Saliousoft</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Route_nationale_inter_Etat,_axe_Cotonou-Malanville.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-faut-il-parler-francais-640x480.webp" alt="Faut-il parler français pour voyager au Bénin ?" loading="lazy"></td>
+      <td><strong>Faut-il parler français pour voyager au Bénin ?</strong><br><span class="file">Plaque de la Rue Delcasse à Porto-Novo au Bénin.jpg</span></td>
+      <td>Saliousoft</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Plaque_de_la_Rue_Delcasse_%C3%A0_Porto-Novo_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-circuit-culturel-vaudou-640x480.webp" alt="Organiser un circuit culturel autour du vaudou" loading="lazy"></td>
+      <td><strong>Organiser un circuit culturel autour du vaudou</strong><br><span class="file">Praticien vodun.jpg</span></td>
+      <td>Marinos2.0</td>
+      <td><span class="lic">CC0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Praticien_vodun.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-difference-nord-sud-640x480.webp" alt="Nord et sud du Bénin : quelles différences ?" loading="lazy"></td>
+      <td><strong>Nord et sud du Bénin : quelles différences ?</strong><br><span class="file">Pendjari.JPG</span></td>
+      <td>Martin Wegmann</td>
+      <td><span class="lic">CC BY-SA 3.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Pendjari.JPG" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-pourboires-combien-laisser-640x480.webp" alt="Pourboires au Bénin : faut-il en laisser, et combien ?" loading="lazy"></td>
+      <td><strong>Pourboires au Bénin : faut-il en laisser, et combien ?</strong><br><span class="file">Arts culinaire du Bénin - Les plats de la cuisine béninoise 05.jpg</span></td>
+      <td>Saliousoft</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Arts_culinaire_du_B%C3%A9nin_-_Les_plats_de_la_cuisine_b%C3%A9ninoise_05.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-visiter-grand-popo-bouche-du-roy-640x480.webp" alt="Comment visiter Grand-Popo et la Bouche du Roy ?" loading="lazy"></td>
+      <td><strong>Comment visiter Grand-Popo et la Bouche du Roy ?</strong><br><span class="file">Bouche du Roy vue de face.jpg</span></td>
+      <td>BILLA1994</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Bouche_du_Roy_vue_de_face.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-meilleur-souvenir-a-rapporter-640x480.webp" alt="Le meilleur souvenir à rapporter du Bénin" loading="lazy"></td>
+      <td><strong>Le meilleur souvenir à rapporter du Bénin</strong><br><span class="file">Tenture d&#x27;Abomey-Musée d&#x27;Angoulême.jpg</span></td>
+      <td>Ji-Elle</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Tenture_d%27Abomey-Mus%C3%A9e_d%27Angoul%C3%AAme.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-assurance-voyage-640x480.webp" alt="Faut-il une assurance voyage spécifique pour le Bénin ?" loading="lazy"></td>
+      <td><strong>Faut-il une assurance voyage spécifique pour le Bénin ?</strong><br><span class="file">Plaque indicative d&#x27;une pharmacie au Bénin 01.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Plaque_indicative_d%27une_pharmacie_au_B%C3%A9nin_01.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-voyager-avec-des-enfants-640x480.webp" alt="Voyager au Bénin avec des enfants en toute sérénité" loading="lazy"></td>
+      <td><strong>Voyager au Bénin avec des enfants en toute sérénité</strong><br><span class="file">Arbre centenaire dans le jardin des plantes et de la nature de Porto-Novo au Bénin.jpg</span></td>
+      <td>Padonou Dotou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Arbre_centenaire_dans_le_jardin_des_plantes_et_de_la_nature_de_Porto-Novo_au_B%C3%A9nin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-combiner-benin-et-togo-640x480.webp" alt="Comment combiner un voyage au Bénin et au Togo ?" loading="lazy"></td>
+      <td><strong>Comment combiner un voyage au Bénin et au Togo ?</strong><br><span class="file">The border crossing into Togo from Benin (5488548755).jpg</span></td>
+      <td>YoTuT from United States</td>
+      <td><span class="lic">CC BY 2.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:The_border_crossing_into_Togo_from_Benin_(5488548755).jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-cotonou-en-48-heures-640x480.webp" alt="Le meilleur de Cotonou en 48 heures" loading="lazy"></td>
+      <td><strong>Le meilleur de Cotonou en 48 heures</strong><br><span class="file">Lever de soleil sur l&#x27;Esplanade de l&#x27;amazone à Cotonou.jpg</span></td>
+      <td>Fawaz.tairou</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Lever_de_soleil_sur_l%27Esplanade_de_l%27amazone_%C3%A0_Cotonou.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-ouidah-en-une-journee-et-une-nuit-640x480.webp" alt="Ouidah en une journée et une nuit" loading="lazy"></td>
+      <td><strong>Ouidah en une journée et une nuit</strong><br><span class="file">Temple des Pythons de Ouidah 02.jpg</span></td>
+      <td>Gildaskiki</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Temple_des_Pythons_de_Ouidah_02.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-grand-popo-possotome-en-une-journee-640x480.webp" alt="Grand-Popo et Possotomè en une journée" loading="lazy"></td>
+      <td><strong>Grand-Popo et Possotomè en une journée</strong><br><span class="file">Lac aheme à Guezin.jpg</span></td>
+      <td>Rachad sanoussi</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Lac_aheme_%C3%A0_Guezin.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-le-benin-avec-des-enfants-640x480.webp" alt="Le meilleur du Bénin avec des enfants" loading="lazy"></td>
+      <td><strong>Le meilleur du Bénin avec des enfants</strong><br><span class="file">Elephants Pendjari.jpg</span></td>
+      <td>Marc Auer</td>
+      <td><span class="lic">CC BY 2.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Elephants_Pendjari.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
+      <td class="thumb"><img src="/assets/img/cv-rubrique-640x480.webp" alt="Le Bénin en questions" loading="lazy"></td>
+      <td><strong>Le Bénin en questions</strong><br><span class="file">Pirogue à voile ou pirogue à balancier de type béninois sur le fleuve de Ganvié 05.jpg</span></td>
+      <td>Adoscam</td>
+      <td><span class="lic">CC BY-SA 4.0</span></td>
+      <td><a href="https://commons.wikimedia.org/wiki/File:Pirogue_%C3%A0_voile_ou_pirogue_%C3%A0_balancier_de_type_b%C3%A9ninois_sur_le_fleuve_de_Ganvi%C3%A9_05.jpg" target="_blank" rel="noopener noreferrer">Commons</a></td>
+    </tr>
+    <tr>
       <td class="thumb"><img src="/assets/img/guide-tata-somba-640x480.webp" alt="Une tata somba et ses tourelles, dans l’Atacora" loading="lazy"></td>
       <td><strong>Une tata somba et ses tourelles, dans l’Atacora</strong><br><span class="file">File:Tata somba otamari.jpg</span></td>
       <td>Justin ABADJAYE</td>
