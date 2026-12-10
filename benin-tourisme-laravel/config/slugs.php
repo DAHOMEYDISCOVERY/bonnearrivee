@@ -42,6 +42,7 @@ return [
         'a-propos' => ['about', 'acerca-de', 'sobre'],
         'activites' => ['activities', 'actividades', 'atividades'],
         'actualites' => ['news', 'noticias', 'noticias'],
+        'conseils-voyage' => ['travel-tips', 'consejos-de-viaje', 'dicas-de-viagem'],
         'agenda' => ['calendar', 'agenda', 'agenda'],
         'ambassades-au-benin' => ['embassies-in-benin', 'embajadas-en-benin', 'embaixadas-no-benin'],
         'argent-et-paiements' => ['money-and-payments', 'dinero-y-pagos', 'dinheiro-e-pagamentos'],

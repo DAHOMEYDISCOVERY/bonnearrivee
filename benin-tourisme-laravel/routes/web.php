@@ -217,6 +217,28 @@ foreach ([
 }
 
 /*
+ * Rubrique « Le Bénin en questions » : sommaire et articles de conseil
+ * (contenu : resources/data/conseils.php ; vues : resources/views/pages/conseils).
+ */
+Route::view('/conseils-voyage', 'pages.conseils.index', [
+    'title' => 'Conseils de voyage au Bénin : vos questions, nos réponses',
+    'description' => 'Sécurité, budget, visa, vaccins, guide, transports, où dormir, que voir : 39 réponses franches aux questions des voyageurs avant de partir au Bénin.',
+    'activeMenu' => null,
+    'headProfile' => 'standard',
+    'customContent' => null,
+])->name('conseils.index');
+foreach ((require resource_path('data/conseils.php'))['articles'] as $__slug => $__art) {
+    Route::view('/conseils-voyage/'.$__slug, 'pages.conseils.article', [
+        'title' => $__art['seo'],
+        'description' => $__art['description'],
+        'activeMenu' => null,
+        'headProfile' => 'standard',
+        'customContent' => null,
+        'article' => $__slug,
+    ])->name('conseils.'.$__slug);
+}
+
+/*
  * Régie publicitaire : offre, emplacements, tarifs (App\Support\Regie, prix
  * modifiables dans l'admin) et demande de réservation. Lien dans le pied de page.
  */

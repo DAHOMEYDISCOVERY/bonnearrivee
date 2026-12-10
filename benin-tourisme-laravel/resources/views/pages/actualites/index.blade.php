@@ -69,6 +69,8 @@
             
                                         
                                         <div class="page-section"><section class="section padd-top-md padd-bottom-none marg-top-none marg-bottom-none"><article class="section-layout-wrapper grid-container grid-default"><div class="grid_1col_tpl_01 grid-x align-middle grid-padding-x grid-padding-y"><div class="cell"><div class="woody-component woody-component-custom-text tpl_01 benin-chapo no-sessions"><div class="woody-component-text"><p>Grands rendez-vous du calendrier, chantiers patrimoniaux, ouvertures de musées, campagnes de promotion : ce que fait Bonne Arrivée.</p></div></div></div></div></article></section></div>@endverbatim
+{{-- Articles de la rédaction (rubrique « Le Bénin en questions ») --}}
+<x-conseils.a-la-une />
 {{-- BEGIN aggregator top --}}
 <x-aggregator.dahomey-articles-block
     pretitle="À la une du Dahomey Mag"

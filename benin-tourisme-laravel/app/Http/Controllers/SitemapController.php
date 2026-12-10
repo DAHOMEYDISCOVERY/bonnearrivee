@@ -60,6 +60,11 @@ final class SitemapController extends Controller
         ] as $extra) {
             $paths[] = $extra;
         }
+        // Rubrique « Le Bénin en questions ».
+        $paths[] = '/conseils-voyage';
+        foreach (array_keys((require resource_path('data/conseils.php'))['articles']) as $slug) {
+            $paths[] = '/conseils-voyage/'.$slug;
+        }
 
         // Une <url> par langue (fr, en, es, pt), chacune listant toutes ses
         // versions (xhtml:link hreflang) : format multilingue recommandé par Google.
@@ -106,6 +111,10 @@ final class SitemapController extends Controller
             $candidats[] = $vues.'/benin-en-fete/event.blade.php';
             $candidats[] = $vues.'/benin-en-fete/designs/'.basename($rel).'.blade.php';
             $candidats[] = resource_path('data/benin-events.php');
+        }
+        if (str_starts_with($path, '/conseils-voyage')) {
+            $candidats[] = resource_path('data/conseils.php');
+            $candidats[] = $vues.'/conseils';
         }
         if ($path === '/ambassades-au-benin') {
             $candidats[] = $vues.'/ambassades.blade.php';
