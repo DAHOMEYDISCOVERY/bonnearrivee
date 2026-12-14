@@ -203,7 +203,7 @@ return [
         // Entrée toujours présente dans le menu (ajoutée après celles de l'admin).
         'pinned' => [
             [
-                'label' => 'Informez-vous',
+                'label' => 'Sortez',
                 'url' => '/actualites',
                 'post_id' => '9200',
                 'blocks' => [
