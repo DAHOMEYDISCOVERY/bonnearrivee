@@ -111,7 +111,7 @@
 @endforeach
             </ul>
 @if (! empty($__credit['label']))
-            <p class="footer-bas-credit">Éditeur : <strong>Tip Top Média</strong> · {{ $__credit['prefix'] ?? 'Site web réalisé par' }} @if (! empty($__credit['url']))<a href="{{ $__credit['url'] }}" target="_blank" rel="noopener">{{ $__credit['label'] }}</a>@else<strong>{{ $__credit['label'] }}</strong>@endif</p>
+            <p class="footer-bas-credit"><span class="footer-bas-credit__part">Éditeur : <strong>Tip Top Média</strong></span><span class="footer-bas-credit__sep" aria-hidden="true"> · </span><span class="footer-bas-credit__part">{{ $__credit['prefix'] ?? 'Site web réalisé par' }} @if (! empty($__credit['url']))<a href="{{ $__credit['url'] }}" target="_blank" rel="noopener">{{ $__credit['label'] }}</a>@else<strong>{{ $__credit['label'] }}</strong>@endif</span></p>
 @endif
         </nav>
     </div>

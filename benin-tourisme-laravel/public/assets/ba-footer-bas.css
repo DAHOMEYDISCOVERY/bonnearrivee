@@ -20,3 +20,28 @@
 @media (max-width: 899px) {
     .site-footer .footer-bas-in { flex-direction: column; padding-bottom: 5.5rem; } /* place pour les boutons flottants */
 }
+
+/* Pied de page, mobile : plus compact (il dépassait 1 300 px de haut sur un téléphone).
+   Marges resserrées, les sept liens en deux colonnes de boutons, carte plus basse. */
+@media (max-width:767.98px){
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .brand-block{padding:1.4rem 1rem 1.2rem!important}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .brand-block .brand-wrapper{padding-bottom:.6rem!important}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .brand-block .brand-logo img{height:56px!important;width:auto!important}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .brand-block .social-networks,html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .brand-block .ba-source-preferee{margin-top:.6rem!important}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .infos-block{padding:1.6rem 1.25rem .4rem!important}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .infos-block p{margin-bottom:.55rem!important}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .buttons-block{display:grid!important;grid-template-columns:1fr 1fr;gap:.5rem;padding:1rem 1rem 1.6rem!important}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .buttons-block .button{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-width:0!important;min-height:2.75rem;margin:0!important;padding:.55rem .7rem!important;font-size:.8rem!important;line-height:1.2!important;text-align:center;white-space:normal!important}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .buttons-block .button .button-arrow{display:none!important}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .buttons-block .button:last-child:nth-child(odd){grid-column:1/-1}
+  /* Carte du monde : bande plus basse, la carte entière reste visible avec le repère BÉNIN. */
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .map-block{padding:.4rem 1rem!important;min-height:0!important}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .map-block .world-map-footer{width:100%!important;height:200px!important;max-height:200px!important;object-fit:contain!important}
+  /* Bas de page : textes centrés et lisibles, marges égales en haut et en bas. */
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .footer-bas .footer-bas-in{padding:1.1rem 1.25rem calc(1.1rem + env(safe-area-inset-bottom,0px))!important;gap:.45rem!important;min-height:0!important;text-align:center}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .footer-bas .footer-bas-credit{font-size:.8rem!important;line-height:1.55!important;text-align:center;text-wrap:balance;max-width:22rem;margin:0 auto!important}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .footer-bas .footer-bas-liens a{font-size:.84rem!important}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .footer-bas .footer-bas-credit__part{display:block}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .footer-bas .footer-bas-credit__sep{display:none}
+  html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .footer-bas .footer-bas-credit a{font-size:inherit!important}
+}

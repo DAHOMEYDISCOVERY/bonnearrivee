@@ -36,6 +36,9 @@
     @param bool        captionHidden  la légende n'apparaît qu'au survol
     @param bool        nosnippet    exclut la légende des extraits des moteurs
     @param bool        instagram    légende du mur social : icône Instagram, crédit seul
+    @param string|null mobile       jeu d'images verticales servi sur mobile (<picture>), sans zoom
+    @param string|null sizes        attribut sizes, quand le défaut ne convient pas (héros de l'accueil :
+                                    sur mobile, la photo paysage remplit un cadre vertical)
 --}}
 @props([
     'src',
@@ -53,12 +56,15 @@
     'captionHidden' => false,
     'nosnippet' => false,
     'instagram' => false,
+    'sizes' => null,
+    'mobile' => null,
 ])
 <figure itemscope itemtype="http://schema.org/ImageObject" @if ($ariaHidden) aria-hidden="true" @endif class="{{ $classes }}" @if ($focusable) tabindex="0" @endif>
-@if ($loading === 'lazy')<img class="imageObject-img img-responsive a42-ac-replace-img" src="{{ $src }}" @if ($srcset) srcset="{{ $srcset }}" sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 33vw" @endif alt="{{ $alt }}" loading="lazy" decoding="async" itemprop="thumbnail">@endif
+@if ($loading === 'lazy')@if ($mobile)<picture style="display:contents"><source media="(max-width: 767.98px)" srcset="{{ $mobile }}" sizes="100vw">@endif<img class="imageObject-img img-responsive a42-ac-replace-img" src="{{ $src }}" @if ($srcset) srcset="{{ $srcset }}" sizes="{{ $sizes ?? '(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 33vw' }}" @endif alt="{{ $alt }}" loading="lazy" decoding="async" itemprop="thumbnail">@if ($mobile)</picture>@endif
+@endif
 @if ($loading === 'native')<img class="imageObject-img img-responsive" src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async" itemprop="thumbnail">@endif
-@if ($loading === 'eager')@php $__hv = \App\Support\HeroImage::variantes((string) $src); $__hsrc = ($__hv && $__hv['srcset']) ? $__hv['src'] : $src; $__hset = ($__hv && $__hv['srcset']) ? $__hv['srcset'] : $srcset; @endphp
-@if ($__hv && $__hv['mobile'])<picture style="display:contents"><source media="(max-width: 767.98px)" srcset="{{ $__hv['mobile'] }}">@endif<img class="imageObject-img img-responsive a42-ac-replace-img" src="{{ $__hsrc }}" alt="{{ $alt }}" @if ($__hset) srcset="{{ $__hset }}" sizes="100vw" @endif @if ($__hv) data-ba-hero="1" @if ($__hv['mobile']) data-ba-hero-mobile="{{ $__hv['mobile'] }}" @endif @endif fetchpriority="high" decoding="async" itemprop="thumbnail">@if ($__hv && $__hv['mobile'])</picture>@endif
+@if ($loading === 'eager')@php $__hv = \App\Support\HeroImage::variantes((string) $src); $__hsrc = ($__hv && $__hv['srcset']) ? $__hv['src'] : $src; $__hset = ($__hv && $__hv['srcset']) ? $__hv['srcset'] : $srcset; $__hm = $mobile ?? ($__hv['mobile'] ?? null); @endphp
+@if ($__hm)<picture style="display:contents"><source media="(max-width: 767.98px)" srcset="{{ $__hm }}" sizes="100vw">@endif<img class="imageObject-img img-responsive a42-ac-replace-img" src="{{ $__hsrc }}" alt="{{ $alt }}" @if ($__hset) srcset="{{ $__hset }}" sizes="{{ $sizes ?? '100vw' }}" @endif @if ($__hv) data-ba-hero="1" @if ($__hv['mobile'] && ! $mobile) data-ba-hero-mobile="{{ $__hv['mobile'] }}" @endif @endif fetchpriority="high" decoding="async" itemprop="thumbnail">@if ($__hm)</picture>@endif
 @endif
 @if ($published)<meta itemprop="datePublished" content="{{ $published }}">@endif
 @if ($description !== null && trim((string) $description) !== trim((string) $caption) && trim((string) $description) !== trim((string) $alt))<p class="hide imageObject-description spanned" itemprop="description" aria-hidden="true" data-nosnippet>{{ $description }}</p>@endif

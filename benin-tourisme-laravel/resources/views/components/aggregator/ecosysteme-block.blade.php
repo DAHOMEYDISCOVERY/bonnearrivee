@@ -121,7 +121,31 @@
 .ba-eco__bulle i{flex:0 0 auto;width:.5rem;height:.5rem;border-radius:50%;background:#e8112d}
 .ba-eco__bulle::after{content:"";position:absolute;right:-6px;top:50%;width:.75rem;height:.75rem;background:#fff;transform:translateY(-50%) rotate(45deg);box-shadow:1px -1px 0 rgba(16,40,28,.08)}
 .ba-eco.is-bulle .ba-eco__bulle{opacity:1;visibility:visible;transform:translate(0,-50%)}
-@media (prefers-reduced-motion:reduce){.ba-eco__nav li{animation:none}.ba-eco__btn,.ba-eco__nav a,.ba-eco__bulle{transition:none}}
+/* Mobile : bouton plus discret, remonté au-dessus de la pagination du diaporama, qui s'efface pendant la lecture (défilement vers
+   le bas) et revient dès que l'on remonte ou en bas de page. La bulle d'invite ne s'y montre
+   qu'une fois par visite, plus petite, pour ne jamais rester sur le texte. */
+.ba-eco{transition:opacity .3s,translate .35s cubic-bezier(.2,.7,.3,1)}
+@media (max-width:767px){
+  /* Sur l'accueil, en haut de page (classe ba-flot-haut), les deux boutons passent au-dessus des
+     vignettes du diaporama (« La vie s'émerveille au Bénin »…) ; ailleurs, ils restent près du coin. */
+  .ba-eco{right:.875rem;bottom:calc(.875rem + env(safe-area-inset-bottom,0px));gap:.6rem}
+  .ba-consent-btn{bottom:calc(.875rem + env(safe-area-inset-bottom,0px))!important;left:.875rem!important}
+  html.ba-flot-haut .ba-eco{bottom:calc(6.5rem + env(safe-area-inset-bottom,0px))}
+  html.ba-flot-haut .ba-consent-btn{bottom:calc(6.5rem + env(safe-area-inset-bottom,0px))!important}
+  .ba-eco__btn{width:3rem;height:3rem;box-shadow:0 10px 22px -10px rgba(0,132,77,.7)}
+  .ba-eco__btn::before{inset:-3px}
+  .ba-eco__ic{width:1.3rem;height:1.3rem}
+  .ba-eco__bulle{right:calc(100% + 11px);max-width:calc(100vw - 5.5rem);padding:.4rem .7rem .4rem .55rem;font-size:.78rem;border-radius:10px}
+  .ba-eco__bulle img{width:1.25rem;height:1.25rem}
+  .ba-eco__nav a{width:min(calc(100vw - 1.75rem),320px);padding:.7rem .9rem}
+  .ba-eco.is-cache:not(.is-ouvert){opacity:0;translate:0 calc(100% + 1.5rem);pointer-events:none}
+  /* Le bouton des cookies suit le même mouvement, et le bas de page garde une marge pour que
+     les deux boutons ne couvrent jamais les derniers textes ou liens. */
+  .ba-consent-btn{transition:opacity .3s,translate .35s cubic-bezier(.2,.7,.3,1),bottom .3s ease!important}
+  .ba-eco{transition:opacity .3s,translate .35s cubic-bezier(.2,.7,.3,1),bottom .3s ease}
+  .ba-consent-btn.is-cache{opacity:0!important;translate:0 calc(100% + 1.5rem);pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){.ba-eco__nav li{animation:none}.ba-eco,.ba-eco__btn,.ba-eco__nav a,.ba-eco__bulle{transition:none}}
 @media print{.ba-eco{display:none}}
 </style>
 
@@ -156,8 +180,20 @@
         msgs.push({ t: (el.dataset.tDecouvrez || 'Découvrez') + ' ' + nom, img: im ? im.getAttribute('src') : '' });
     });
     var n = 0, minuteur = null;
+    var mobile = window.matchMedia('(max-width: 767px)');
+    function dejaVue() { try { return sessionStorage.getItem('baEcoBulle') === '1'; } catch (e) { return false; } }
     function suivant() {
         if (el.classList.contains('is-ouvert') || document.hidden) { minuteur = setTimeout(suivant, 3000); return; }
+        /* Sur mobile : une seule bulle par visite, jamais pendant que le bouton est masqué. */
+        if (mobile.matches) {
+            if (dejaVue()) return;
+            if (el.classList.contains('is-cache')) { minuteur = setTimeout(suivant, 3000); return; }
+            try { sessionStorage.setItem('baEcoBulle', '1'); } catch (e) {}
+            bTxt.textContent = msgs[0].t; bImg.hidden = true; bPoint.style.display = '';
+            el.classList.add('is-bulle');
+            minuteur = setTimeout(function () { el.classList.remove('is-bulle'); }, 4000);
+            return;
+        }
         var m = msgs[n++ % msgs.length];
         bTxt.textContent = m.t;
         if (m.img) { bImg.src = m.img; bImg.hidden = false; bPoint.style.display = 'none'; } else { bImg.hidden = true; bPoint.style.display = ''; }
@@ -165,6 +201,32 @@
         minuteur = setTimeout(function () { el.classList.remove('is-bulle'); minuteur = setTimeout(suivant, 3000); }, 4500);
     }
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) minuteur = setTimeout(suivant, 3000);
+
+    /* Mobile : le bouton s'efface quand on descend dans la lecture et revient quand on remonte,
+       près du haut de page ou en arrivant au pied de page. */
+    var dernierY = window.scrollY;
+    function masquage() {
+        var y = window.scrollY, fin = y + window.innerHeight >= document.documentElement.scrollHeight - 320;
+        var cookies = document.querySelector('.ba-consent-btn');
+        function cacher(oui) { el.classList.toggle('is-cache', oui); if (cookies) cookies.classList.toggle('is-cache', oui); }
+        if (!mobile.matches || el.classList.contains('is-ouvert') || y < 160 || fin) { cacher(false); }
+        else if (y > dernierY + 8) { cacher(true); el.classList.remove('is-bulle'); }
+        else if (y < dernierY - 8) { cacher(false); }
+        if (Math.abs(y - dernierY) > 8 || y < 160) dernierY = y;
+    }
+    window.addEventListener('scroll', masquage, { passive: true });
+
+    /* Accueil : en haut de page, les vignettes du diaporama occupent le bas de l'écran ; les deux
+       boutons se placent alors au-dessus, à une hauteur fixe. Dès qu'on fait défiler, ils
+       reprennent leur place. Deux positions seulement : pas de mouvement pendant le diaporama. */
+    var accueil = !!document.querySelector('.home-slider .swiper-pagination');
+    function flottants() {
+        var haut = accueil && mobile.matches && window.scrollY < 60;
+        document.documentElement.classList.toggle('ba-flot-haut', haut);
+    }
+    window.addEventListener('scroll', flottants, { passive: true });
+    window.addEventListener('resize', flottants, { passive: true });
+    flottants();
 
     var img = document.querySelector('.site-footer .world-map-footer') || document.querySelector('.world-map-footer');
     var fallback = document.querySelector('.site-footer .map-block') || document.querySelector('footer.site-footer') || document.querySelector('footer');
