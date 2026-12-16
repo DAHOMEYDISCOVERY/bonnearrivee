@@ -121,9 +121,9 @@
 .ba-eco__bulle i{flex:0 0 auto;width:.5rem;height:.5rem;border-radius:50%;background:#e8112d}
 .ba-eco__bulle::after{content:"";position:absolute;right:-6px;top:50%;width:.75rem;height:.75rem;background:#fff;transform:translateY(-50%) rotate(45deg);box-shadow:1px -1px 0 rgba(16,40,28,.08)}
 .ba-eco.is-bulle .ba-eco__bulle{opacity:1;visibility:visible;transform:translate(0,-50%)}
-/* Mobile : bouton plus discret, remonté au-dessus de la pagination du diaporama, qui s'efface pendant la lecture (défilement vers
-   le bas) et revient dès que l'on remonte ou en bas de page. La bulle d'invite ne s'y montre
-   qu'une fois par visite, plus petite, pour ne jamais rester sur le texte. */
+/* Mobile : bouton plus discret, toujours visible, remonté au-dessus des vignettes du diaporama
+   en haut de l'accueil. La bulle d'invite y tourne comme
+   sur ordinateur, en format plus petit. */
 .ba-eco{transition:opacity .3s,translate .35s cubic-bezier(.2,.7,.3,1)}
 @media (max-width:767px){
   /* Sur l'accueil, en haut de page (classe ba-flot-haut), les deux boutons passent au-dessus des
@@ -138,7 +138,6 @@
   .ba-eco__bulle{right:calc(100% + 11px);max-width:calc(100vw - 5.5rem);padding:.4rem .7rem .4rem .55rem;font-size:.78rem;border-radius:10px}
   .ba-eco__bulle img{width:1.25rem;height:1.25rem}
   .ba-eco__nav a{width:min(calc(100vw - 1.75rem),320px);padding:.7rem .9rem}
-  .ba-eco.is-cache:not(.is-ouvert){opacity:0;translate:0 calc(100% + 1.5rem);pointer-events:none}
   /* Le bouton des cookies suit le même mouvement, et le bas de page garde une marge pour que
      les deux boutons ne couvrent jamais les derniers textes ou liens. */
   .ba-consent-btn{transition:opacity .3s,translate .35s cubic-bezier(.2,.7,.3,1),bottom .3s ease!important}
@@ -181,19 +180,8 @@
     });
     var n = 0, minuteur = null;
     var mobile = window.matchMedia('(max-width: 767px)');
-    function dejaVue() { try { return sessionStorage.getItem('baEcoBulle') === '1'; } catch (e) { return false; } }
     function suivant() {
         if (el.classList.contains('is-ouvert') || document.hidden) { minuteur = setTimeout(suivant, 3000); return; }
-        /* Sur mobile : une seule bulle par visite, jamais pendant que le bouton est masqué. */
-        if (mobile.matches) {
-            if (dejaVue()) return;
-            if (el.classList.contains('is-cache')) { minuteur = setTimeout(suivant, 3000); return; }
-            try { sessionStorage.setItem('baEcoBulle', '1'); } catch (e) {}
-            bTxt.textContent = msgs[0].t; bImg.hidden = true; bPoint.style.display = '';
-            el.classList.add('is-bulle');
-            minuteur = setTimeout(function () { el.classList.remove('is-bulle'); }, 4000);
-            return;
-        }
         var m = msgs[n++ % msgs.length];
         bTxt.textContent = m.t;
         if (m.img) { bImg.src = m.img; bImg.hidden = false; bPoint.style.display = 'none'; } else { bImg.hidden = true; bPoint.style.display = ''; }
@@ -208,7 +196,8 @@
     function masquage() {
         var y = window.scrollY, fin = y + window.innerHeight >= document.documentElement.scrollHeight - 320;
         var cookies = document.querySelector('.ba-consent-btn');
-        function cacher(oui) { el.classList.toggle('is-cache', oui); if (cookies) cookies.classList.toggle('is-cache', oui); }
+        /* Le bouton de l'écosystème reste toujours visible ; seul le bouton des cookies s'efface pendant la lecture. */
+        function cacher(oui) { if (cookies) cookies.classList.toggle('is-cache', oui); }
         if (!mobile.matches || el.classList.contains('is-ouvert') || y < 160 || fin) { cacher(false); }
         else if (y > dernierY + 8) { cacher(true); el.classList.remove('is-bulle'); }
         else if (y < dernierY - 8) { cacher(false); }
