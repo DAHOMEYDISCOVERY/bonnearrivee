@@ -134,10 +134,10 @@
     })();
     </script>
     {{-- Textes justifiés sur tout le site, mobile compris. Chaque bloc de texte de plusieurs lignes
-         passe en justifié, y compris ceux que des styles plus anciens forçaient à gauche. Pour éviter
-         les blancs entre les mots : césure française (ba-cesure.js), puis, si un écart reste trop
-         grand, répartition du blanc entre les lettres aussi. Un texte centré garde sa dernière ligne
-         centrée ; titres, boutons, menus, textes en gras ou en capitales et lignes uniques ne changent pas. --}}
+         passe en justifié, y compris ceux que des styles plus anciens forçaient à gauche. Pour limiter
+         les blancs entre les mots, la césure française (ba-cesure.js) ajoute des points de coupure
+         quand des espaces se creusent. Un texte centré garde sa dernière ligne centrée ; titres,
+         boutons, menus, textes en gras ou en capitales, coordonnées et lignes uniques ne changent pas. --}}
     <script>
     (function () {
         var EXCLU = 'h1,h2,h3,h4,h5,h6,button,.button,[class*="btn"],nav,.site-header,label,td,th,pre,code,'
@@ -231,12 +231,9 @@
                         if (cesure === 0) chargerCesure();
                         if (cesure !== 3) continue;
                     }
+                    /* Mots trop écartés : la césure française ajoute des points de coupure. On ne
+                       répartit jamais le blanc entre les lettres (lettres espacées, très visibles). */
                     if (cesure === 2 && !b.hasAttribute('data-ba-cesure')) couper(b);
-                    if (tropEspace(b, fs)) {
-                        /* Les mots restent trop écartés même avec la césure : le blanc est réparti
-                           aussi entre les lettres (Chrome, Edge, Firefox). Le texte reste justifié. */
-                        b.style.setProperty('text-justify', 'inter-character');
-                    }
                 }
                 b.setAttribute('data-ba-just', '1');
                 faits.add(n);
