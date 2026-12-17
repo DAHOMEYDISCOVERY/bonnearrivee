@@ -133,5 +133,150 @@
         if (document.readyState === 'complete') scan(); else window.addEventListener('load', scan);
     })();
     </script>
+    {{-- Textes justifiés sur tout le site. Chaque bloc de texte de plusieurs lignes passe en
+         justifié, avec césure, y compris ceux que des styles plus anciens forçaient à gauche.
+         Un texte centré garde sa dernière ligne centrée ; les titres, boutons, menus, textes en gras
+         ou en capitales et les lignes uniques ne changent pas. --}}
+    <script>
+    (function () {
+        var EXCLU = 'h1,h2,h3,h4,h5,h6,button,.button,[class*="btn"],nav,.site-header,label,td,th,pre,code,'
+            + 'input,select,textarea,svg,figure figcaption.credit,.swiper-pagination,[contenteditable],[data-ba-just="non"]';
+        var EN_LIGNE = { inline: 1, contents: 1, 'inline-block': 0 };
+        function bloc(el) {
+            while (el && el !== document.body) {
+                var d = getComputedStyle(el).display;
+                if (!EN_LIGNE[d]) return el;
+                el = el.parentElement;
+            }
+            return null;
+        }
+        var faits = new WeakSet(); /* textes déjà réglés pour de bon : on ne les remesure plus */
+        var MAX_ESPACE = 0.5;   /* en em, entre deux mots : environ deux espaces normales au plus */
+        var MAX_LETTRE = 0.05;  /* en em, ajout toléré entre deux lettres (répartition fine) */
+        var ctx = document.createElement('canvas').getContext('2d');
+        function espaceNormale(cs) {
+            ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+            return ctx.measureText(' ').width;
+        }
+        /* Mesure chaque espace du bloc une fois justifié (hors dernière ligne, qui ne s'étire pas). */
+        function tropEspace(b, fs, limite) {
+            var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), n, r = document.createRange();
+            var lim = limite || fs * MAX_ESPACE, bas = b.getBoundingClientRect().bottom - fs * 1.1;
+            while ((n = w.nextNode())) {
+                var v = n.nodeValue, i = -1;
+                while ((i = v.indexOf(' ', i + 1)) !== -1) {
+                    r.setStart(n, i); r.setEnd(n, i + 1);
+                    var q = r.getBoundingClientRect();
+                    if (q.width > lim && q.bottom < bas) return true;
+                }
+            }
+            return false;
+        }
+        /* Césure française chargée seulement si un paragraphe en a besoin (navigateurs sans
+           césure automatique en français). */
+        var cesure = 0; /* 0 : pas chargée, 1 : en cours, 2 : prête */
+        function chargerCesure() {
+            if (cesure) return;
+            cesure = 1;
+            var sc = document.createElement('script');
+            sc.src = '/assets/ba-cesure.js?v={{ @filemtime(public_path('assets/ba-cesure.js')) }}';
+            sc.async = true;
+            sc.onload = function () { cesure = 2; plusTard(0); };
+            sc.onerror = function () { cesure = 3; plusTard(0); };
+            document.head.appendChild(sc);
+        }
+        function couper(b) {
+            var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), n, l = [];
+            while ((n = w.nextNode())) if (!n.parentElement.closest('code,pre,kbd,script,style')) l.push(n);
+            l.forEach(function (t) { var v = window.baCesure(t.nodeValue); if (v !== t.nodeValue) t.nodeValue = v; });
+            b.setAttribute('data-ba-cesure', '1');
+        }
+        function annuler(b) {
+            ['text-align', 'hyphens', '-webkit-hyphens', 'text-align-last', 'text-wrap', 'text-justify'].forEach(function (p) { b.style.removeProperty(p); });
+        }
+        function justifier() {
+            var vus = new Set();
+            var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+                acceptNode: function (n) { return /\S\S/.test(n.nodeValue) ? 1 : 3; }
+            });
+            var n;
+            while ((n = w.nextNode())) {
+                if (faits.has(n)) continue;
+                var b = bloc(n.parentElement);
+                if (!b || b.hasAttribute('data-ba-just')) { faits.add(n); continue; }
+                if (vus.has(b)) continue;
+                vus.add(b);
+                if (b.textContent.replace(/\s+/g, ' ').trim().length < 40) { faits.add(n); continue; }
+                if (b.closest(EXCLU) || b.closest('script,style,noscript')) { faits.add(n); continue; }
+                var cs = getComputedStyle(b);
+                var al = cs.textAlign;
+                if (al === 'right' || al === 'end' || al === 'justify') { if (al === 'justify') b.setAttribute('data-ba-just', '1'); faits.add(n); continue; }
+                if (/^(pre|nowrap)/.test(cs.whiteSpace) || cs.textTransform === 'uppercase' || parseInt(cs.fontWeight, 10) >= 600) { faits.add(n); continue; }
+                var r = b.getBoundingClientRect();
+                if (r.width < 160) continue;
+                var lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+                if (r.height < lh * 1.6) continue;
+                b.style.setProperty('text-align', 'justify', 'important');
+                b.style.setProperty('hyphens', 'auto');
+                b.style.setProperty('-webkit-hyphens', 'auto');
+                /* « text-wrap: pretty » raccourcit des lignes pour équilibrer le paragraphe :
+                   en justifié, cela creuserait les espaces. */
+                b.style.setProperty('text-wrap', 'wrap', 'important');
+                if (al === 'center') b.style.setProperty('text-align-last', 'center', 'important');
+                var fs = parseFloat(cs.fontSize);
+                if (tropEspace(b, fs)) {
+                    if (cesure < 2) {
+                        /* On attend la césure : le bloc garde son alignement d'origine d'ici là. */
+                        annuler(b);
+                        if (cesure === 0) chargerCesure();
+                        if (cesure !== 3) continue;
+                    }
+                    if (cesure === 2 && !b.hasAttribute('data-ba-cesure')) couper(b);
+                    if (tropEspace(b, fs)) {
+                        /* Dernier essai : répartir le blanc aussi entre les lettres, à condition que
+                           l'ajout reste imperceptible (navigateurs qui le permettent). */
+                        b.style.setProperty('text-justify', 'inter-character');
+                        if (b.style.textJustify) {
+                            var sp = espaceNormale(cs);
+                            if (!tropEspace(b, fs, sp + fs * MAX_LETTRE)) { b.setAttribute('data-ba-just', '1'); faits.add(n); continue; }
+                        }
+                    }
+                    if (tropEspace(b, fs, b.style.textJustify ? espaceNormale(cs) + fs * MAX_LETTRE : 0)) {
+                        annuler(b);
+                        b.setAttribute('data-ba-just', 'ecart');
+                        faits.add(n);
+                        continue;
+                    }
+                }
+                b.setAttribute('data-ba-just', '1');
+                faits.add(n);
+            }
+        }
+        function reinitialiser() {
+            document.querySelectorAll('[data-ba-just="1"],[data-ba-just="ecart"]').forEach(function (b) {
+                if (b.style.textAlign || b.getAttribute('data-ba-just') === 'ecart') { annuler(b); b.removeAttribute('data-ba-just'); }
+            });
+            faits = new WeakSet();
+        }
+        var t;
+        function plusTard(ms) { clearTimeout(t); t = setTimeout(justifier, ms || 250); }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { justifier(); });
+        else justifier();
+        window.addEventListener('load', function () { plusTard(50); });
+        /* Les polices du site changent la largeur des mots : on remesure une fois chargées. */
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { reinitialiser(); plusTard(0); });
+        /* Nouvelle largeur (rotation du téléphone, fenêtre redimensionnée) : tout est remesuré. */
+        var largeur = window.innerWidth;
+        window.addEventListener('resize', function () {
+            if (window.innerWidth === largeur) return;
+            largeur = window.innerWidth;
+            reinitialiser();
+            plusTard(300);
+        });
+        /* Onglets, accordéons, fenêtres de lecture et contenus ajoutés après coup. */
+        document.addEventListener('click', function () { plusTard(450); }, true);
+        if (window.MutationObserver) new MutationObserver(function () { plusTard(400); }).observe(document.body, { childList: true, subtree: true });
+    })();
+    </script>
 @endif
     </footer>
