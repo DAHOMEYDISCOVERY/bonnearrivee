@@ -57,6 +57,108 @@ final class WpRestClient
         return Cache::store('aggregator');
     }
 
+    /** Temps réseau (secondes) qu'un affichage de page peut consacrer aux pages publiques des sources. */
+    private static float $budgetPages = 3.0;
+
+    /** Lève la limite de temps (commande aggregator:warm, hors affichage de page). */
+    public static function sansLimiteDeTemps(): void
+    {
+        self::$budgetPages = INF;
+        self::$budgetImages = INF;
+    }
+
+    /**
+     * Donnée tirée d'une page publique d'un site source, en cache « stale-while-revalidate ».
+     *
+     *  - en cache et récente → renvoyée telle quelle ;
+     *  - en cache mais ancienne → renvoyée, puis rafraîchie après l'envoi de la réponse (PHP-FPM)
+     *    ou par `php artisan aggregator:warm` ;
+     *  - absente → calculée tout de suite, dans la limite du budget de temps de la requête ;
+     *    au-delà, null (le bloc affiche ce qui est déjà prêt, les visites suivantes complètent).
+     *
+     * @template T
+     * @param  callable(): (T|null)  $produire
+     * @return T|null
+     */
+    public function memoire(string $cle, int $fraisPendant, callable $produire, bool $forcer = false): mixed
+    {
+        $cle = 'agg:src:' . $cle;
+        $data = self::cache()->get($cle);
+        $fraisJusqua = (int) self::cache()->get($cle . ':fresh_until', 0);
+
+        if ($data !== null && ! $forcer) {
+            if (time() >= $fraisJusqua) {
+                $this->rafraichirPlusTard($cle, $fraisPendant, $produire);
+            }
+
+            return $data;
+        }
+        if (! $forcer && (self::cache()->has($cle . ':failed') || self::$budgetPages <= 0)) {
+            return $data;
+        }
+
+        return $this->produireEtStocker($cle, $fraisPendant, $produire) ?? $data;
+    }
+
+    /** Corps d'une page publique (HTML, XML), null en cas d'échec. */
+    public function texte(string $url): ?string
+    {
+        try {
+            $response = Http::timeout(self::TIMEOUT)->connectTimeout(self::CONNECT_TIMEOUT)
+                ->withUserAgent('BonneArriveePortal/1.0 (+https://bonnearrivee.bj)')
+                ->withOptions(['verify' => $this->verifySsl])
+                ->get($url);
+
+            return $response->successful() ? $response->body() : null;
+        } catch (Throwable $e) {
+            Log::info('Aggregator: page injoignable', ['url' => $url, 'msg' => $e->getMessage()]);
+
+            return null;
+        }
+    }
+
+    private function produireEtStocker(string $cle, int $fraisPendant, callable $produire): mixed
+    {
+        $debut = microtime(true);
+        try {
+            $valeur = $produire();
+        } catch (Throwable $e) {
+            Log::warning('Aggregator: lecture impossible', ['cle' => $cle, 'msg' => $e->getMessage()]);
+            $valeur = null;
+        }
+        self::$budgetPages -= microtime(true) - $debut;
+
+        if ($valeur === null) {
+            self::cache()->put($cle . ':failed', 1, 1800);
+
+            return null;
+        }
+        self::cache()->put($cle, $valeur, 60 * 86400);
+        self::cache()->put($cle . ':fresh_until', time() + $fraisPendant, 60 * 86400);
+        self::cache()->forget($cle . ':failed');
+
+        return $valeur;
+    }
+
+    private function rafraichirPlusTard(string $cle, int $fraisPendant, callable $produire): void
+    {
+        static $programmes = 0;
+        if (! function_exists('fastcgi_finish_request') || $programmes >= 12 || self::cache()->get($cle . ':refreshing')) {
+            return;
+        }
+        $programmes++;
+        self::cache()->put($cle . ':refreshing', 1, 60);
+        register_shutdown_function(function () use ($cle, $fraisPendant, $produire): void {
+            fastcgi_finish_request();
+            try {
+                self::$budgetPages = 20.0;
+                $this->produireEtStocker($cle, $fraisPendant, $produire);
+            } finally {
+                self::cache()->forget($cle . ':refreshing');
+            }
+        });
+    }
+
     /** Temps total (secondes) qu'une requête de page peut consacrer à retrouver des images. */
     private static float $budgetImages = 4.0;
 

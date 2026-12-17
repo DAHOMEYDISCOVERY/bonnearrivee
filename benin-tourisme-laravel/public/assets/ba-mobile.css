@@ -42,4 +42,11 @@
          des numéros faisait 22 px, si bien que « 01 » ou « II » passait sur deux lignes. */
   main li:has(>:is(.vd-serif,.fm-s,.ga-c,.wl-d):first-child){grid-template-columns:minmax(2.2em,auto) minmax(0,1fr)!important;column-gap:.85rem!important}
   main li>:is(.vd-serif,.fm-s,.ga-c,.wl-d):first-child{white-space:nowrap;overflow-wrap:normal}
+
+  /* 11. Carrousels de cartes placés dans des onglets (« Dormir au cœur de la nature »…) :
+         la marge latérale de 60 px prévue pour pleine largeur réduisait les cartes à 176 px,
+         décalées à droite, et « Lire la suite » passait sur deux lignes. Carte pleine largeur,
+         la suivante dépasse légèrement à droite pour inviter à faire glisser. */
+  html:not(#ba) .tabs-panel .swiper-container.swResp:not(.no-padding){padding:12px 2.75rem 12px 0!important}
+  main .card-button .button-label{white-space:nowrap}
 }

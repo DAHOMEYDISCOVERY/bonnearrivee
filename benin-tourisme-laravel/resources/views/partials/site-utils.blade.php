@@ -721,6 +721,8 @@ html:not(#ba) body:not(#ba) main .ba-intro-long.is-open .ba-intro-body{max-heigh
 html:not(#ba) body:not(#ba) main .ba-intro-long.is-open .ba-intro-body::after{opacity:0}
 html:not(#ba) body:not(#ba) main .ba-intro-long .ba-intro-body>p:first-child::first-letter,html:not(#ba) body:not(#ba) main .ba-intro-long .ba-intro-body>p:first-child>span:first-child::first-letter{float:left;font-size:3.6em;line-height:.82;margin:.06em .14em 0 0;font-weight:800;color:#00844d}
 html:not(#ba) body:not(#ba) main .ba-intro-more{display:flex;align-items:center;gap:.55rem;margin:1.1rem auto 0;padding:.62rem 1.35rem;border:0;border-radius:999px;background:#00844d;color:#fff;font:700 .92rem/1 Montserrat,Helvetica,Arial,sans-serif;cursor:pointer;box-shadow:0 10px 24px -14px rgba(0,80,45,.8);transition:transform .25s,background .25s}
+/* Sur mobile, l'image de l'en-tête vient juste sous l'introduction : on lui laisse de l'air pour que « Lire la suite » ne la touche pas. */
+html:not(#ba) body:not(#ba) main .page-main-description-wrapper+.media-wrapper{margin-top:2rem!important}
 html:not(#ba) body:not(#ba) main .ba-intro-more:hover{transform:translateY(-2px);background:#006b3f}
 html:not(#ba) body:not(#ba) main .ba-intro-more svg{transition:transform .35s}
 html:not(#ba) body:not(#ba) main .ba-intro-more:hover svg{transform:translateX(3px)}

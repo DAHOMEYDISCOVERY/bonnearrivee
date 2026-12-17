@@ -6,31 +6,48 @@ namespace App\Services\Aggregator;
 
 use App\Services\Aggregator\Contracts\Source;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /**
- * Source : dahomeydiscovery.com (WordPress + WooCommerce).
+ * Source : dahomeydiscovery.com.
  *
- * Les CPT exposés côté /wp-json/wp/v2/* sont :
- *   circuit, accommodation, vehicle, attraction, transfer, immersion, establishment
- *
- * Les taxonomies utiles pour filtrer : city, tourism_type, accommodation_type,
- * star_rating, vehicle_type. Elles sont interrogeables par slug via l'API standard.
+ * Depuis décembre 2026, le site n'est plus un WordPress : plus d'API /wp-json, plus de
+ * fichiers /wp-content/uploads. Le portail lit désormais ce que le site publie pour tout
+ * le monde (et que son robots.txt autorise) :
+ *   1. le sitemap (sitemap.xml), qui liste les fiches françaises par rubrique :
+ *      /fr/circuits/…, /fr/hebergements/…, /fr/attractions/…, /fr/vehicules/…,
+ *      /fr/transferts/…, /fr/magazine/… ;
+ *   2. pour chaque fiche, ses données structurées schema.org (JSON-LD : nom, description,
+ *      images, ville, prix) et ses balises Open Graph en secours.
+ * Tout est mis en cache (sitemap 12 h, fiches 3 jours, conservées 60 jours) et rafraîchi
+ * sans faire attendre les visiteurs ; `php artisan aggregator:warm` remplit tout d'un coup.
  */
 final class DahomeyDiscoverySource implements Source
 {
     private const SOURCE = 'dahomey';
     private const SITE_URL = 'https://dahomeydiscovery.com';
 
-    /** @var array<string, string> mapping kind → CPT WordPress */
-    private const KIND_TO_CPT = [
-        'circuit'       => 'circuit',
-        'accommodation' => 'accommodation',
-        'vehicle'       => 'vehicle',
-        'attraction'    => 'attraction',
-        'transfer'      => 'transfer',
-        'immersion'     => 'immersion',
-        'establishment' => 'establishment',
-        'post'          => 'posts',  // blog Dahomey Mag
+    /** @var array<string, string> type demandé par le portail → rubrique du site */
+    private const KIND_TO_SECTION = [
+        'circuit'       => 'circuits',
+        'accommodation' => 'hebergements',
+        'attraction'    => 'attractions',
+        'vehicle'       => 'vehicules',
+        'transfer'      => 'transferts',
+        'post'          => 'magazine',   // Dahomey Mag
+    ];
+
+    /** Mots qui rattachent une fiche à un filtre thématique (accents retirés, minuscules). */
+    private const THEMES = [
+        'tourism_type' => [
+            'safari'    => ['safari', 'pendjari', 'parc w', 'parc national', 'faune', 'animaux', 'savane'],
+            'immersion' => ['immersion', 'village', 'rencontre', 'tradition', 'vodun', 'reconnexion', 'racines', 'artisan', 'atelier', 'culture'],
+        ],
+        'accommodation_type' => [
+            'hotel'       => ['hotel', 'suite', 'residence', 'resort', 'spa', 'chambre d hotel'],
+            'villa'       => ['villa'],
+            'guest-house' => ['guest', 'maison d hote', 'chambre d hote', 'guesthouse', 'chambre', 'studio', 'appartement'],
+        ],
     ];
 
     public function __construct(private readonly WpRestClient $client)
@@ -39,135 +56,238 @@ final class DahomeyDiscoverySource implements Source
 
     public function fetch(string $kind, array $filters = [], int $limit = 10): Collection
     {
-        $cpt = self::KIND_TO_CPT[$kind] ?? null;
-        if ($cpt === null) {
+        $section = self::KIND_TO_SECTION[$kind] ?? null;
+        if ($section === null) {
             return collect();
         }
 
-        $query = [
-            'per_page' => max(1, min($limit, 50)),
-            '_embed'   => 'wp:featuredmedia,wp:term',
-        ];
+        $pages = $this->index()[$section] ?? [];
+        $voulus = $this->criteres($filters);
+        $trouves = collect();
+        $secours = collect();
 
-        // WP REST attend un ID de terme, pas un slug. On résout à la volée
-        // chaque filtre slug → id via l'API taxonomie (résultat mis en cache
-        // 1 h côté WpRestClient).
-        foreach (['city', 'tourism_type', 'accommodation_type', 'star_rating', 'vehicle_type'] as $tax) {
-            if (empty($filters[$tax])) {
+        foreach ($pages as $page) {
+            if ($trouves->count() >= $limit) {
+                break;
+            }
+            $item = $this->fiche($page['url'], $kind);
+            if ($item === null || $item->image === null) {
                 continue;
             }
-            $slugs = is_array($filters[$tax]) ? $filters[$tax] : explode(',', (string) $filters[$tax]);
-            $ids = [];
-            foreach ($slugs as $slug) {
-                $slug = trim((string) $slug);
-                if ($slug === '') {
-                    continue;
-                }
-                $termId = $this->resolveTermId($tax, $slug);
-                if ($termId !== null) {
-                    $ids[] = $termId;
-                }
-            }
-            if ($ids !== []) {
-                $query[$tax] = implode(',', $ids);
+            if ($voulus === [] || $this->correspond($item, $voulus)) {
+                $trouves->push($item);
+            } elseif ($secours->count() < $limit) {
+                $secours->push($item);
             }
         }
 
-        $rows = $this->client->get("/wp-json/wp/v2/{$cpt}", $query);
-
-        return collect($rows)->map(fn (array $row) => $this->mapItem($row, $kind))->filter()->values();
+        // Un filtre trop étroit ne doit pas vider un bloc de la page : on complète avec
+        // d'autres fiches de la même rubrique.
+        return $trouves->concat($secours)->take($limit)->values();
     }
 
-    private function resolveTermId(string $taxonomy, string $slug): ?int
+    /** Remplit tout le cache (commande aggregator:warm). Retourne le nombre de fiches lues. */
+    public function prechauffer(): int
     {
-        $rows = $this->client->get("/wp-json/wp/v2/{$taxonomy}", ['slug' => $slug, 'per_page' => 1]);
+        WpRestClient::sansLimiteDeTemps();
+        $n = 0;
+        $index = $this->index(true);
+        foreach (self::KIND_TO_SECTION as $kind => $section) {
+            foreach ($index[$section] ?? [] as $page) {
+                if ($this->fiche($page['url'], $kind, true) !== null) {
+                    $n++;
+                }
+            }
+        }
 
-        return isset($rows[0]['id']) ? (int) $rows[0]['id'] : null;
+        return $n;
     }
 
     /**
-     * @param  array<string, mixed>  $row
+     * Fiches françaises par rubrique, dans l'ordre du sitemap (magazine : plus récents d'abord).
+     *
+     * @return array<string, list<array{url: string, lastmod: ?string}>>
      */
-    private function mapItem(array $row, string $kind): ?ExternalItem
+    private function index(bool $forcer = false): array
     {
-        if (empty($row['id']) || empty($row['title']['rendered'])) {
+        return $this->client->memoire('dahomey:index', 12 * 3600, function (): ?array {
+            $xml = $this->client->texte(self::SITE_URL . '/sitemap.xml');
+            if ($xml === null || ! str_contains($xml, '<urlset')) {
+                return null;
+            }
+            $sections = array_fill_keys(array_values(self::KIND_TO_SECTION), []);
+            preg_match_all('~<url>(.*?)</url>~s', $xml, $blocs);
+            foreach ($blocs[1] as $bloc) {
+                if (! preg_match('~<loc>\s*(https://dahomeydiscovery\.com/fr/([a-z-]+)/[^<\s]+)\s*</loc>~', $bloc, $m)) {
+                    continue;
+                }
+                if (! isset($sections[$m[2]])) {
+                    continue;
+                }
+                $lastmod = preg_match('~<lastmod>([^<]+)</lastmod>~', $bloc, $d) ? trim($d[1]) : null;
+                $sections[$m[2]][] = ['url' => trim($m[1]), 'lastmod' => $lastmod];
+            }
+            usort($sections['magazine'], fn ($a, $b) => strcmp((string) $b['lastmod'], (string) $a['lastmod']));
+
+            return array_sum(array_map('count', $sections)) > 0 ? $sections : null;
+        }, $forcer) ?? [];
+    }
+
+    private function fiche(string $url, string $kind, bool $forcer = false): ?ExternalItem
+    {
+        $data = $this->client->memoire('dahomey:fiche:' . md5($url), 3 * 86400, function () use ($url): ?array {
+            $html = $this->client->texte($url);
+
+            return $html === null ? null : $this->lireFiche($html, $url);
+        }, $forcer);
+
+        if (! is_array($data) || empty($data['title'])) {
             return null;
         }
-
-        $image = $this->extractFeaturedImage($row);
-        // Depuis la refonte du site source (sortie de WordPress), les anciennes images
-        // /wp-content/uploads/ n'existent plus : on reprend l'image publiée par la fiche.
-        if ($image !== null && str_contains($image, '/wp-content/uploads/') && ! empty($row['link'])) {
-            $image = $this->client->ogImage((string) $row['link']);
-        }
-        $city = $this->extractTerm($row, 'city');
-        // Les extraits WordPress arrivent avec des entités (&rsquo;, &nbsp;…) : on les décode,
-        // l'affichage se charge d'échapper le texte.
-        $excerpt = html_entity_decode(strip_tags((string) ($row['excerpt']['rendered'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $excerpt = trim(preg_replace('/\s+/', ' ', $excerpt)) ?: null;
 
         return new ExternalItem(
             source:      self::SOURCE,
-            id:          (string) $row['id'],
-            title:       html_entity_decode(strip_tags((string) $row['title']['rendered'])),
-            url:         (string) ($row['link'] ?? self::SITE_URL),
-            excerpt:     $excerpt ? mb_substr($excerpt, 0, 240) : null,
-            image:       $image,
-            city:        $city,
+            id:          basename(parse_url($url, PHP_URL_PATH) ?: $url),
+            title:       $data['title'],
+            url:         $url,
+            excerpt:     $data['excerpt'] ?? null,
+            image:       $data['image'] ?? null,
+            city:        $data['city'] ?? null,
             type:        $kind,
-            price:       $this->extractPrice($excerpt),
-            publishedAt: (string) ($row['date'] ?? null) ?: null,
+            price:       $data['price'] ?? null,
+            publishedAt: $data['date'] ?? null,
         );
     }
 
-    /** @param array<string, mixed> $row */
-    private function extractFeaturedImage(array $row): ?string
+    /**
+     * Données utiles d'une fiche : JSON-LD schema.org d'abord, balises meta en secours.
+     *
+     * @return array<string, string|null>|null
+     */
+    private function lireFiche(string $html, string $url): ?array
     {
-        $media = $row['_embedded']['wp:featuredmedia'][0] ?? null;
-        if (! is_array($media)) {
-            return null;
-        }
-
-        // Priorité : medium_large > medium > full source_url
-        $sizes = $media['media_details']['sizes'] ?? [];
-        foreach (['medium_large', 'medium', 'large', 'full'] as $size) {
-            if (! empty($sizes[$size]['source_url'])) {
-                return (string) $sizes[$size]['source_url'];
-            }
-        }
-
-        return isset($media['source_url']) ? (string) $media['source_url'] : null;
-    }
-
-    /** @param array<string, mixed> $row */
-    private function extractTerm(array $row, string $taxonomy): ?string
-    {
-        $groups = $row['_embedded']['wp:term'] ?? [];
-        foreach ($groups as $group) {
-            if (! is_array($group)) {
+        $principal = null;
+        preg_match_all('~<script[^>]+application/ld\+json[^>]*>(.*?)</script>~s', $html, $scripts);
+        foreach ($scripts[1] as $json) {
+            $doc = json_decode(html_entity_decode($json, ENT_QUOTES | ENT_HTML5, 'UTF-8'), true);
+            if (! is_array($doc)) {
                 continue;
             }
-            foreach ($group as $term) {
-                if (($term['taxonomy'] ?? null) === $taxonomy) {
-                    return (string) $term['name'];
+            foreach ($doc['@graph'] ?? [$doc] as $noeud) {
+                $type = (array) ($noeud['@type'] ?? []);
+                if (array_intersect($type, ['WebSite', 'TravelAgency', 'Organization', 'BreadcrumbList', 'WebPage'])) {
+                    continue;
+                }
+                if (! empty($noeud['name']) || ! empty($noeud['headline'])) {
+                    $principal = $noeud;
+                    break 2;
                 }
             }
         }
 
-        return null;
-    }
+        $meta = function (string $attr, string $nom) use ($html): ?string {
+            if (preg_match('~<meta[^>]+' . $attr . '=["\']' . preg_quote($nom, '~') . '["\'][^>]*content=["\']([^"\']*)["\']~i', $html, $m)
+                || preg_match('~<meta[^>]+content=["\']([^"\']*)["\'][^>]*' . $attr . '=["\']' . preg_quote($nom, '~') . '["\']~i', $html, $m)) {
+                return $this->propre($m[1]);
+            }
 
-    private function extractPrice(?string $excerpt): ?string
-    {
-        if (! $excerpt) {
+            return null;
+        };
+
+        $titre = $this->propre((string) ($principal['name'] ?? $principal['headline'] ?? ''))
+            ?: preg_replace('~\s*[|—-]\s*Dahomey Discovery\s*$~u', '', (string) $meta('property', 'og:title'));
+        if ($titre === '' || $titre === null) {
             return null;
         }
 
-        // « 35 000 FCFA », « À partir de 1 100 000 FCFA », « 25.000 FCFA »
-        if (preg_match('/(?:à\s+partir\s+de\s+)?[\d\s\.\']{2,}\s*F\s*CFA/iu', $excerpt, $m)) {
-            return trim($m[0]);
+        $images = $principal['image'] ?? null;
+        $image = is_array($images) ? ($images[0]['url'] ?? $images[0] ?? null) : $images;
+        $image = is_string($image) && $image !== '' ? $image : $meta('property', 'og:image');
+
+        $description = $this->propre((string) ($principal['description'] ?? '')) ?: $meta('name', 'description');
+
+        $ville = $principal['address']['addressLocality']
+            ?? $principal['itinerary']['itemListElement'][0]['item']['name']
+            ?? null;
+
+        return [
+            'title'   => $titre,
+            'excerpt' => $description ? mb_substr($description, 0, 240) : null,
+            'image'   => $image ?: null,
+            'city'    => is_string($ville) ? $this->propre($ville) : null,
+            'price'   => $this->prix($principal['offers'] ?? null, (string) $meta('name', 'description')),
+            'date'    => $principal['datePublished'] ?? null,
+            'slug'    => basename(parse_url($url, PHP_URL_PATH) ?: ''),
+        ];
+    }
+
+    private function prix(mixed $offre, string $description): ?string
+    {
+        if (is_array($offre)) {
+            $montant = $offre['price'] ?? $offre['lowPrice'] ?? null;
+            if (is_numeric($montant) && (float) $montant > 0) {
+                $texte = number_format((float) $montant, 0, ',', ' ') . ' FCFA';
+                $unite = $offre['priceSpecification']['unitCode'] ?? null;
+
+                return isset($offre['lowPrice']) ? 'À partir de ' . $texte : ($unite === 'DAY' ? $texte . ' / jour' : $texte);
+            }
+        }
+        if (preg_match('/[\d][\d\s\.\x{202F}\x{00A0}]{1,}\s*F\s*CFA(?:\s+la\s+nuit)?/iu', $description, $m)) {
+            return trim(preg_replace('/\s+/u', ' ', $m[0]));
         }
 
         return null;
+    }
+
+    /**
+     * @param  array<string, mixed>  $filters
+     * @return list<string> mots recherchés (chaque groupe : au moins un mot doit apparaître)
+     */
+    private function criteres(array $filters): array
+    {
+        $groupes = [];
+        if (! empty($filters['city'])) {
+            foreach ((array) $filters['city'] as $ville) {
+                $groupes[] = [Str::slug((string) $ville, ' ')];
+            }
+        }
+        foreach (self::THEMES as $taxo => $valeurs) {
+            if (! empty($filters[$taxo])) {
+                $mots = [];
+                foreach ((array) $filters[$taxo] as $v) {
+                    $mots = array_merge($mots, $valeurs[(string) $v] ?? [Str::slug((string) $v, ' ')]);
+                }
+                $groupes[] = $mots;
+            }
+        }
+
+        return $groupes;
+    }
+
+    /** @param list<list<string>> $groupes */
+    private function correspond(ExternalItem $item, array $groupes): bool
+    {
+        $texte = ' ' . Str::slug($item->title . ' ' . $item->city . ' ' . $item->id . ' ' . $item->excerpt, ' ') . ' ';
+        foreach ($groupes as $mots) {
+            $ok = false;
+            foreach ($mots as $mot) {
+                if ($mot !== '' && str_contains($texte, ' ' . $mot)) {
+                    $ok = true;
+                    break;
+                }
+            }
+            if (! $ok) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private function propre(string $texte): string
+    {
+        $texte = html_entity_decode(strip_tags($texte), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return trim((string) preg_replace('/\s+/u', ' ', $texte));
     }
 }

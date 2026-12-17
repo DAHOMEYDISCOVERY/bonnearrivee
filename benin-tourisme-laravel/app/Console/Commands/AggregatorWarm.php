@@ -28,6 +28,10 @@ final class AggregatorWarm extends Command
         $rows = 0;
 
         $tasks = [
+            /* Dahomey Discovery (nouveau site, sans WordPress) : sitemap + toutes les fiches
+               françaises, lues une fois ici pour qu'aucun visiteur n'attende. */
+            'dahomey · catalogue complet'   => fn () => app(\App\Services\Aggregator\DahomeyDiscoverySource::class)->prechauffer(),
+
             /* Accommodations : chaque type + variantes de limite utilises dans les vues. */
             'accommodations · all · 6'      => fn () => $agg->accommodations([], 6),
             'accommodations · hotel · 6'    => fn () => $agg->accommodations(['accommodation_type' => 'hotel'], 6),
@@ -66,7 +70,7 @@ final class AggregatorWarm extends Command
             $t0 = microtime(true);
             try {
                 $items = $task();
-                $count = is_countable($items) ? count($items) : 0;
+                $count = is_countable($items) ? count($items) : (is_int($items) ? $items : 0);
                 $rows += $count;
                 if (! $silent) {
                     $this->line(sprintf('  %-30s %3d items · %5.2fs', $label, $count, microtime(true) - $t0));
