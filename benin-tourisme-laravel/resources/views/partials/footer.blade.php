@@ -133,10 +133,11 @@
         if (document.readyState === 'complete') scan(); else window.addEventListener('load', scan);
     })();
     </script>
-    {{-- Textes justifiés sur tout le site. Chaque bloc de texte de plusieurs lignes passe en
-         justifié, avec césure, y compris ceux que des styles plus anciens forçaient à gauche.
-         Un texte centré garde sa dernière ligne centrée ; les titres, boutons, menus, textes en gras
-         ou en capitales et les lignes uniques ne changent pas. --}}
+    {{-- Textes justifiés sur tout le site, mobile compris. Chaque bloc de texte de plusieurs lignes
+         passe en justifié, y compris ceux que des styles plus anciens forçaient à gauche. Pour éviter
+         les blancs entre les mots : césure française (ba-cesure.js), puis, si un écart reste trop
+         grand, répartition du blanc entre les lettres aussi. Un texte centré garde sa dernière ligne
+         centrée ; titres, boutons, menus, textes en gras ou en capitales et lignes uniques ne changent pas. --}}
     <script>
     (function () {
         var EXCLU = 'h1,h2,h3,h4,h5,h6,button,.button,[class*="btn"],nav,.site-header,label,td,th,pre,code,'
@@ -152,12 +153,6 @@
         }
         var faits = new WeakSet(); /* textes déjà réglés pour de bon : on ne les remesure plus */
         var MAX_ESPACE = 0.5;   /* en em, entre deux mots : environ deux espaces normales au plus */
-        var MAX_LETTRE = 0.05;  /* en em, ajout toléré entre deux lettres (répartition fine) */
-        var ctx = document.createElement('canvas').getContext('2d');
-        function espaceNormale(cs) {
-            ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-            return ctx.measureText(' ').width;
-        }
         /* Mesure chaque espace du bloc une fois justifié (hors dernière ligne, qui ne s'étire pas). */
         function tropEspace(b, fs, limite) {
             var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), n, r = document.createRange();
@@ -166,7 +161,9 @@
                 var v = n.nodeValue, i = -1;
                 while ((i = v.indexOf(' ', i + 1)) !== -1) {
                     r.setStart(n, i); r.setEnd(n, i + 1);
-                    var q = r.getBoundingClientRect();
+                    var qs = r.getClientRects();
+                    if (qs.length !== 1) continue; /* espace en fin de ligne : à cheval sur deux lignes */
+                    var q = qs[0];
                     if (q.width > lim && q.bottom < bas) return true;
                 }
             }
@@ -208,6 +205,9 @@
                 vus.add(b);
                 if (b.textContent.replace(/\s+/g, ' ').trim().length < 40) { faits.add(n); continue; }
                 if (b.closest(EXCLU) || b.closest('script,style,noscript')) { faits.add(n); continue; }
+                /* Coordonnées ligne à ligne (adresse, téléphone, e-mail séparés par des retours) :
+                   ce ne sont pas des paragraphes, les étirer creuserait de grands blancs. */
+                if (b.closest('address') || b.querySelectorAll(':scope > br').length >= 2) { faits.add(n); continue; }
                 var cs = getComputedStyle(b);
                 var al = cs.textAlign;
                 if (al === 'right' || al === 'end' || al === 'justify') { if (al === 'justify') b.setAttribute('data-ba-just', '1'); faits.add(n); continue; }
@@ -233,19 +233,9 @@
                     }
                     if (cesure === 2 && !b.hasAttribute('data-ba-cesure')) couper(b);
                     if (tropEspace(b, fs)) {
-                        /* Dernier essai : répartir le blanc aussi entre les lettres, à condition que
-                           l'ajout reste imperceptible (navigateurs qui le permettent). */
+                        /* Les mots restent trop écartés même avec la césure : le blanc est réparti
+                           aussi entre les lettres (Chrome, Edge, Firefox). Le texte reste justifié. */
                         b.style.setProperty('text-justify', 'inter-character');
-                        if (b.style.textJustify) {
-                            var sp = espaceNormale(cs);
-                            if (!tropEspace(b, fs, sp + fs * MAX_LETTRE)) { b.setAttribute('data-ba-just', '1'); faits.add(n); continue; }
-                        }
-                    }
-                    if (tropEspace(b, fs, b.style.textJustify ? espaceNormale(cs) + fs * MAX_LETTRE : 0)) {
-                        annuler(b);
-                        b.setAttribute('data-ba-just', 'ecart');
-                        faits.add(n);
-                        continue;
                     }
                 }
                 b.setAttribute('data-ba-just', '1');
