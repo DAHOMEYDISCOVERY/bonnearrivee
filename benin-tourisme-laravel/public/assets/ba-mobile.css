@@ -1,0 +1,45 @@
+/* Finitions mobiles communes à tout le site (décembre 2026).
+   Chargée en dernier depuis le pied de page, sur toutes les pages. Uniquement des réglages
+   d'affichage sous 768 px : aucune page, aucun contenu ni aucune fonction n'est retiré.
+   Base : audit des 162 pages françaises à 390 px (aucun débordement horizontal trouvé ;
+   restaient des textes trop petits, des encadrés trop étroits pour un texte justifié,
+   une carte seule en fin de grille, des champs qui faisaient zoomer l'iPhone). */
+@media (max-width:767.98px){
+
+  /* 1. Jamais de défilement horizontal parasite (clip ne gêne ni les en-têtes collants ni les carrousels). */
+  html,body{overflow-x:clip}
+
+  /* 2. Titres : retours à la ligne équilibrés, mots longs coupés proprement. */
+  main h1,main h2,main h3{text-wrap:balance;overflow-wrap:break-word}
+
+  /* 3. Paragraphes : césure française et dernière ligne soignée, pour que le texte justifié
+        ne laisse pas de grands blancs entre les mots sur un écran étroit. */
+  main p,main li,main dd{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;text-wrap:pretty}
+
+  /* 4. Encadrés « Bon à savoir » / « Quand venir… » : marges intérieures réduites pour
+        rendre de la largeur au texte (35 px de chaque côté laissaient 270 px de ligne). */
+  html:not(#ba) body:not(#ba) main .benin-page-block{padding-left:1.35rem!important;padding-right:1.35rem!important}
+
+  /* 5. Petites mentions (dates, lieux, légendes de cartes) : 13 px minimum, lisibles en plein soleil. */
+  html:not(#ba) body:not(#ba) main :is(.cv-meta,.bg-guide__reperes,.gl-meta,.sp-lieu,.dp-pass-sur,.amb-type,.amb-sur,.tk-label,.ba-dir__legal,.gnd-src,.benin-newsletter__legal){font-size:.8125rem!important;line-height:1.5!important}
+  html:not(#ba) body:not(#ba) main dl dt{font-size:max(.78rem,12.5px)}
+
+  /* 6. Grilles de deux cartes : une carte seule en dernière ligne est centrée. */
+  html:not(#ba) body:not(#ba) main .benin-regions__grid>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - .4rem)}
+
+  /* 7. Champs de saisie à 16 px : sur iPhone, un champ plus petit fait zoomer toute la page
+        au moment où l'on tape (recherche, newsletter, formulaires). */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),select,textarea{font-size:16px!important}
+
+  /* 8. Appui tactile discret, sans le rectangle gris par défaut. */
+  a,button,[role=button]{-webkit-tap-highlight-color:rgba(0,132,77,.12)}
+
+  /* 9. Tableaux larges (climat, crédits) : ils défilent déjà dans leur cadre ; défilement
+        fluide et sans entraîner la page. */
+  main [class*="table-wrap"]{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+
+  /* 10. Listes numérotées des pages festival (« Après la saison », « Autour de… ») : la colonne
+         des numéros faisait 22 px, si bien que « 01 » ou « II » passait sur deux lignes. */
+  main li:has(>:is(.vd-serif,.fm-s,.ga-c,.wl-d):first-child){grid-template-columns:minmax(2.2em,auto) minmax(0,1fr)!important;column-gap:.85rem!important}
+  main li>:is(.vd-serif,.fm-s,.ga-c,.wl-d):first-child{white-space:nowrap;overflow-wrap:normal}
+}

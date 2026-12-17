@@ -116,5 +116,6 @@
         </nav>
     </div>
     <link rel="stylesheet" href="/assets/ba-footer-bas.css?v={{ @filemtime(public_path('assets/ba-footer-bas.css')) }}">
+    <link rel="stylesheet" href="/assets/ba-mobile.css?v={{ @filemtime(public_path('assets/ba-mobile.css')) }}" media="(max-width: 767.98px)">
 @endif
     </footer>
