@@ -95,6 +95,11 @@ final class DahomeyDiscoverySource implements Source
         }
 
         $image = $this->extractFeaturedImage($row);
+        // Depuis la refonte du site source (sortie de WordPress), les anciennes images
+        // /wp-content/uploads/ n'existent plus : on reprend l'image publiée par la fiche.
+        if ($image !== null && str_contains($image, '/wp-content/uploads/') && ! empty($row['link'])) {
+            $image = $this->client->ogImage((string) $row['link']);
+        }
         $city = $this->extractTerm($row, 'city');
         // Les extraits WordPress arrivent avec des entités (&rsquo;, &nbsp;…) : on les décode,
         // l'affichage se charge d'échapper le texte.

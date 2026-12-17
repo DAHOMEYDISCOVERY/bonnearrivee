@@ -117,5 +117,21 @@
     </div>
     <link rel="stylesheet" href="/assets/ba-footer-bas.css?v={{ @filemtime(public_path('assets/ba-footer-bas.css')) }}">
     <link rel="stylesheet" href="/assets/ba-mobile.css?v={{ @filemtime(public_path('assets/ba-mobile.css')) }}" media="(max-width: 767.98px)">
+    {{-- Image d'un site partenaire qui ne répond plus : la carte garde un fond aux couleurs du site
+         au lieu de l'icône d'image cassée. --}}
+    <script>
+    (function () {
+        function ko(img) {
+            if (!img || img.tagName !== 'IMG' || img.classList.contains('ba-img-ko')) return;
+            if (!/^https?:\/\//.test(img.getAttribute('src') || '') || img.src.indexOf(location.host) !== -1) return;
+            img.classList.add('ba-img-ko');
+            img.removeAttribute('srcset');
+            if (img.parentElement) img.parentElement.classList.add('ba-img-ko-box');
+        }
+        document.addEventListener('error', function (e) { ko(e.target); }, true);
+        function scan() { document.querySelectorAll('img').forEach(function (i) { if (i.complete && i.naturalWidth === 0 && i.getAttribute('src')) ko(i); }); }
+        if (document.readyState === 'complete') scan(); else window.addEventListener('load', scan);
+    })();
+    </script>
 @endif
     </footer>

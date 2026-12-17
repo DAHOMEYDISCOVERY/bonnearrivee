@@ -45,3 +45,8 @@
   html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .footer-bas .footer-bas-credit__sep{display:none}
   html:not(#ba):not(#bh) body:not(#ba) footer.site-footer .footer-bas .footer-bas-credit a{font-size:inherit!important}
 }
+
+/* Image d'un site partenaire indisponible : fond vert du site à la place de l'icône cassée. */
+img.ba-img-ko{visibility:hidden!important}
+.ba-img-ko-box{background:#0b3d2c!important}
+.ba-img-ko-box::before,.ba-img-ko-box::after{display:none!important}

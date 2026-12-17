@@ -57,6 +57,50 @@ final class WpRestClient
         return Cache::store('aggregator');
     }
 
+    /** Temps total (secondes) qu'une requête de page peut consacrer à retrouver des images. */
+    private static float $budgetImages = 4.0;
+
+    /**
+     * Image de partage (og:image) d'une page du site source, mise en cache 7 jours.
+     *
+     * Sert quand une ancienne adresse d'image ne répond plus (Dahomey Discovery a quitté
+     * WordPress : les fichiers /wp-content/uploads/ renvoient 404, mais chaque fiche publie
+     * sa nouvelle image dans ses balises Open Graph). Délai court, budget limité par page et
+     * échec mémorisé un jour : un visiteur n'attend jamais plus de quelques secondes, et les
+     * suivants profitent du cache.
+     */
+    public function ogImage(string $pageUrl): ?string
+    {
+        $key = 'agg:og:' . md5($pageUrl);
+        $cached = self::cache()->get($key);
+        if (is_string($cached)) {
+            return $cached !== '' ? $cached : null;
+        }
+        if (self::$budgetImages <= 0) {
+            return null;
+        }
+
+        $debut = microtime(true);
+        $image = null;
+        try {
+            $response = Http::timeout(4)->connectTimeout(3)
+                ->withUserAgent('BonneArriveePortal/1.0 (+https://bonnearrivee.bj)')
+                ->withOptions(['verify' => $this->verifySsl])
+                ->get($pageUrl);
+            if ($response->successful()
+                && preg_match('/<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']/i', $response->body(), $m)) {
+                $image = html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            }
+        } catch (Throwable $e) {
+            Log::info('Aggregator: image introuvable', ['url' => $pageUrl, 'msg' => $e->getMessage()]);
+        }
+        self::$budgetImages -= microtime(true) - $debut;
+
+        self::cache()->put($key, $image ?? '', $image ? self::STORE_FOR : 86400);
+
+        return $image;
+    }
+
     /**
      * Retourne le JSON décodé, tableau vide en cas d'échec ou d'absence.
      *
