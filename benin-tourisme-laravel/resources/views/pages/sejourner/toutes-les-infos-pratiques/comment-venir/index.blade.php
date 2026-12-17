@@ -163,6 +163,42 @@
                     </div></div>
                     @if ($__airAds->count() > 1)<div class="ba-air-ads__dots" role="tablist" aria-label="Choisir une annonce"></div>@endif
                 </aside>
+                {{-- Sur mobile, cette colonne passe sous la liste des compagnies : l'annonce (seul
+                     emplacement publicitaire de la page) est alors remontée en haut, sous l'introduction.
+                     Sur ordinateur, elle reste à sa place dans la colonne. --}}
+                <style>
+                @media (max-width:767.98px){
+                  .ba-air-top{margin:1.5rem auto 2rem;padding:0 1.25rem;max-width:560px}
+                  .ba-air-top .ba-air-ads{position:static;top:auto;max-width:none;width:100%;margin:0}
+                  .ba-air-top .ba-air-ads__tag{text-align:left;font-size:.7rem;color:#0b3d2c;margin-bottom:10px}
+                  .ba-air-top .ba-air-ads__btn{align-self:stretch;justify-content:center}
+                  .ba-air-top .ba-air-ads__dot{background:rgba(11,61,44,.25)}
+                  .ba-air-top .ba-air-ads__dot[aria-selected="true"]{background:#0b3d2c}
+                }
+                </style>
+                <script>
+                (function () {
+                    var ads = document.querySelector('.ba-air-ads');
+                    var chapo = document.querySelector('.benin-page-chapo');
+                    if (!ads || !chapo || !window.matchMedia) return;
+                    var place = document.createComment('emplacement ba-air-ads');
+                    ads.parentNode.insertBefore(place, ads);
+                    var haut = document.createElement('div');
+                    haut.className = 'ba-air-top';
+                    var mq = window.matchMedia('(max-width: 767.98px)');
+                    function ranger() {
+                        if (mq.matches) {
+                            if (!haut.parentNode) chapo.parentNode.insertBefore(haut, chapo.nextSibling);
+                            haut.appendChild(ads);
+                        } else {
+                            place.parentNode.insertBefore(ads, place.nextSibling);
+                            if (haut.parentNode) haut.parentNode.removeChild(haut);
+                        }
+                    }
+                    ranger();
+                    if (mq.addEventListener) mq.addEventListener('change', ranger); else if (mq.addListener) mq.addListener(ranger);
+                })();
+                </script>
 @endif
 @if ($__ciAirline)
                     <div class="ba-air-sidebar__card">
