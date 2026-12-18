@@ -436,7 +436,7 @@ return [
 <h2 id="le-liquide">Le liquide</h2>
 <p>Au marché, chez le vendeur de rue, dans les petits maquis et pour les zémidjans, c’est en espèces. Gardez toujours des petites coupures : on n’a pas toujours la monnaie sur un gros billet.</p>
 <h2 id="le-mobile-money">Le Mobile Money</h2>
-<p>C’est ici le premier moyen de paiement numérique : MTN Mobile Money et Moov Money. Beaucoup de paiements passent par le téléphone, et c’est une des raisons pour lesquelles je me sens tranquille ici : moins l’argent liquide circule, moins on a de chances de se faire avoir.</p>
+<p>C’est ici le premier moyen de paiement numérique : MTN Mobile Money, Moov Money et Celtiis Cash. Beaucoup de paiements passent par le téléphone, et c’est une des raisons pour lesquelles je me sens tranquille ici : moins l’argent liquide circule, moins on a de chances de se faire avoir.</p>
 <h2 id="en-pratique">En pratique</h2>
 <p>Partez avec une carte Visa, un peu d’argent liquide pour le change à l’arrivée, de préférence en euros, et retirez au fur et à mesure. Ne transportez pas tout votre argent sur vous.</p>',
         ],

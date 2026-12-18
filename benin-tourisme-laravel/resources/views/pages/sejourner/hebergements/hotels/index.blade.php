@@ -63,7 +63,7 @@
         <article class="benin-page-block">
             <span class="benin-page-block__num">03</span>
             <h2 class="benin-page-block__title">Ce qu'il faut savoir avant de réserver</h2>
-            <p>Les <strong>coupures d'électricité</strong> restent fréquentes hors des grandes villes : les hôtels sérieux disposent d'un groupe électrogène ; vérifiez sa présence avant réservation. Le <strong>wifi</strong> est correct à Cotonou, plus aléatoire ailleurs — prévoyez une carte SIM locale (MTN ou Moov Africa).</p>
+            <p>Les <strong>coupures d'électricité</strong> restent fréquentes hors des grandes villes : les hôtels sérieux disposent d'un groupe électrogène ; vérifiez sa présence avant réservation. Le <strong>wifi</strong> est correct à Cotonou, plus aléatoire ailleurs — prévoyez une carte SIM locale (MTN, Moov Africa ou Celtiis).</p>
             <p>En saison des pluies (juin-octobre), demandez une chambre bien ventilée et systématiquement équipée d'une <strong>moustiquaire imprégnée</strong>. Les paiements en carte bancaire sont acceptés dans les grands hôtels ; ailleurs, prévoyez du liquide (F&nbsp;CFA), retiré aux distributeurs BOA, Ecobank ou UBA.</p>
         </article>
     </section>

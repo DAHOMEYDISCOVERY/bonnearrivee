@@ -41,7 +41,7 @@
                 'Prévenir sa banque du voyage au Bénin',
                 'Espèces en euros à changer sur place (bureaux à Cotonou)',
                 'Petites coupures XOF pour taxis, moto-taxis, marchés',
-                'Application mobile money (MTN Mobile Money, Moov)',
+                'Application mobile money (MTN Mobile Money, Moov Money ou Celtiis Cash)',
             ],
         ],
         [
