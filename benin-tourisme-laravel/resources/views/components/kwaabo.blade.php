@@ -108,6 +108,19 @@
             'vous' => '您',
         ],
     ];
+    // Période des fêtes (15 décembre – 10 janvier, heure du Bénin) : un message de saison
+    // ouvre la rotation de la bulle d'invite.
+    $kwJour = now('Africa/Porto-Novo');
+    if (($kwJour->month === 12 && $kwJour->day >= 15) || ($kwJour->month === 1 && $kwJour->day <= 10)) {
+        $kwFetes = [
+            'fr' => 'Bonnes fêtes ! Une idée de sortie au Bénin ?',
+            'en' => 'Happy holidays! Looking for ideas in Benin?',
+            'es' => '¡Felices fiestas! ¿Ideas para salir en Benín?',
+            'pt' => 'Boas festas! Procurando ideias no Benin?',
+            'zh' => '节日快乐！想在贝宁找点乐子吗？',
+        ];
+        array_unshift($kwTextes[$kwLoc]['invite'], $kwFetes[$kwLoc] ?? $kwFetes['fr']);
+    }
     $kwConfig = [
         'locale' => $kwLoc,
         'url' => '/kwaabo/question',

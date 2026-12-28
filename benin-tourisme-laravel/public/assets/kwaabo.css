@@ -340,6 +340,24 @@ html.kw-open .kw-invite, html.ba-cookies-ouvert .kw-invite { display: none; }
 
 .kw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* ---------- Fêtes de fin d'année (html.ba-fetes, posée par ba-fetes.js du 15/12 au 10/01) ---------- */
+html.ba-fetes .kw-fab::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 19px;
+    height: 19px;
+    background: #fcd116;
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: kw-scintille 2.8s ease-in-out infinite;
+}
+@keyframes kw-scintille {
+    0%, 100% { transform: scale(.82) rotate(0deg); opacity: .85; }
+    50% { transform: scale(1.12) rotate(18deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { html.ba-fetes .kw-fab::after { animation: none; } }
+
 /* ---------- Format compact ----------
    Tailles en pixels : la fenêtre garde la même échelle quel que soit le réglage de police du site. */
 @media (min-width: 768px) and (min-height: 521px) {

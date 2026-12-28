@@ -514,6 +514,10 @@ html.ba-cookies-ouvert .kw-fab,html.ba-cookies-ouvert .ba-eco{visibility:hidden}
 .site-footer .social-networks a:hover,.site-footer .social-networks a:focus-visible{background:#00a05d;color:#fff}
 .site-footer .social-networks .wicon,.site-footer .social-networks .wicon.wicon-011-instagram{display:inline-block!important;font-size:1.15rem;line-height:1}
 .site-footer .ba-source-preferee{display:flex;justify-content:center;margin-top:1rem;min-height:40px}
+.site-footer .ba-source-preferee__btn{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 18px 0 12px;border:1px solid #dadce0;border-radius:999px;background:#fff;color:#1f1f1f!important;font-size:14px;font-weight:500;line-height:1;text-decoration:none!important;white-space:nowrap;transition:background-color .2s,box-shadow .2s}
+.site-footer .ba-source-preferee__btn svg{flex:0 0 auto}
+.site-footer .ba-source-preferee__btn:hover{background:#f6f9fe;box-shadow:0 1px 3px rgba(60,64,67,.25)}
+.site-footer .ba-source-preferee__btn:focus-visible{outline:2px solid #00a05d;outline-offset:2px}
 .site-footer .ba-source-preferee__lien{display:inline-flex;align-items:center;padding:.5rem 1rem;border:2px solid #00a05d;border-radius:999px;color:#00a05d;font-size:.78rem;font-weight:700;text-decoration:none;text-align:center;line-height:1.3}
 .site-footer .ba-source-preferee__lien:hover,.site-footer .ba-source-preferee__lien:focus-visible{background:#00a05d;color:#fff}
 .imageObject-caption,.emerv-hero__credit,.ltr-credit,.ptn-credit,.abm-credit,.ba-credit-masque{display:none!important}
