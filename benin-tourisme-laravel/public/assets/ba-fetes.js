@@ -33,7 +33,7 @@
             '.ba-frise{position:absolute;left:0;right:0;z-index:4;height:46px;pointer-events:none;overflow:visible;transition:opacity .3s,visibility .3s}' +
             // En défilant, l'en-tête devient une barre blanche fixe : la frise se retire (elle serait
             // coupée en deux entre la barre et la photo) et revient en haut de page.
-            'body.is-scrolled .ba-frise{opacity:0;visibility:hidden}' +
+            'body.is-scrolled .ba-frise,html.ba-frise-off .ba-frise{opacity:0;visibility:hidden;transition:none}' +
             '.ba-frise svg{display:block;width:100%;height:100%;overflow:visible}' +
             '.ba-frise .halo{transition:opacity .12s linear}' +
             '.ba-frise-eclat{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:960}';
@@ -102,6 +102,10 @@
 
         if (REDUIT) {
             ampoules.forEach(function (a) { a.verre.setAttribute('opacity', '.95'); a.halo.setAttribute('opacity', '.18'); });
+            var masquer = function () { document.documentElement.classList.toggle('ba-frise-off', window.scrollY > 2 || document.body.classList.contains('is-scrolled')); };
+            window.addEventListener('scroll', masquer, { passive: true });
+            if (window.MutationObserver) new MutationObserver(masquer).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            masquer();
             return;
         }
 
@@ -114,13 +118,23 @@
 
         // Toucher une ampoule : quelques étoiles jaillissent.
         window.addEventListener('pointerdown', function (e) {
-            if (document.body.classList.contains('is-scrolled')) return;
+            if (horsDuHaut()) return;
             var r = boite.getBoundingClientRect();
             if (e.clientY < r.top - 6 || e.clientY > r.bottom + 6) return;
             var px = (e.clientX - r.left) * (largeur / r.width), proche = null, dmin = 28;
             ampoules.forEach(function (a) { var dd = Math.abs(a.x - px); if (dd < dmin) { dmin = dd; proche = a; } });
             if (proche) { proche.v = 1.6; eclat(r.left + proche.x * r.width / largeur, r.top + proche.y, DRAPEAU[proche.coul]); }
         }, { passive: true });
+
+        // Visible uniquement tout en haut de la page : dès qu'on défile (vers le bas ou en remontant),
+        // la frise disparaît aussitôt et ne revient qu'une fois revenu au tout début de la page.
+        function horsDuHaut() { return window.scrollY > 2 || document.body.classList.contains('is-scrolled'); }
+        function suivreDefilement() {
+            var off = horsDuHaut();
+            document.documentElement.classList.toggle('ba-frise-off', off);
+            if (!off) relancer();
+        }
+        window.addEventListener('scroll', suivreDefilement, { passive: true });
 
         var visible = true, enCours = false;
         if ('IntersectionObserver' in window) {
@@ -129,7 +143,7 @@
 
         var debut = performance.now();
         function image(t) {
-            if (!visible || document.hidden || document.body.classList.contains('is-scrolled')) { enCours = false; return; }
+            if (!visible || document.hidden || horsDuHaut()) { enCours = false; return; }
             enCours = true;
             var s = (t - debut) / 1000;
             var cycle = 4.2;                         // durée d'une vague (s)
@@ -158,7 +172,8 @@
         function relancer() { if (!enCours && !document.hidden) { enCours = true; requestAnimationFrame(image); } }
         document.addEventListener('visibilitychange', relancer);
         // Retour en haut de page (classe « is-scrolled » retirée par le site) : l'animation reprend.
-        if (window.MutationObserver) new MutationObserver(relancer).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        if (window.MutationObserver) new MutationObserver(suivreDefilement).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        suivreDefilement();
         enCours = true;
         requestAnimationFrame(image);
     }
