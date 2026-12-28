@@ -53,7 +53,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // Inscription à la lettre : formulaire de l'accueil, page mise en cache.
         // Protégée par pot de miel, limite de débit et double confirmation par
         // e-mail ; le jeton CSRF d'une page en cache ne serait pas celui du visiteur.
-        $middleware->validateCsrfTokens(except: ['lettre/inscription']);
+        // Même raison pour le chat KWAABO (protégé par même origine, pot de miel et limites).
+        $middleware->validateCsrfTokens(except: ['lettre/inscription', 'kwaabo/question']);
 
         // Une seule version, calculée, pour les CSS/JS du projet sur toutes les
         // pages (voir VersionProjectAssets).

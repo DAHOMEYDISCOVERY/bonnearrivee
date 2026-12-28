@@ -3,17 +3,22 @@
 @extends('layouts.app')
 
 @php
-    $cv = require resource_path('data/conseils.php');
+    $cv = \App\Support\Conseils::donnees();
     $a = $cv['articles'][$article];
+    // Article programmé : invisible avant sa date de publication (heure du Bénin).
+    if (! \App\Support\Conseils::estPublie($a)) {
+        abort(404);
+    }
+    $auteur = \App\Support\Conseils::auteur($a);
     $theme = $cv['themes'][$a['theme']];
     $img = '/assets/img/'.$a['image'];
     $css = public_path('assets/ba-conseils.css');
-    $date = $cv['date'];
-    $moisFr = ['01' => 'janvier', '02' => 'février', '03' => 'mars', '04' => 'avril', '05' => 'mai', '06' => 'juin', '07' => 'juillet', '08' => 'août', '09' => 'septembre', '10' => 'octobre', '11' => 'novembre', '12' => 'décembre'];
-    $dateLisible = (int) substr($date, 8, 2).' '.$moisFr[substr($date, 5, 2)].' '.substr($date, 0, 4);
-    $memes = array_filter($cv['articles'], fn ($x, $s) => $x['theme'] === $a['theme'] && $s !== $article, ARRAY_FILTER_USE_BOTH);
+    $date = \App\Support\Conseils::date($a);
+    $dateLisible = \App\Support\Conseils::dateLisible($date);
+    $publies = \App\Support\Conseils::publies();
+    $memes = array_filter($publies, fn ($x, $s) => $x['theme'] === $a['theme'] && $s !== $article, ARRAY_FILTER_USE_BOTH);
     if (count($memes) < 3) {
-        $memes += array_filter($cv['articles'], fn ($x, $s) => $s !== $article && ! isset($memes[$s]), ARRAY_FILTER_USE_BOTH);
+        $memes += array_filter($publies, fn ($x, $s) => $s !== $article && ! isset($memes[$s]), ARRAY_FILTER_USE_BOTH);
     }
     $memes = array_slice($memes, 0, 3, true);
     $ld = [
@@ -25,7 +30,7 @@
         'datePublished' => $date,
         'dateModified' => $date,
         'inLanguage' => app()->getLocale(),
-        'author' => ['@type' => 'Person', 'name' => $cv['auteur']],
+        'author' => $auteur === 'La rédaction' ? ['@type' => 'Organization', 'name' => 'Bonne Arrivée'] : ['@type' => 'Person', 'name' => $auteur],
         'publisher' => ['@type' => 'Organization', 'name' => 'Bonne Arrivée', 'url' => url('/')],
         'mainEntityOfPage' => url()->current(),
         'articleSection' => $theme['libelle'],
@@ -62,7 +67,7 @@
 
 <article class="cv" style="--ac: {{ $theme['couleur'] }}">
     <div class="cv-in cv-tete">
-        <p class="cv-meta"><span class="cv-pastille">{{ $theme['libelle'] }}</span><span>Par {{ $cv['auteur'] }}</span><span>{{ $dateLisible }}</span><span>{{ $a['minutes'] }}&nbsp;min de lecture</span></p>
+        <p class="cv-meta"><span class="cv-pastille">{{ $theme['libelle'] }}</span><span>Par {{ $auteur }}</span><span>{{ $dateLisible }}</span><span>{{ $a['minutes'] }}&nbsp;min de lecture</span></p>
         <p class="cv-chapo">{!! $a['chapo'] !!}</p>
     </div>
 

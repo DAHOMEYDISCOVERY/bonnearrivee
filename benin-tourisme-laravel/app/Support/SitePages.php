@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 final class SitePages
 {
     /** Adresses techniques, privées ou sans page à modifier. */
-    private const EXCLUDED = '#^/(admin|livewire|filament|storage|up$|sitemap\.xml|robots\.txt|wp-json|recherche|restaurants/|mes-restos|a-propos-de-lanpt)#';
+    private const EXCLUDED = '#^/(admin|livewire|filament|storage|up$|sitemap\.xml|robots\.txt|wp-json|recherche|restaurants/|mes-restos|a-propos-de-lanpt|hors-ligne$)#';
 
     /** Titres des pages servies par une fonction (sans titre déclaré dans la route). */
     private const NAMED = ['restaurants' => 'Où manger au Bénin — Catalogue restaurants'];

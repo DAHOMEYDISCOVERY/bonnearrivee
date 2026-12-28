@@ -1,5 +1,6 @@
 {
-  "name": "Bonne Arrivée",
+  "id": "/",
+  "name": "Bonne Arrivée — Tourisme au Bénin",
   "short_name": "Bonne Arrivée",
   "description": "Portail du Tourisme et de l'Attractivité au Bénin",
   "start_url": "/",
@@ -7,6 +8,8 @@
   "display": "standalone",
   "orientation": "portrait",
   "lang": "fr-FR",
+  "dir": "ltr",
+  "categories": ["travel", "lifestyle"],
   "background_color": "#ffffff",
   "theme_color": "#00a05d",
   "icons": [
@@ -25,6 +28,28 @@
       "src": "/assets/favicon-carte-180.png",
       "sizes": "180x180",
       "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Infos pratiques",
+      "url": "/sejourner/toutes-les-infos-pratiques",
+      "icons": [{ "src": "/assets/favicon-carte-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Checklist de voyage",
+      "url": "/checklist",
+      "icons": [{ "src": "/assets/favicon-carte-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Convertisseur FCFA",
+      "url": "/convertisseur",
+      "icons": [{ "src": "/assets/favicon-carte-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Guide de conversation",
+      "url": "/guide-conversation",
+      "icons": [{ "src": "/assets/favicon-carte-192.png", "sizes": "192x192" }]
     }
   ]
 }

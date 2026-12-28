@@ -1,0 +1,292 @@
+/* KWAABO — guide virtuel de Bonne Arrivée.
+   Trois teintes pleines, celles du site : vert forêt, or, et un neutre clair.
+   La pièce forte est le médaillon doré « K » ; le reste reste calme. */
+
+.kw {
+    --kw-foret: #0b3d2c;
+    --kw-foret-2: #0f5139;
+    --kw-or: #e9b32a;
+    --kw-fond: #f1f4f0;
+    --kw-encre: #17231d;
+    --kw-gris: #5b6a62;
+    --kw-trait: #d9e1db;
+    --kw-blanc: #fff;
+    --kw-rayon: 22px;
+    font-family: inherit;
+    color: var(--kw-encre);
+}
+.kw *, .kw *::before, .kw *::after { box-sizing: border-box; }
+
+/* ---------- Bouton flottant ---------- */
+.kw-fab {
+    position: fixed;
+    left: 1.25rem;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    z-index: 960;
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    height: 58px;
+    padding: 0 1.35rem 0 .45rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--kw-foret);
+    color: var(--kw-blanc);
+    font: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: .01em;
+    cursor: pointer;
+    box-shadow: 0 14px 34px -12px rgba(11, 61, 44, .55), 0 2px 6px rgba(11, 61, 44, .18);
+    transition: transform .25s cubic-bezier(.2, .7, .3, 1), box-shadow .25s, background-color .2s, opacity .2s;
+}
+.kw-fab:hover { background: var(--kw-foret-2); transform: translateY(-2px); }
+.kw-fab:focus-visible { outline: 3px solid var(--kw-or); outline-offset: 3px; }
+.kw-fab[aria-expanded="true"] { opacity: 0; pointer-events: none; transform: scale(.9); }
+.kw-fab__nom { line-height: 1; }
+
+.kw-medaillon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--kw-or);
+    color: var(--kw-foret);
+    font-weight: 800;
+    font-size: 1.45rem;
+    line-height: 1;
+    letter-spacing: -.02em;
+    box-shadow: inset 0 0 0 3px var(--kw-foret), inset 0 0 0 5px var(--kw-or);
+}
+
+@media (min-width: 768px) {
+    .kw-fab { left: 1.75rem; bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Kwaabo occupe le coin bas gauche (l'ancien bouton des cookies) ; le bouton « écosystème »
+   garde le coin bas droit. */
+
+@media (max-width: 767.98px) {
+    .kw-fab { left: .875rem; bottom: calc(.875rem + env(safe-area-inset-bottom, 0px)); height: 54px; font-size: .95rem; padding-right: 1.1rem; }
+    .kw-medaillon { width: 42px; height: 42px; font-size: 1.3rem; }
+    /* En haut de l'accueil (vignettes du diaporama), même hauteur que les autres boutons. */
+    html.ba-flot-haut .kw-fab { bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); }
+    html.kw-open .ba-eco { visibility: hidden; }
+}
+
+/* ---------- Fenêtre ---------- */
+.kw-panel {
+    position: fixed;
+    left: 1.75rem;
+    bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    width: 404px;
+    height: min(680px, calc(100vh - 3.5rem));
+    border-radius: var(--kw-rayon);
+    background: var(--kw-fond);
+    overflow: hidden;
+    box-shadow: 0 30px 70px -20px rgba(11, 61, 44, .45), 0 4px 14px rgba(11, 61, 44, .12);
+    transform-origin: bottom left;
+    animation: kw-ouvre .32s cubic-bezier(.2, .8, .25, 1);
+}
+.kw-panel[hidden] { display: none; }
+@keyframes kw-ouvre { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* En-tête */
+.kw-tete {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: 1rem 1rem 1rem 1.1rem;
+    background: var(--kw-foret);
+    color: var(--kw-blanc);
+}
+.kw-tete .kw-medaillon { width: 44px; height: 44px; font-size: 1.35rem; }
+.kw-tete__txt { flex: 1 1 auto; min-width: 0; }
+.kw-tete__nom { margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.15; color: var(--kw-blanc); }
+.kw-tete__sous { margin: .2rem 0 0; display: flex; align-items: center; gap: .4rem; font-size: .8rem; line-height: 1.2; color: rgba(255, 255, 255, .78); }
+.kw-tete__sous::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--kw-or); }
+.kw-ico {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--kw-blanc);
+    cursor: pointer;
+    transition: background-color .2s;
+}
+.kw-ico:hover { background: rgba(255, 255, 255, .12); }
+.kw-ico:focus-visible { outline: 2px solid var(--kw-or); outline-offset: 1px; }
+.kw-ico svg { width: 20px; height: 20px; }
+
+/* Fil de la conversation */
+.kw-fil {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.15rem 1rem .5rem;
+    scroll-behavior: smooth;
+}
+.kw-msg { display: flex; gap: .55rem; margin: 0 0 1rem; align-items: flex-end; }
+.kw-msg--moi { justify-content: flex-end; }
+.kw-msg .kw-medaillon { width: 30px; height: 30px; font-size: .9rem; box-shadow: none; margin-bottom: 2px; }
+.kw-bulle {
+    max-width: 86%;
+    padding: .75rem .95rem;
+    border-radius: 18px 18px 18px 5px;
+    background: var(--kw-blanc);
+    border: 1px solid var(--kw-trait);
+    font-size: .93rem;
+    line-height: 1.55;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+}
+.kw-msg--moi .kw-bulle {
+    border: 0;
+    border-radius: 18px 18px 5px 18px;
+    background: var(--kw-foret);
+    color: var(--kw-blanc);
+    white-space: pre-wrap;
+}
+.kw-bulle p { margin: 0 0 .6em; }
+.kw-bulle p:last-child, .kw-bulle ul:last-child, .kw-bulle ol:last-child { margin-bottom: 0; }
+.kw-bulle ul, .kw-bulle ol { margin: .2em 0 .7em; padding-left: 1.2em; }
+.kw-bulle li { margin: .2em 0; }
+.kw-bulle strong { font-weight: 700; }
+.kw-bulle a { color: var(--kw-foret); font-weight: 600; text-decoration: underline; text-decoration-color: var(--kw-or); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.kw-bulle a:hover { text-decoration-color: var(--kw-foret); }
+
+/* Sources sous une réponse */
+.kw-sources { margin: .65rem 0 0; padding-top: .6rem; border-top: 1px solid var(--kw-trait); }
+.kw-sources__t { margin: 0 0 .35rem; font-size: .74rem; font-weight: 700; color: var(--kw-gris); }
+.kw-sources ul { list-style: none; margin: 0 0 .45rem; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.kw-sources li { margin: 0; }
+.kw-sources a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    max-width: 100%;
+    padding: .28rem .6rem;
+    border-radius: 8px;
+    background: var(--kw-fond);
+    color: var(--kw-encre);
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+}
+.kw-sources a:hover { background: #e3eae4; }
+.kw-sources a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
+.kw-sources svg { flex: 0 0 auto; width: 13px; height: 13px; color: var(--kw-foret); }
+.kw-note { margin: .55rem 0 0; font-size: .76rem; line-height: 1.4; color: var(--kw-gris); }
+
+/* Suggestions de départ */
+.kw-suggestions { display: flex; flex-wrap: wrap; gap: .45rem; margin: -.2rem 0 1rem 2.4rem; }
+.kw-suggestions button {
+    padding: .5rem .8rem;
+    border: 1.5px solid var(--kw-foret);
+    border-radius: 999px;
+    background: var(--kw-blanc);
+    color: var(--kw-foret);
+    font: inherit;
+    font-size: .84rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+.kw-suggestions button:hover { background: var(--kw-foret); color: var(--kw-blanc); }
+.kw-suggestions button:focus-visible { outline: 3px solid var(--kw-or); outline-offset: 2px; }
+
+/* Réflexion en cours */
+.kw-attente { display: flex; align-items: center; gap: .6rem; }
+.kw-points { display: inline-flex; gap: 4px; }
+.kw-points i { width: 7px; height: 7px; border-radius: 50%; background: var(--kw-foret); animation: kw-point 1.2s infinite ease-in-out; }
+.kw-points i:nth-child(2) { animation-delay: .15s; }
+.kw-points i:nth-child(3) { animation-delay: .3s; }
+@keyframes kw-point { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.kw-etape { font-size: .84rem; color: var(--kw-gris); }
+
+/* Saisie */
+.kw-pied { padding: .65rem .85rem calc(.7rem + env(safe-area-inset-bottom, 0px)); background: var(--kw-blanc); border-top: 1px solid var(--kw-trait); }
+.kw-form {
+    display: flex;
+    align-items: flex-end;
+    gap: .5rem;
+    padding: .35rem .35rem .35rem .95rem;
+    border: 1.5px solid var(--kw-trait);
+    border-radius: 18px;
+    background: var(--kw-blanc);
+    transition: border-color .2s;
+}
+.kw-form:focus-within { border-color: var(--kw-foret); }
+.kw-saisie {
+    flex: 1 1 auto;
+    min-height: 40px;
+    max-height: 120px;
+    padding: .55rem 0;
+    border: 0;
+    outline: 0;
+    resize: none;
+    background: transparent;
+    color: var(--kw-encre);
+    font: inherit;
+    font-size: 16px; /* évite le zoom automatique d'iOS */
+    line-height: 1.4;
+}
+.kw-saisie::placeholder { color: #8a978f; }
+.kw-envoyer {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--kw-or);
+    color: var(--kw-foret);
+    cursor: pointer;
+    transition: transform .15s, opacity .2s;
+}
+.kw-envoyer:hover { transform: scale(1.05); }
+.kw-envoyer:disabled { opacity: .45; cursor: default; transform: none; }
+.kw-envoyer:focus-visible { outline: 3px solid var(--kw-foret); outline-offset: 2px; }
+.kw-envoyer svg { width: 20px; height: 20px; }
+.kw-mentions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem .75rem; margin: .5rem .2rem 0; font-size: .72rem; line-height: 1.35; color: var(--kw-gris); }
+.kw-mentions a { color: var(--kw-foret); font-weight: 700; text-decoration: none; }
+.kw-mentions a:hover { text-decoration: underline; }
+
+.kw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Mobile : plein écran ---------- */
+@media (max-width: 767.98px) {
+    .kw-panel {
+        inset: 0;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        animation-name: kw-monte;
+    }
+    @keyframes kw-monte { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .kw-tete { padding-top: calc(.85rem + env(safe-area-inset-top, 0px)); }
+    .kw-bulle { max-width: 88%; }
+    .kw-suggestions { margin-left: 0; }
+    html.kw-open, html.kw-open body { overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kw-fab, .kw-panel, .kw-points i, .kw-fil { animation: none !important; transition: none !important; scroll-behavior: auto; }
+}
+@media print { .kw { display: none; } }

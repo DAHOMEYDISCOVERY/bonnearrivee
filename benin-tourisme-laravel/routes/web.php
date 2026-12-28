@@ -314,6 +314,15 @@ Route::view('/checklist', 'pages.checklist', [
     'customContent' => null,
 ])->name('checklist');
 
+// Page « Vous êtes hors ligne » de l'application installable (servie par public/sw.js sans réseau).
+Route::view('/hors-ligne', 'pages.hors-ligne', [
+    'title' => 'Vous êtes hors ligne | Bonne Arrivée',
+    'description' => 'Pages de Bonne Arrivée consultables sans connexion.',
+    'activeMenu' => null,
+    'headProfile' => 'standard',
+    'customContent' => null,
+])->name('hors-ligne');
+
 Route::view('/a-propos', 'pages.a-propos.index', [
     'title' => 'À propos — Bonne Arrivée',
     'description' => 'Bonne Arrivée, Portail du Tourisme et de l’Attractivité au Bénin : un site d’information ; les services pratiques sont assurés par les partenaires de son écosystème.',
@@ -350,6 +359,10 @@ Route::get('/langue/{loc}', function (string $loc) {
  * chemin auprès du registre des pages. Les URL du miroir sont conservées à
  * l'identique, sans « index.html » ni extension.
  */
+// KWAABO, le guide virtuel : questions du chat (POST, voir KwaaboController et config/kwaabo.php).
+Route::post('/kwaabo/question', [\App\Http\Controllers\KwaaboController::class, 'question'])
+    ->middleware('throttle:20,1')->name('kwaabo.question');
+
 // Lettre mensuelle : inscription (POST), confirmation et désinscription par lien.
 Route::post('/lettre/inscription', [\App\Http\Controllers\NewsletterController::class, 'inscrire'])
     ->middleware('throttle:6,1')->name('lettre.inscription');

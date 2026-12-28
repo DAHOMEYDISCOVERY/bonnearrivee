@@ -6,6 +6,9 @@
  * Fichier généré ; textes de l’auteur, typographie française appliquée.
  * Clés : n, titre (H1), seo (titre Google), theme, image (base dans /assets/img),
  * ref / ref_label (fiche de référence du site), chapo, html, minutes, sommaire, description.
+ * Clés facultatives par article : date (AAAA-MM-JJ, date de publication ; l'article reste
+ * invisible et répond 404 avant ce jour, heure du Bénin) et auteur. Sans elles, on prend
+ * la date et l'auteur communs ci-dessous. Voir App\Support\Conseils.
  */
 
 return [
@@ -18,6 +21,7 @@ return [
         'sur-place' => ['libelle' => 'Vivre sur place', 'couleur' => '#b4472c'],
         'destinations' => ['libelle' => 'Destinations et itinéraires', 'couleur' => '#3b4a8c'],
         'famille' => ['libelle' => 'En famille', 'couleur' => '#8c4f8e'],
+        'evenements' => ['libelle' => 'Actualités et événements', 'couleur' => '#9b2d30'],
     ],
     'articles' => [
         'le-benin-est-il-sur' => [
@@ -1001,6 +1005,91 @@ return [
 <h2 id="la-sante-en-deux-mots">La santé, en deux mots</h2>
 <p>Le paludisme est présent partout au Bénin. Consultez un médecin spécialisé en santé du voyage environ six semaines avant le départ, pour le traitement préventif et les vaccins adaptés à l’âge de chaque enfant. Sur place, répulsif, vêtements longs le soir et moustiquaire. À la moindre fièvre, on consulte.</p>
 <p>Nous l’avons vécu : notre fille a eu le paludisme, elle a été très bien et très vite soignée, et s’est remise en quelques jours. Il y a de bons médecins à Cotonou. Pour en savoir plus, lisez notre article complet sur les voyages en famille au Bénin.</p>',
+        ],
+        'tourisme-2027-accompagnement-numerique-des-touristes' => [
+            'n' => 40,
+            'date' => '2026-12-28',
+            'auteur' => 'La rédaction',
+            'titre' => 'Tourisme au Bénin en 2027 : une plateforme innove pour l’accompagnement numérique des touristes',
+            'seo' => 'Tourisme au Bénin en 2027 : l’accompagnement numérique des touristes',
+            'description' => 'Vodun Days 2027, dates, gratuité, conseils : bonnearrivee.bj réunit les réponses aux questions des voyageurs, avant et pendant leur séjour au Bénin.',
+            'theme' => 'evenements',
+            'image' => 'vodun',
+            'ref' => '/checklist',
+            'ref_label' => 'La checklist de voyage',
+            'minutes' => 3,
+            'sommaire' => [],
+            'chapo' => 'À l’approche des Vodun Days, bonnearrivee.bj répond aux questions des voyageurs avant leur départ et pendant leur séjour.',
+            'html' => '<p>Les Vodun Days se tiennent du samedi 2 au samedi 9 janvier 2027 à Ouidah. Pour la première fois, l’événement dure huit jours, contre trois jusqu’ici. L’édition 2026 avait réuni 740 668 participants estimés, venus de 56 pays, dont 19,5 % d’étrangers, selon l’INStaD. Avec un tel succès, les questions des voyageurs se multiplient. Quelles dates retenir ? Faut-il payer ? Où dormir, comment se déplacer, <a href="/conseils-voyage/que-mettre-dans-sa-valise">que mettre dans sa valise</a> ?</p>
+<p>Une partie des réponses est connue. La Fête annuelle des religions traditionnelles tombe cette année le vendredi 8 janvier, en plein festival. Ce soir-là, à partir de 19 h, l’Arène de Ouidah accueille la Grande Cérémonie Vodun, suivie du spectacle Les Voix du Patrimoine. L’accès aux animations et aux spectacles est gratuit, dans la limite des places disponibles. Seul le Temple des Pythons est payant, à 2 000 FCFA. Des places VIP, à 10 000 ou 20 000 FCFA selon le spectacle, se réservent sur <a href="https://boutique.vodundays.bj" target="_blank" rel="noopener">boutique.vodundays.bj</a>. Les parkings, les navettes et les conditions de circulation seront publiés sur <a href="https://vodundays.bj" target="_blank" rel="noopener">vodundays.bj</a>.</p>
+<p>Pour un touriste qui prépare son voyage, cela fait beaucoup de sources à recouper, souvent dans une langue qui n’est pas la sienne. C’est ce travail que bonnearrivee.bj veut lui épargner. Le portail touristique consacré au Bénin réunit au même endroit des fiches de conseils, une <a href="/checklist">checklist de voyage</a> et un guide virtuel fondé sur l’intelligence artificielle, pensé comme un compagnon du voyageur. Ce guide est conçu pour ne s’appuyer que sur les informations vérifiées de la plateforme : il ne cherche pas à répondre à tout, il répond avec ce qui a été contrôlé. <a href="/conseils-voyage/que-mettre-dans-sa-valise">La fiche sur la valise</a>, par exemple, détaille les papiers à vérifier, les précautions de santé, la tenue attendue dans les couvents et les temples, et même ce qu’il est inutile d’emporter : du tissu et des couturiers, on en trouve partout.</p>
+<p>Le numérique ne fait pas tout. Le site met aussi les visiteurs en relation avec un conseiller, joignable gratuitement par téléphone ou sur WhatsApp. Pour un voyageur qui hésite sur un trajet, une tenue ou une date, une réponse humaine reste souvent la plus rapide.</p>
+<p>L’enjeu dépasse Ouidah. Les organisateurs invitent les festivaliers à prolonger leur séjour vers Porto-Novo, Abomey, Ganvié ou Grand-Popo. Plus un visiteur arrive préparé, plus il a de chances de voir le reste du pays.</p>
+<p>La plateforme <a href="/">bonnearrivee.bj</a> est ouverte à tous les voyageurs. Un conseiller répond gratuitement, par téléphone ou sur WhatsApp, au +229 01 67 11 01 10.</p>',
+        ],
+        'vodun-days-2027-ce-qu-il-faut-savoir' => [
+            'n' => 41,
+            'date' => '2026-12-28',
+            'auteur' => 'La rédaction',
+            'titre' => 'Vodun Days 2027 : ce qu’il faut savoir avant de partir pour Ouidah',
+            'seo' => 'Vodun Days 2027 : dates, programme et conseils pour Ouidah',
+            'description' => 'Du 2 au 9 janvier 2027 à Ouidah : spectacles à l’Arène, animations, gratuité, places VIP, visa et valise. Ce qu’il faut savoir avant de partir.',
+            'theme' => 'evenements',
+            'image' => 'egungun',
+            'ref' => '/benin-en-fete/vodun-days',
+            'ref_label' => 'Les Vodun Days',
+            'minutes' => 4,
+            'sommaire' => [['les-dates', 'Les dates'], ['le-soir-a-l-arene', 'Le soir, à l’Arène'], ['le-jour-dans-la-ville', 'Le jour, dans la ville'], ['les-questions-qu-on-nous-pose', 'Les questions qu’on nous pose'], ['prolonger-le-sejour', 'Prolonger le séjour']],
+            'chapo' => 'Depuis quelques semaines, les questions arrivent de partout : quelles dates, est-ce payant, faut-il dormir sur place, comment s’habiller ? Voici ce que le programme officiel permet de répondre.',
+            'html' => '<h2 id="les-dates">Les dates</h2>
+<p>La quatrième édition se tient du samedi 2 au samedi 9 janvier 2027, à Ouidah, à une quarantaine de kilomètres de Cotonou. Depuis l’aéroport, comptez environ une heure de route, selon la circulation. La Fête des religions traditionnelles tombe le vendredi 8 janvier. Les jeudi 7 et vendredi 8 sont fériés, les 4, 5 et 6 restent des jours ouvrés.</p>
+<h2 id="le-soir-a-l-arene">Le soir, à l’Arène</h2>
+<p>Face à l’océan, sept rendez-vous rythment la semaine. Vodun Sunset ouvre le samedi 2, dès 17 h 30. Viennent ensuite Terre sacrée le dimanche 3, Feu du ciel le lundi 4, Gardiens de la nuit le mardi 5 et Esprits des ancêtres le jeudi 7. Le vendredi 8, à partir de 19 h, la Grande Cérémonie Vodun réunit dignitaires, adeptes et représentants de couvents venus de tout le pays, avant le spectacle Les Voix du Patrimoine. Apothéose clôt la semaine le samedi 9, dès 16 h. Le mercredi 6, pas de spectacle à l’Arène : la forêt sacrée de Kpassè reste animée jusqu’à 23 h.</p>
+<h2 id="le-jour-dans-la-ville">Le jour, dans la ville</h2>
+<p>Les Egungun sortent à la place Maro, les Zangbéto à l’esplanade du Fort français, et les divinités de la forêt sacrée de Kpassè. La place Ninsouxwé accueille des danses traditionnelles les 2, 7 et 9 janvier, à partir de 21 h. Les couvents Mami-Dan, à Toligbé, et Sakpata, à Zoungbodji, proposent des visites accompagnées tous les jours de 10 h à 18 h 30. Le Temple des Pythons ouvre de 8 h à 19 h. Le village des festivités, près de la Porte du Non-Retour, ouvre dès 10 h, avec des DJ en soirée.</p>
+<h2 id="les-questions-qu-on-nous-pose">Les questions qu’on nous pose</h2>
+<p><strong>C’est payant ?</strong> L’accès aux animations, au village et aux couvents est gratuit, à l’exception du Temple des Pythons (2 000 FCFA). L’accès général aux soirées de l’Arène est gratuit dans la limite des places disponibles. Les places VIP coûtent 10 000 FCFA pour Terre sacrée, Feu du ciel, Gardiens de la nuit et la Grande Cérémonie Vodun, et 20 000 FCFA pour Vodun Sunset, Esprits des ancêtres et Apothéose. Elles se réservent sur <a href="https://boutique.vodundays.bj" target="_blank" rel="noopener">boutique.vodundays.bj</a>.</p>
+<p><strong>Comment se déplacer ?</strong> Des aménagements de circulation et de stationnement sont prévus. Les informations sur les parkings et les navettes seront publiées sur <a href="https://vodundays.bj" target="_blank" rel="noopener">vodundays.bj</a>. Arrivez avant l’heure annoncée, surtout les 7 et 8 janvier.</p>
+<p><strong>Où dormir ?</strong> À Ouidah, à Cotonou ou le long du littoral. Réservez dès maintenant.</p>
+<p><strong>Quels papiers ?</strong> Les voyageurs soumis au visa le demandent en ligne sur <a href="https://evisa.bj" target="_blank" rel="noopener">evisa.bj</a> : 50 € pour 30 jours en entrée simple. Le carnet de vaccination n’est plus contrôlé à l’entrée, mais le vaccin contre la fièvre jaune et la prévention du paludisme restent recommandés.</p>
+<p><strong>Que mettre dans la valise ?</strong> Une tenue adaptée, épaules et genoux couverts, des chaussures confortables, de l’eau, une protection solaire. Janvier est la saison sèche dans le sud. Le détail est dans notre fiche : <a href="/conseils-voyage/que-mettre-dans-sa-valise">que mettre dans sa valise</a>.</p>
+<p><strong>Peut-on photographier ?</strong> Dans les lieux de culte, suivez les indications des dignitaires et demandez l’autorisation avant toute prise de vue.</p>
+<h2 id="prolonger-le-sejour">Prolonger le séjour</h2>
+<p>Huit jours laissent le temps de voir le reste du pays : Porto-Novo, Abomey, Ganvié, Grand-Popo.</p>
+<p>La plateforme <a href="/">bonnearrivee.bj</a> conseille gratuitement les touristes avant et pendant leur séjour. Vous y trouvez la <a href="/checklist">checklist de voyage</a>, et un conseiller répond gratuitement, par téléphone ou sur WhatsApp, au +229 01 67 11 01 10. Vous pouvez également contacter notre partenaire commercial, l’agence <a href="https://dahomeydiscovery.com/fr" target="_blank" rel="noopener">Dahomey Discovery</a>, au +229 01 67 11 02 20.</p>',
+        ],
+        'vodun-days-2028-dates-programme' => [
+            'n' => 42,
+            'date' => '2027-01-10',
+            'auteur' => 'La rédaction',
+            'titre' => 'Vodun Days 2028 : dates, programme et préparatifs à Ouidah',
+            'seo' => 'Vodun Days 2028 : dates, programme et préparatifs à Ouidah',
+            'description' => 'Dates des Vodun Days 2028, durée, programme, tarifs, affluence et préparatifs : ce que l’on sait, et ce que l’on ne sait pas encore.',
+            'theme' => 'evenements',
+            'image' => 'zangbeto',
+            'ref' => '/benin-en-fete/vodun-days',
+            'ref_label' => 'Les Vodun Days',
+            'minutes' => 4,
+            'sommaire' => [['quelles-sont-les-dates-des-vodun-days-2028', 'Quelles sont les dates des Vodun Days 2028 ?'], ['combien-de-jours-durera-l-edition-2028', 'Combien de jours durera l’édition 2028 ?'], ['que-peut-on-s-attendre-a-y-trouver', 'Que peut-on s’attendre à y trouver ?'], ['est-ce-que-c-est-payant', 'Est-ce que c’est payant ?'], ['pourquoi-y-penser-des-maintenant', 'Pourquoi y penser dès maintenant ?'], ['que-prevoir-pour-le-voyage', 'Que prévoir pour le voyage ?'], ['ou-suivre-les-annonces-officielles', 'Où suivre les annonces officielles ?'], ['et-si-je-veux-prolonger-mon-sejour', 'Et si je veux prolonger mon séjour ?']],
+            'chapo' => 'Les Vodun Days 2027 ne sont pas encore commencés que les voyageurs pensent déjà à 2028. C’est logique : pour venir de Guyane, des Antilles, du Brésil ou d’Europe, il faut réserver un vol et une chambre longtemps à l’avance. Voici ce que l’on sait, et ce que l’on ne sait pas encore.',
+            'html' => '<h2 id="quelles-sont-les-dates-des-vodun-days-2028">Quelles sont les dates des Vodun Days 2028 ?</h2>
+<p>Les organisateurs ne les ont pas annoncées. Ce que l’on peut dire, c’est que l’événement revient chaque mois de janvier à Ouidah, dans le sud du Bénin. Il a eu lieu les 9 et 10 janvier 2024, du 9 au 11 janvier 2025, du 8 au 10 janvier 2026, puis du 2 au 9 janvier 2027.</p>
+<p>Le dossier de presse 2027 indique que la Fête annuelle des religions traditionnelles est fixée au deuxième vendredi de janvier. Si cette règle s’applique en 2028, la fête tomberait le vendredi 14 janvier 2028. Il s’agit d’un calcul de notre part, pas d’une annonce officielle. Attendez la confirmation avant d’acheter un billet d’avion non remboursable.</p>
+<h2 id="combien-de-jours-durera-l-edition-2028">Combien de jours durera l’édition 2028 ?</h2>
+<p>Rien n’est annoncé. L’édition 2027 est la première sur huit jours, contre trois auparavant. Les organisateurs n’ont pas dit si ce format sera reconduit.</p>
+<h2 id="que-peut-on-s-attendre-a-y-trouver">Que peut-on s’attendre à y trouver ?</h2>
+<p>On peut se baser sur le programme 2027, en gardant en tête qu’il peut changer. À l’Arène de Ouidah, face à l’Atlantique, des spectacles chaque soir autour de la Grande Cérémonie Vodun. En ville, des sorties d’Egungun et de Zangbéto à la place Maro et à l’esplanade du Fort français, et des animations dans la forêt sacrée de Kpassè. Les couvents Mami-Dan et Sakpata proposent des visites accompagnées, et le village des festivités, près de la Porte du Non-Retour, réunit artisans, créateurs et restaurateurs.</p>
+<h2 id="est-ce-que-c-est-payant">Est-ce que c’est payant ?</h2>
+<p>En 2027, l’accès aux animations, au village et aux couvents est gratuit, sauf le Temple des Pythons (2 000 FCFA). L’accès général aux soirées de l’Arène est gratuit dans la limite des places disponibles. Des places VIP, à 10 000 ou 20 000 FCFA par spectacle, se réservent sur <a href="https://boutique.vodundays.bj" target="_blank" rel="noopener">boutique.vodundays.bj</a>. Ces tarifs valent pour 2027, ceux de 2028 ne sont pas connus.</p>
+<h2 id="pourquoi-y-penser-des-maintenant">Pourquoi y penser dès maintenant ?</h2>
+<p>Parce que l’événement grandit vite. L’INStaD a estimé la fréquentation à 97 000 participants en 2024, plus de 435 000 en 2025 et 740 668 en 2026, venus de 56 pays. Les hébergements de Ouidah, de Cotonou et du littoral se remplissent d’autant plus tôt, et la circulation à Ouidah est réglementée pendant le festival.</p>
+<h2 id="que-prevoir-pour-le-voyage">Que prévoir pour le voyage ?</h2>
+<p>Les voyageurs soumis au visa le demandent en ligne sur <a href="https://evisa.bj" target="_blank" rel="noopener">evisa.bj</a>. En 2027, le tarif est de 50 € pour 30 jours en entrée simple. Janvier est la saison sèche dans le sud. Dans les lieux de culte, il faut une tenue adaptée, épaules et genoux couverts, et demander l’autorisation avant de photographier. Le détail de la valise est dans notre fiche : <a href="/conseils-voyage/que-mettre-dans-sa-valise">que mettre dans sa valise</a>.</p>
+<h2 id="ou-suivre-les-annonces-officielles">Où suivre les annonces officielles ?</h2>
+<p>Les dates et le programme sont publiés sur <a href="https://vodundays.bj" target="_blank" rel="noopener">vodundays.bj</a>, et des idées de séjour sur <a href="https://benintourisme.bj" target="_blank" rel="noopener">benintourisme.bj</a>. Bonne Arrivée relaie les informations pour les voyageurs et met à jour sa <a href="/checklist">checklist de voyage</a> au fil des annonces.</p>
+<h2 id="et-si-je-veux-prolonger-mon-sejour">Et si je veux prolonger mon séjour ?</h2>
+<p>Les organisateurs invitent les festivaliers à poursuivre vers Porto-Novo, Abomey, Ganvié ou Grand-Popo. Prévoyez quelques jours de plus, surtout si vous venez de loin.</p>
+<p>La plateforme <a href="/">bonnearrivee.bj</a> accompagne les touristes avant et pendant leur séjour. Un conseiller répond gratuitement, par téléphone ou sur WhatsApp, au +229 01 67 11 01 10.</p>',
         ],
     ],
 ];

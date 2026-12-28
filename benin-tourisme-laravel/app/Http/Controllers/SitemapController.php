@@ -33,7 +33,7 @@ final class SitemapController extends Controller
         // Pages internes (rédaction, débogage) que Google ne doit pas indexer.
         // Elles portent déjà `<meta robots="noindex">`, on les retire aussi ici
         // pour ne pas gaspiller le crawl budget.
-        $excluded = ['/fiche-de-relecture'];
+        $excluded = ['/fiche-de-relecture', '/hors-ligne'];
 
         $paths = [];
         foreach ($this->pages->all() as $path => $_page) {
@@ -62,7 +62,8 @@ final class SitemapController extends Controller
         }
         // Rubrique « Le Bénin en questions ».
         $paths[] = '/conseils-voyage';
-        foreach (array_keys((require resource_path('data/conseils.php'))['articles']) as $slug) {
+        // Articles déjà publiés seulement (publication programmée : clé « date »).
+        foreach (array_keys(\App\Support\Conseils::publies()) as $slug) {
             $paths[] = '/conseils-voyage/'.$slug;
         }
 

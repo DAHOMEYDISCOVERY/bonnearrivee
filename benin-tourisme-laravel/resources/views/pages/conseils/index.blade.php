@@ -3,13 +3,16 @@
 @extends('layouts.app')
 
 @php
-    $cv = require resource_path('data/conseils.php');
+    $cv = \App\Support\Conseils::donnees();
+    // Seuls les articles déjà publiés apparaissent (publication programmée : clé « date »).
+    $cv['articles'] = \App\Support\Conseils::publies();
     $css = public_path('assets/ba-conseils.css');
     $parTheme = [];
     foreach ($cv['articles'] as $s => $a) {
         $parTheme[$a['theme']][$s] = $a;
     }
-    $une = 'le-benin-est-il-sur';
+    // À la une : la nouveauté la plus récente, sinon l'article d'ouverture de la rubrique.
+    $une = array_key_first(\App\Support\Conseils::nouveautes()) ?? 'le-benin-est-il-sur';
     $u = $cv['articles'][$une];
     $ld = [
         '@context' => 'https://schema.org',

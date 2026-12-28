@@ -109,6 +109,8 @@
 @foreach ($__legal as $__l)
                 <li><a href="{{ $__l['url'] }}">{{ $__l['label'] }}</a></li>
 @endforeach
+                {{-- Rouvre les réglages des cookies (modale de site-utils). --}}
+                <li><button type="button" data-ba-consent-ouvrir aria-haspopup="dialog" aria-controls="ba-consent-modal">Gérer les cookies</button></li>
             </ul>
 @if (! empty($__credit['label']))
             <p class="footer-bas-credit"><span class="footer-bas-credit__part">{{ $__credit['prefix'] ?? 'Site édité et réalisé par' }} @if (! empty($__credit['url']))<a href="{{ $__credit['url'] }}" target="_blank" rel="noopener">{{ $__credit['label'] }}</a>@else<strong>{{ $__credit['label'] }}</strong>@endif</span></p>
@@ -133,6 +135,10 @@
         if (document.readyState === 'complete') scan(); else window.addEventListener('load', scan);
     })();
     </script>
+    {{-- KWAABO, le guide virtuel (bouton de chat) : voir components/kwaabo.blade.php. --}}
+    <x-kwaabo />
+    {{-- Application installable (PWA) : service worker et invitation à l'installer. --}}
+    @include('partials.pwa')
     {{-- Textes justifiés sur tout le site, mobile compris. Chaque bloc de texte de plusieurs lignes
          passe en justifié, y compris ceux que des styles plus anciens forçaient à gauche. Pour limiter
          les blancs entre les mots, la césure française (ba-cesure.js) ajoute des points de coupure

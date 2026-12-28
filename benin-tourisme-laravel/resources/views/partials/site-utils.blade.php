@@ -8,17 +8,46 @@
 {{-- Skip link (positionne en haut du DOM, visible au focus clavier) --}}
 <a class="ba-skip" href="#main-content">Aller au contenu principal</a>
 
-{{-- Bouton flottant "Parametrer les cookies" (equivalent CMP Woody eskalad,
-     position: left, revoke_label: "Parametrer les cookies") --}}
-<button type="button" class="ba-consent-btn" aria-haspopup="dialog" aria-controls="ba-consent-modal" aria-label="Paramétrer les cookies">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2a10 10 0 1 0 10 10c0-.46-.03-.92-.09-1.36a3 3 0 0 1-4.24-4.24A10 10 0 0 0 12 2z"/>
-        <circle cx="8.5" cy="10.5" r="1.2" fill="currentColor"/>
-        <circle cx="15.5" cy="14.5" r="1.2" fill="currentColor"/>
-        <circle cx="11" cy="16" r="1.1" fill="currentColor"/>
-    </svg>
-    <span class="ba-consent-btn__label">Paramétrer les cookies</span>
-</button>
+{{-- Cookies : plus de bouton flottant (sa place en bas à gauche revient au chat KWAABO).
+     À la première visite, un bandeau propose d'accepter, de refuser ou de personnaliser ;
+     ensuite, les réglages se rouvrent par le lien « Gérer les cookies » du bas de page
+     (ou tout élément portant data-ba-consent-ouvrir). --}}
+<div class="ba-cookies" id="ba-cookies" role="region" aria-labelledby="ba-cookies-titre" data-ba-just="non" hidden>
+    <p class="ba-cookies__titre" id="ba-cookies-titre">Cookies et confidentialité</p>
+    <p class="ba-cookies__txt">Bonne Arrivée utilise des cookies pour mesurer la fréquentation et afficher des contenus d'autres sites, comme des vidéos ou des cartes. Les cookies essentiels au fonctionnement du site restent toujours actifs. <a href="/mentions-legales">En savoir plus</a></p>
+    <div class="ba-cookies__actions">
+        <button type="button" class="ba-cookies__btn ba-cookies__btn--lien" data-ba-consent-ouvrir>Personnaliser</button>
+        <button type="button" class="ba-cookies__btn ba-cookies__btn--contour" data-action="reject">Tout refuser</button>
+        <button type="button" class="ba-cookies__btn ba-cookies__btn--plein" data-action="accept">Tout accepter</button>
+    </div>
+</div>
+<style>
+.ba-cookies{box-sizing:border-box;position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));z-index:1100;width:min(640px,calc(100% - 2rem));translate:-50% 0;padding:1.25rem 1.35rem 1.15rem;border-radius:20px;background:#fff;color:#17231d;box-shadow:0 28px 64px -18px rgba(11,61,44,.42),0 3px 10px rgba(11,61,44,.12);animation:ba-cookies-entree .4s cubic-bezier(.2,.8,.25,1)}
+.ba-cookies[hidden]{display:none}
+@keyframes ba-cookies-entree{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.ba-cookies__titre{margin:0 0 .35rem;font-size:1.05rem;font-weight:800;line-height:1.25;color:#0b3d2c}
+.ba-cookies__txt{margin:0;font-size:.9rem;line-height:1.55;text-align:left!important;color:#2f3d35}
+.ba-cookies__txt a{color:#0b3d2c;font-weight:700;text-decoration:underline;text-decoration-color:#e9b32a;text-decoration-thickness:2px;text-underline-offset:3px}
+.ba-cookies__actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.55rem;margin-top:1rem}
+.ba-cookies__btn{min-height:44px;padding:.6rem 1.15rem;border-radius:999px;font:inherit;font-size:.9rem;font-weight:700;line-height:1.2;cursor:pointer;transition:background-color .2s,color .2s}
+.ba-cookies__btn--lien{margin-right:auto;padding-left:0;padding-right:0;border:0;background:none;color:#0b3d2c;text-decoration:underline;text-underline-offset:3px}
+.ba-cookies__btn--contour{border:1.5px solid #0b3d2c;background:#fff;color:#0b3d2c}
+.ba-cookies__btn--contour:hover{background:#0b3d2c;color:#fff}
+.ba-cookies__btn--plein{border:1.5px solid #0b3d2c;background:#0b3d2c;color:#fff}
+.ba-cookies__btn--plein:hover{background:#0f5139}
+.ba-cookies__btn:focus-visible{outline:3px solid #e9b32a;outline-offset:2px}
+/* Tant que le bandeau est affiché, les boutons flottants s'effacent pour ne pas le gêner. */
+html.ba-cookies-ouvert .kw-fab,html.ba-cookies-ouvert .ba-eco{visibility:hidden}
+/* Lien « Gérer les cookies » du bas de page : même apparence que les autres liens. */
+.footer-bas-liens button[data-ba-consent-ouvrir]{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.footer-bas-liens button[data-ba-consent-ouvrir]:hover{text-decoration:underline}
+@media (max-width:767.98px){
+  .ba-cookies{bottom:0;width:100%;border-radius:20px 20px 0 0;padding:1.15rem 1.15rem calc(1rem + env(safe-area-inset-bottom,0px))}
+  .ba-cookies__actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .ba-cookies__btn--lien{grid-column:1/-1;order:3;margin:0;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){.ba-cookies{animation:none}}
+</style>
 
 {{-- Modale de consentement (cachee par defaut, ouverte par le bouton) --}}
 <div class="ba-consent-modal" id="ba-consent-modal" role="dialog" aria-modal="true" aria-labelledby="ba-consent-title" hidden>
@@ -100,14 +129,18 @@
         });
     });
 
-// --- Modale de consentement cookies -----------------------------------
-    var consentBtn = document.querySelector('.ba-consent-btn');
+// --- Consentement cookies : bandeau de première visite + modale de réglages ----
     var consentModal = document.getElementById('ba-consent-modal');
-    if (consentBtn && consentModal) {
+    var banniere = document.getElementById('ba-cookies');
+    if (consentModal) {
         var STORAGE = 'ba-consent-v1';
         var toggles = consentModal.querySelectorAll('input[type="checkbox"][data-cat]');
+        var retourFocus = null;
         function loadPrefs() {
             try { return JSON.parse(localStorage.getItem(STORAGE) || '{}'); } catch (e) { return {}; }
+        }
+        function aDejaChoisi() {
+            try { return localStorage.getItem(STORAGE) !== null; } catch (e) { return true; }
         }
         function savePrefs(prefs) {
             try { localStorage.setItem(STORAGE, JSON.stringify(prefs)); } catch (e) {}
@@ -117,7 +150,12 @@
                 t.checked = !!prefs[t.dataset.cat];
             });
         }
+        function masquerBanniere() {
+            if (banniere) banniere.hidden = true;
+            document.documentElement.classList.remove('ba-cookies-ouvert');
+        }
         function open() {
+            retourFocus = document.activeElement;
             applyPrefs(loadPrefs());
             consentModal.hidden = false;
             document.body.style.overflow = 'hidden';
@@ -127,9 +165,28 @@
         function close() {
             consentModal.hidden = true;
             document.body.style.overflow = '';
-            consentBtn.focus();
+            if (retourFocus && retourFocus.focus && document.contains(retourFocus)) retourFocus.focus();
         }
-        consentBtn.addEventListener('click', open);
+        function choisir(action) {
+            var prefs = {};
+            if (action === 'accept') {
+                toggles.forEach(function (t) { prefs[t.dataset.cat] = true; });
+            } else if (action === 'reject') {
+                toggles.forEach(function (t) { prefs[t.dataset.cat] = false; });
+            } else {
+                toggles.forEach(function (t) { prefs[t.dataset.cat] = t.checked; });
+            }
+            savePrefs(prefs);
+            applyPrefs(prefs);
+            masquerBanniere();
+        }
+        // Ouverture des réglages depuis le bandeau, le bas de page ou toute autre page.
+        document.addEventListener('click', function (e) {
+            var ouvrir = e.target && e.target.closest ? e.target.closest('[data-ba-consent-ouvrir]') : null;
+            if (!ouvrir) return;
+            e.preventDefault();
+            open();
+        });
         consentModal.querySelectorAll('[data-close]').forEach(function (el) {
             el.addEventListener('click', close);
         });
@@ -138,20 +195,20 @@
         });
         consentModal.querySelectorAll('[data-action]').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                var action = btn.dataset.action;
-                var prefs = {};
-                if (action === 'accept') {
-                    toggles.forEach(function (t) { prefs[t.dataset.cat] = true; });
-                } else if (action === 'reject') {
-                    toggles.forEach(function (t) { prefs[t.dataset.cat] = false; });
-                } else if (action === 'save') {
-                    toggles.forEach(function (t) { prefs[t.dataset.cat] = t.checked; });
-                }
-                savePrefs(prefs);
-                applyPrefs(prefs);
+                choisir(btn.dataset.action);
                 close();
             });
         });
+        if (banniere) {
+            banniere.querySelectorAll('[data-action]').forEach(function (btn) {
+                btn.addEventListener('click', function () { choisir(btn.dataset.action); });
+            });
+            // Première visite : le bandeau s'affiche tant qu'aucun choix n'est enregistré.
+            if (!aDejaChoisi()) {
+                banniere.hidden = false;
+                document.documentElement.classList.add('ba-cookies-ouvert');
+            }
+        }
     }
 })();
 </script>
