@@ -287,7 +287,7 @@
         }, 4500);
 
         var ctrl = window.AbortController ? new AbortController() : null;
-        var delai = setTimeout(function () { if (ctrl) ctrl.abort(); }, 100000);
+        var delai = setTimeout(function () { if (ctrl) ctrl.abort(); }, 140000);
 
         fetch(cfg.url, {
             method: 'POST',

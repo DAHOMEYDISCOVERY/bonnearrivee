@@ -29,9 +29,9 @@ final class Kwaabo
         'zh' => 'chinois simplifié (简体中文)',
     ];
 
-    private const PAGES_MAX = 6;
+    private const PAGES_MAX = 10;
 
-    private const EXTRAIT_MAX = 3200;
+    private const EXTRAIT_MAX = 2400;
 
     private float $debut = 0.0;
 
@@ -59,18 +59,29 @@ final class Kwaabo
         $web = ['texte' => '', 'sources' => []];
 
         if ($type === 'question') {
-            // 2. Parcourir le site : pages les plus pertinentes, puis lecture par Haiku.
+            // 2. Parcourir le site : pages les plus pertinentes.
             $pages = $this->chercherSite($plan['requetes'], $locale);
             $pagesLues = array_keys($pages);
-            if ($pages !== []) {
-                $lecture = $this->lire($plan['question'], $pages);
-                $faitsSite = $lecture['faits'];
-                $suffisant = $lecture['suffisant'];
-            }
 
-            // 3. Réponse incomplète ou maigre dans le site : recherche sur le web.
-            if ((! $suffisant || count($faitsSite) < 3) && config('kwaabo.recherche_web') && $this->ecoule() < 35) {
-                $web = $this->chercherWeb($plan['question']);
+            // 3. En même temps : lecture des pages (Haiku) et recherche sur le web (Haiku + recherche web).
+            //    Le web complète toujours le site (détails pratiques, actualité) ; la rédaction privilégie le site.
+            $appels = [];
+            $lecture = $pages !== [] ? $this->lirePreparer($plan['question'], $pages) : null;
+            if ($lecture) {
+                $appels['lire'] = $lecture['payload'];
+            }
+            $recherche = config('kwaabo.recherche_web') ? $this->webPreparer($plan['question']) : null;
+            if ($recherche) {
+                $appels['web'] = $recherche['payload'];
+            }
+            $reponses = $this->claude->plusieurs($appels, 40);
+            if ($lecture && is_array($reponses['lire'] ?? null)) {
+                $lu = $this->lireLire($reponses['lire'], $lecture['ids']);
+                $faitsSite = $lu['faits'];
+                $suffisant = $lu['suffisant'];
+            }
+            if ($recherche && is_array($reponses['web'] ?? null)) {
+                $web = $this->webTerminer($reponses['web'], $recherche);
             }
         }
 
@@ -86,7 +97,14 @@ final class Kwaabo
         ]);
 
         // 4. Rédaction finale (Opus), dans la langue du visiteur.
-        $reponse = self::typographie($this->rediger($question, $locale, $historique, $type, $faitsSite, $web, $pages), $locale);
+        try {
+            $texte = $this->rediger($question, $locale, $historique, $type, $faitsSite, $web, $pages, (string) config('kwaabo.modele_redaction'), 45);
+        } catch (\Throwable $e) {
+            // Opus indisponible ou trop lent : la même rédaction par Haiku, pour ne jamais laisser sans réponse.
+            Log::warning('Kwaabo : rédaction Opus impossible, repli sur Haiku', ['erreur' => $e->getMessage()]);
+            $texte = $this->rediger($question, $locale, $historique, $type, $faitsSite, $web, $pages, (string) config('kwaabo.modele_recherche'), 30);
+        }
+        $reponse = self::typographie($texte, $locale);
 
         return [
             'reponse' => $reponse,
@@ -117,17 +135,25 @@ Le visiteur peut écrire dans n'importe quelle langue. Réponds UNIQUEMENT par u
 {
   "type": "question" | "salutation" | "hors_sujet",
   "question": "la question reformulée en français, complète et autonome (tiens compte de la conversation)",
-  "requetes": ["2 à 6 recherches courtes en français, 1 à 3 mots-clés chacune, sans mots vides"]
+  "requetes": ["6 à 10 recherches courtes en français, 1 à 3 mots-clés chacune, sans mots vides"]
 }
+- Les requêtes couvrent la question ET tout son champ lexical, tous domaines utiles au voyageur, sans exception :
+  le sujet lui-même (dates, programme, description), y aller et circuler (transport, distance), se loger
+  (hébergement, hôtels), manger (restaurants, cuisine locale), que voir et faire autour (sites, villes proches),
+  budget et prix, sécurité et santé, formalités si c'est un voyage, période et météo. Toujours avec le nom du lieu
+  ou de l'événement : « Vodun Days programme », « Ouidah hébergement », « Ouidah restaurants », « Ouidah transport »,
+  « Ouidah que voir », « Grand-Popo »…
 - "salutation" : bonjour, merci, au revoir, qui es-tu… sans demande d'information.
 - "hors_sujet" : rien à voir avec un voyage, le tourisme, la culture ou la vie pratique au Bénin.
 - Pour les requêtes, varie les formulations (synonymes, lieux, noms propres) : « visa », « e-visa », « formalités entrée ».
+- Écris les mots dans l'orthographe du site : « vodun » (et non vodoun, vaudou, voodoo), « Vodun Days », « Ouidah »,
+  « Cotonou », « Porto-Novo », « Abomey », « Grand-Popo », « Ganvié », « Pendjari », « zangbéto », « egungun ».
 TXT;
 
         try {
             $rep = $this->claude->message([
                 'model' => config('kwaabo.modele_recherche'),
-                'max_tokens' => 400,
+                'max_tokens' => 800,
                 'system' => $systeme,
                 'messages' => [[
                     'role' => 'user',
@@ -153,10 +179,13 @@ TXT;
             )), 0, 4);
         }
 
+        // Variantes d'orthographe ramenées à celle du site (« vodoun » → « vodun »…).
+        $requetes = array_values(array_unique(array_map([self::class, 'orthographe'], $requetes)));
+
         return [
             'type' => $type,
             'question' => trim((string) ($data['question'] ?? '')) ?: $question,
-            'requetes' => array_slice($requetes, 0, 6),
+            'requetes' => array_slice($requetes, 0, 10),
         ];
     }
 
@@ -183,8 +212,8 @@ TXT;
                 $ajouter(SearchIndex::search($requete, 8, $langue), $i === 0 ? 1.5 : 1.0);
             }
         }
-        // Peu de résultats : on élargit, mot par mot.
-        if (count($scores) < 3) {
+        // Toujours élargir mot par mot : une requête de plusieurs mots exige qu'ils soient tous présents.
+        if (true) {
             $mots = [];
             foreach ($requetes as $requete) {
                 foreach (preg_split('/\s+/u', $requete) ?: [] as $mot) {
@@ -193,7 +222,7 @@ TXT;
                     }
                 }
             }
-            foreach (array_slice(array_keys($mots), 0, 6) as $mot) {
+            foreach (array_slice(array_keys($mots), 0, 10) as $mot) {
                 $ajouter(SearchIndex::search($mot, 5, Locales::SOURCE), 0.5);
             }
         }
@@ -277,7 +306,11 @@ TXT;
      * @param  array<string, array{titre:string, extrait:string}>  $pages
      * @return array{suffisant:bool, faits:list<array{fait:string, page:string}>}
      */
-    private function lire(string $question, array $pages): array
+    /**
+     * @param  array<string, array{titre:string, extrait:string}>  $pages
+     * @return array{payload:array<string,mixed>, ids:array<string,string>}
+     */
+    private function lirePreparer(string $question, array $pages): array
     {
         $ids = [];
         $corps = '';
@@ -293,34 +326,41 @@ TXT;
 Tu lis des pages du portail touristique Bonne Arrivée (Bénin) pour aider à répondre à un voyageur.
 Nous sommes le {$aujourdhui}. Quand deux pages se contredisent, garde l'information la plus récente et la plus
 précise (dates de l'année en cours ou à venir, programme officiel) et ignore l'ancienne.
-Extrais UNIQUEMENT les faits présents dans ces pages qui servent à répondre à la question : chiffres, dates,
-prix, lieux, horaires, conseils. Recopie-les fidèlement, en français, sans rien ajouter ni deviner.
+Extrais UNIQUEMENT les faits présents dans ces pages qui servent à répondre à la question ET à tout ce qui
+l'entoure pour le voyageur : y aller et circuler, se loger, manger (restaurants, plats), que voir autour, budget,
+sécurité, santé, formalités, période. Chiffres, dates, prix, noms de lieux et d'établissements, horaires, conseils.
+Recopie-les fidèlement, en français, sans rien ajouter ni deviner.
 Réponds UNIQUEMENT par un objet JSON :
 {
   "suffisant": true | false,
   "faits": [ { "fait": "un fait précis, autonome", "page": "P1" } ]
 }
 "suffisant" vaut true seulement si ces faits permettent de répondre complètement et précisément à la question.
-12 faits au maximum. Si rien n'est utile : {"suffisant": false, "faits": []}.
+25 faits au maximum. Si rien n'est utile : {"suffisant": false, "faits": []}.
 TXT;
 
-        try {
-            $rep = $this->claude->message([
+        return [
+            'ids' => $ids,
+            'payload' => [
                 'model' => config('kwaabo.modele_recherche'),
-                'max_tokens' => 1500,
+                'max_tokens' => 2500,
                 'system' => $systeme,
                 'messages' => [[
                     'role' => 'user',
                     'content' => "Question : ".$question."\n\n".$corps,
                 ]],
-            ], 30);
-            $data = ClaudeClient::json(ClaudeClient::texte($rep)) ?? [];
-        } catch (\Throwable $e) {
-            Log::warning('Kwaabo : lecture du site impossible', ['erreur' => $e->getMessage()]);
+            ],
+        ];
+    }
 
-            return ['suffisant' => false, 'faits' => []];
-        }
-
+    /**
+     * @param  array<string, mixed>  $rep
+     * @param  array<string, string>  $ids
+     * @return array{suffisant:bool, faits:list<array{fait:string, page:string}>}
+     */
+    private function lireLire(array $rep, array $ids): array
+    {
+        $data = ClaudeClient::json(ClaudeClient::texte($rep)) ?? [];
         $faits = [];
         foreach ((array) ($data['faits'] ?? []) as $f) {
             $page = $ids[(string) ($f['page'] ?? '')] ?? null;
@@ -330,22 +370,25 @@ TXT;
             }
         }
 
-        return ['suffisant' => (bool) ($data['suffisant'] ?? false) && $faits !== [], 'faits' => array_slice($faits, 0, 12)];
+        return ['suffisant' => (bool) ($data['suffisant'] ?? false) && $faits !== [], 'faits' => array_slice($faits, 0, 25)];
     }
 
     /* ------------------------------------------------------------------ 3. le web */
 
     /**
-     * @return array{texte:string, sources:list<array{titre:string,url:string}>}
+     * @return array{payload:array<string,mixed>, messages:list<array<string,mixed>>, outil:array<string,mixed>, systeme:string}
      */
-    private function chercherWeb(string $question): array
+    private function webPreparer(string $question): array
     {
         $systeme = <<<'TXT'
 Tu es documentaliste pour Bonne Arrivée, le portail du tourisme au Bénin. Cherche sur le web des informations
 fiables et récentes pour répondre à la question d'un voyageur. Privilégie les sources officielles (gouv.bj,
 evisa.bj, sites des organisateurs, ambassades, organismes internationaux) et la presse reconnue.
 Réponds en français par une liste de faits précis et actionnables : noms (compagnies, lieux, établissements,
-organismes), chiffres, prix, dates, durées, horaires, conditions, démarches. Indique l'année de l'information
+organismes), chiffres, prix, dates, durées, horaires, conditions, démarches. Pour un lieu ou un événement, ajoute
+comment y aller (depuis Cotonou et l'aéroport : distance, durée, moyens de transport et prix indicatifs), où
+loger (sur place et dans les villes proches), où manger (restaurants, maquis, spécialités), que voir autour, et
+les points pratiques (budget, sécurité, santé). Indique l'année de l'information
 quand elle est connue. Pas de généralités. Ne recopie pas de longs passages. Si tu ne trouves rien de fiable, dis-le.
 TXT;
 
@@ -357,19 +400,33 @@ TXT;
             'user_location' => ['type' => 'approximate', 'city' => 'Cotonou', 'country' => 'BJ', 'timezone' => 'Africa/Porto-Novo'],
         ];
 
+        return [
+            'messages' => $messages,
+            'outil' => $outil,
+            'systeme' => $systeme,
+            'payload' => [
+                'model' => config('kwaabo.modele_recherche'),
+                'max_tokens' => 1400,
+                'system' => $systeme,
+                'tools' => [$outil],
+                'messages' => $messages,
+            ],
+        ];
+    }
+
+    /**
+     * Lit la première réponse de la recherche web ; poursuit si l'API demande une reprise (« pause_turn »).
+     *
+     * @return array{texte:string, sources:list<array{titre:string,url:string}>}
+     */
+    private function webTerminer(array $rep, array $recherche): array
+    {
+        $messages = $recherche['messages'];
         $texte = '';
         $cites = [];
         $resultats = [];
         try {
-            // La recherche web peut demander une reprise (« pause_turn ») : deux reprises au plus.
             for ($tour = 0; $tour < 3; $tour++) {
-                $rep = $this->claude->message([
-                    'model' => config('kwaabo.modele_recherche'),
-                    'max_tokens' => 1200,
-                    'system' => $systeme,
-                    'tools' => [$outil],
-                    'messages' => $messages,
-                ], 60);
                 foreach ((array) ($rep['content'] ?? []) as $bloc) {
                     $type = $bloc['type'] ?? '';
                     if ($type === 'text') {
@@ -387,15 +444,20 @@ TXT;
                         }
                     }
                 }
-                if (($rep['stop_reason'] ?? '') !== 'pause_turn' || $this->ecoule() > 45) {
+                if (($rep['stop_reason'] ?? '') !== 'pause_turn' || $this->ecoule() > 50) {
                     break;
                 }
                 $messages[] = ['role' => 'assistant', 'content' => $rep['content']];
+                $rep = $this->claude->message([
+                    'model' => config('kwaabo.modele_recherche'),
+                    'max_tokens' => 1400,
+                    'system' => $recherche['systeme'],
+                    'tools' => [$recherche['outil']],
+                    'messages' => $messages,
+                ], 30);
             }
         } catch (\Throwable $e) {
-            Log::warning('Kwaabo : recherche web impossible', ['erreur' => $e->getMessage()]);
-
-            return ['texte' => '', 'sources' => []];
+            Log::warning('Kwaabo : suite de la recherche web impossible', ['erreur' => $e->getMessage()]);
         }
 
         // Sources : celles que le modèle a citées, sinon les premiers résultats.
@@ -412,11 +474,12 @@ TXT;
 
     /* ------------------------------------------------------------------ 4. rédiger */
 
-    private function rediger(string $question, string $locale, array $historique, string $type, array $faitsSite, array $web, array $pages = []): string
+    private function rediger(string $question, string $locale, array $historique, string $type, array $faitsSite, array $web, array $pages, string $modele, int $delai): string
     {
         $langue = self::LANGUES[$locale] ?? 'français';
         $contact = Locales::path($locale, (string) config('kwaabo.contact'));
         $aujourdhui = now('Africa/Porto-Novo')->locale('fr')->isoFormat('dddd D MMMM YYYY');
+        $ecosysteme = trim((string) config('kwaabo.ecosysteme'));
         $registre = match ($locale) {
             'fr' => 'Vouvoie le visiteur.',
             'es' => 'Trata al visitante de usted.',
@@ -457,10 +520,43 @@ Exigence de précision (le plus important) :
 - Si la question est vague, réponds pour le cas le plus courant (par exemple un voyageur qui arrive en avion à
   Cotonou) en le disant en quelques mots, puis cite brièvement les autres cas.
 - Une question de précision à la fin seulement si elle change vraiment la réponse, et une seule.
-- Court : 40 à 120 mots, 180 au grand maximum pour un programme ou une démarche en plusieurs étapes. Pas de
-  présentation générale du sujet si on ne la demande pas : va droit à ce qui sert au voyageur.
-- Style : naturel et chaleureux, phrases courtes, une liste à puces « - » seulement pour des options ou des étapes
-  (5 puces au plus), **gras** pour les dates, chiffres et noms clés. Pas de titres, pas de tableaux, pas d'émojis.
+- Toujours une réponse précise : complète le site par le web, puis par tes connaissances sûres. Une question
+  reformulée autrement (« programme », « dates », « que voir », « comment y aller »…) mérite la même qualité.
+- Couvre tout le champ de la question, sans exception. Après la réponse directe, passe en revue chaque domaine
+  utile au voyageur et donne pour chacun des éléments concrets (noms, distances, durées, prix, horaires) :
+  **Y aller et circuler** (depuis Cotonou et l'aéroport : distance, durée, taxi, voiture avec chauffeur,
+  zémidjan, Gozem ou Yango, bus) ; **Se loger** (sur place et dans les villes proches) ; **Où manger**
+  (restaurants, maquis, spécialités à goûter) ; **À voir autour** (sites et villes proches à combiner) ;
+  **Bon à savoir** (budget, argent, sécurité, santé, tenue, formalités, période). Omets un domaine seulement s'il
+  n'a vraiment aucun rapport avec la question (par exemple « où manger » pour une question de visa).
+- Mise en forme : la réponse directe en une ou deux phrases ; puis chaque domaine en une ligne qui commence par son
+  nom en **gras** suivi de deux points, ou en 2 à 4 puces « - » courtes. Phrases brèves, aucune généralité.
+- Longueur : 200 à 380 mots pour une question de voyage (lieu, événement, itinéraire) ; 80 à 150 mots pour une
+  question simple et fermée. Pas de présentation historique non demandée.
+- Style : naturel et chaleureux, **gras** pour les dates, chiffres et noms clés. Pas de titres Markdown, pas de
+  tableaux, pas d'émojis.
+
+Ton : professionnel avant tout, chaleureux, et de temps en temps une touche béninoise ou un trait d'humour léger.
+- Au plus une touche par réponse, et pas à chaque réponse (environ une fois sur trois) : elle doit sonner naturel,
+  jamais forcé. En ouverture ou en conclusion, pas au milieu d'une information pratique.
+- Expressions possibles, avec une courte explication entre parenthèses si le sens n'est pas évident :
+  « Kwabo ! » (bienvenue, en fon) ; « A fɔn ganji à ? » (bonjour, ça va ?, en fon) ; « Doucement ! » (l'appel
+  béninois à la prudence et à la patience, par exemple sur la route ou au marché) ; « On est ensemble » (je reste
+  à vos côtés) ; « Y a pas de souci ». Clins d'œil possibles : les zémidjans, le maquis du coin, l'akassa, la
+  chaleur de janvier. N'invente pas d'autres mots en fon ou en d'autres langues locales.
+- Dans une autre langue que le français, au plus « Kwabo ! » (welcome / bienvenido…), sans autre expression.
+- Aucune touche d'humour ni expression familière quand le sujet est sérieux ou sensible : sécurité, santé,
+  urgence, arnaque, accident, deuil, problème d'argent ou de papiers, plainte ou mécontentement du visiteur,
+  question religieuse ou cérémonie vodun (toujours avec respect), ni quand le visiteur écrit sur un ton formel,
+  pressé ou inquiet. Dans le doute, reste sobre.
+- Jamais de moquerie, de cliché sur le Bénin, l'Afrique ou ses habitants, ni d'humour sur une croyance.
+
+Offres de l'écosystème Bonne Arrivée (à recommander quand elles répondent au besoin, en une ou deux phrases
+naturelles, avec le lien et le numéro ; jamais plus d'une offre par réponse, sauf si deux besoins différents) :
+{$ecosysteme}
+Exemples : pour se rendre à un événement, s'y loger ou circuler (Vodun Days, Ouidah, Pendjari, Abomey…), propose
+Dahomey Discovery (hébergement, véhicule avec chauffeur, transferts, séjour complet) ; pour visiter Cotonou, le Petit
+Train de Cotonou ; pour un conseil personnalisé, le conseiller Bonne Arrivée.
 - Termine par un lien vers la page du site la plus utile pour aller plus loin.
 - Français soigné : orthographe et accords irréprochables, apostrophe typographique ’, guillemets « », espace
   avant ? ! : ;
@@ -483,16 +579,16 @@ TXT;
         if ($pages !== [] && $type === 'question') {
             // Les passages eux-mêmes : la rédaction y puise les détails que le résumé aurait perdus.
             $bloc .= "\nPassages des pages du site les plus proches de la question (adresse à utiliser pour les liens) :\n";
-            foreach (array_slice($pages, 0, 4, true) as $chemin => $p) {
+            foreach (array_slice($pages, 0, 8, true) as $chemin => $p) {
                 $bloc .= '<page adresse="'.Locales::path($locale, $chemin).'" titre="'.e($p['titre']).'">'."\n"
-                    .Str::limit($p['extrait'], 2600)."\n</page>\n";
+                    .Str::limit($p['extrait'], 1800)."\n</page>\n";
             }
         }
         if ($faitsSite === [] && $pages === [] && $type === 'question') {
             $bloc .= "\nLe site Bonne Arrivée ne contient pas d'information sur ce point.\n";
         }
         if ($web['texte'] !== '') {
-            $bloc .= "\nInformations trouvées sur le web (à présenter comme telles) :\n".Str::limit($web['texte'], 4000)."\n";
+            $bloc .= "\nInformations trouvées sur le web (à présenter comme telles) :\n".Str::limit($web['texte'], 6000)."\n";
             if ($web['sources'] !== []) {
                 $bloc .= "Sources web :\n";
                 foreach ($web['sources'] as $s) {
@@ -505,11 +601,11 @@ TXT;
         $messages[] = ['role' => 'user', 'content' => trim($bloc)."\n\nMessage du visiteur : ".$question];
 
         $rep = $this->claude->message([
-            'model' => config('kwaabo.modele_redaction'),
-            'max_tokens' => 900,
+            'model' => $modele,
+            'max_tokens' => 2200,
             'system' => $systeme,
             'messages' => $messages,
-        ], 50);
+        ], $delai);
 
         $texte = ClaudeClient::texte($rep);
         if ($texte === '') {
@@ -617,6 +713,33 @@ TXT;
         }
 
         return implode('', $morceaux);
+    }
+
+    /**
+     * Orthographe du site pour les variantes courantes (recherche et cache).
+     */
+    public static function orthographe(string $texte): string
+    {
+        return (string) preg_replace(
+            ['/\\b(vodoun|vodou|vaudou|voodoo|vodu|vodoo)(s?)\\b/iu', '/\\bouida\\b/iu', '/\\bcotonu\\b/iu', '/\\bporto[\\s-]?novo\\b/iu', '/\\bgrand[\\s-]?popo\\b/iu', '/\\bganvi[eé]\\b/iu'],
+            ['vodun', 'Ouidah', 'Cotonou', 'Porto-Novo', 'Grand-Popo', 'Ganvié'],
+            $texte
+        );
+    }
+
+    /**
+     * Clé de cache d'une question : sans accents, ponctuation ni mots vides, orthographe du site.
+     * « Quel est le programme des Vodoun Days ? » et « programme vodun days » partagent la même réponse.
+     */
+    public static function cleQuestion(string $question): string
+    {
+        $t = self::plier(self::orthographe($question));
+        $mots = preg_split('/[^a-z0-9]+/', $t) ?: [];
+        $vides = ['le','la','les','l','un','une','des','de','du','d','au','aux','a','et','ou','est','ce','c','qu','que','quel','quelle','quels','quelles','qui','quoi','pour','sur','en','dans','il','elle','on','je','j','me','m','vous','nous','y','t','s','se','sont','faut','peut','peux','svp','stp','merci','bonjour','the','is','are','what','of','to','a','an','for','in'];
+        $mots = array_values(array_diff(array_filter($mots, static fn ($m) => $m !== ''), $vides));
+        sort($mots);
+
+        return md5(implode(' ', array_unique($mots)));
     }
 
     private function ecoule(): float

@@ -41,4 +41,16 @@ return [
 
     // Page de contact (chemin français ; traduit selon la langue du visiteur).
     'contact' => '/sejourner/toutes-les-infos-pratiques/nous-contacter',
+
+    // Offres de l'écosystème que Kwaabo recommande quand elles répondent au besoin du visiteur.
+    'ecosysteme' => <<<'TXT'
+- Conseiller Bonne Arrivée : conseil gratuit avant et pendant le séjour, par téléphone ou WhatsApp au
+  +229 01 67 11 01 10, ou par la page contact du site.
+- Dahomey Discovery (https://dahomeydiscovery.com/fr), agence réceptive partenaire : hébergements, véhicules avec
+  chauffeur, transferts aéroport, circuits sur mesure et immersions culturelles partout au Bénin, séjours complets
+  pour les Vodun Days. Téléphone et WhatsApp : +229 01 67 11 02 20.
+- Le Petit Train de Cotonou (https://www.petit-train-cotonou.com) : visite guidée commentée de Cotonou (circuits de
+  15 min, 30 min et 1 h), de la place de l'Amazone à la route des Pêches, au départ du rond-point d'Akpakpa ; en
+  famille, en groupe ou en privatisation.
+TXT,
 ];

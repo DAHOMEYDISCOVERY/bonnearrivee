@@ -64,11 +64,12 @@ final class KwaaboController extends Controller
             RateLimiter::hit($cle, $duree);
         }
 
-        @set_time_limit(120);
+        @set_time_limit(150);
         $debut = microtime(true);
 
         // Une première question identique (même langue) est resservie depuis le cache.
-        $cleCache = $historique === [] ? 'kwaabo:rep2:'.$locale.':'.md5(mb_strtolower($question)) : null;
+        // Même clé pour les questions qui disent la même chose (« programme des Vodoun Days ? » / « programme vodun days »).
+        $cleCache = $historique === [] ? 'kwaabo:rep3:'.$locale.':'.\App\Services\Kwaabo\Kwaabo::cleQuestion($question) : null;
         try {
             $resultat = $cleCache ? Cache::get($cleCache) : null;
             if (! is_array($resultat)) {

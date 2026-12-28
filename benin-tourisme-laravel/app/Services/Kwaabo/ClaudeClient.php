@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Services\Kwaabo;
 
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Pool;
+use Illuminate\Http\Client\Response;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Appel minimal à l'API Messages de Claude (Anthropic), sans dépendance externe.
@@ -42,6 +45,52 @@ final class ClaudeClient
         }
 
         return (array) $reponse->json();
+    }
+
+    /**
+     * Plusieurs appels en même temps (lecture du site et recherche web en parallèle).
+     *
+     * @param  array<string, array<string, mixed>>  $payloads
+     * @return array<string, array<string, mixed>|null> réponse décodée, ou null en cas d'échec
+     */
+    public function plusieurs(array $payloads, int $delai = 45): array
+    {
+        if ($payloads === []) {
+            return [];
+        }
+        $reponses = Http::pool(function (Pool $pool) use ($payloads, $delai) {
+            $requetes = [];
+            foreach ($payloads as $cle => $payload) {
+                $requetes[] = $pool->as((string) $cle)
+                    ->withHeaders([
+                        'x-api-key' => (string) config('kwaabo.cle'),
+                        'anthropic-version' => (string) config('kwaabo.version_api'),
+                    ])
+                    ->acceptJson()
+                    ->asJson()
+                    ->withOptions(['verify' => (bool) config('kwaabo.verify_ssl')])
+                    ->connectTimeout(10)
+                    ->timeout($delai)
+                    ->post((string) config('kwaabo.api'), $payload);
+            }
+
+            return $requetes;
+        });
+
+        $sortie = [];
+        foreach (array_keys($payloads) as $cle) {
+            $r = $reponses[(string) $cle] ?? null;
+            if ($r instanceof Response && $r->successful()) {
+                $sortie[$cle] = (array) $r->json();
+            } else {
+                $sortie[$cle] = null;
+                Log::warning('Kwaabo : appel « '.$cle.' » impossible', [
+                    'erreur' => $r instanceof Response ? $r->status().' '.mb_substr((string) $r->body(), 0, 300) : ($r instanceof \Throwable ? $r->getMessage() : 'sans réponse'),
+                ]);
+            }
+        }
+
+        return $sortie;
     }
 
     /** Texte d'une réponse (blocs « text » mis bout à bout). */

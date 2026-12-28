@@ -30,7 +30,10 @@
 
         var style = document.createElement('style');
         style.textContent =
-            '.ba-frise{position:absolute;left:0;right:0;z-index:4;height:46px;pointer-events:none;overflow:visible}' +
+            '.ba-frise{position:absolute;left:0;right:0;z-index:4;height:46px;pointer-events:none;overflow:visible;transition:opacity .3s,visibility .3s}' +
+            // En défilant, l'en-tête devient une barre blanche fixe : la frise se retire (elle serait
+            // coupée en deux entre la barre et la photo) et revient en haut de page.
+            'body.is-scrolled .ba-frise{opacity:0;visibility:hidden}' +
             '.ba-frise svg{display:block;width:100%;height:100%;overflow:visible}' +
             '.ba-frise .halo{transition:opacity .12s linear}' +
             '.ba-frise-eclat{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:960}';
@@ -111,6 +114,7 @@
 
         // Toucher une ampoule : quelques étoiles jaillissent.
         window.addEventListener('pointerdown', function (e) {
+            if (document.body.classList.contains('is-scrolled')) return;
             var r = boite.getBoundingClientRect();
             if (e.clientY < r.top - 6 || e.clientY > r.bottom + 6) return;
             var px = (e.clientX - r.left) * (largeur / r.width), proche = null, dmin = 28;
@@ -125,7 +129,7 @@
 
         var debut = performance.now();
         function image(t) {
-            if (!visible || document.hidden) { enCours = false; return; }
+            if (!visible || document.hidden || document.body.classList.contains('is-scrolled')) { enCours = false; return; }
             enCours = true;
             var s = (t - debut) / 1000;
             var cycle = 4.2;                         // durée d'une vague (s)
@@ -151,7 +155,10 @@
             }
             requestAnimationFrame(image);
         }
-        document.addEventListener('visibilitychange', function () { if (!document.hidden && !enCours) { enCours = true; requestAnimationFrame(image); } });
+        function relancer() { if (!enCours && !document.hidden) { enCours = true; requestAnimationFrame(image); } }
+        document.addEventListener('visibilitychange', relancer);
+        // Retour en haut de page (classe « is-scrolled » retirée par le site) : l'animation reprend.
+        if (window.MutationObserver) new MutationObserver(relancer).observe(document.body, { attributes: true, attributeFilter: ['class'] });
         enCours = true;
         requestAnimationFrame(image);
     }
