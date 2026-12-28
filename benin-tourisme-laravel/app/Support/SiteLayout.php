@@ -73,6 +73,12 @@ final class SiteLayout
             if (isset($saved['socials']) && str_contains((string) json_encode($saved['socials']), 'dahomeydiscovery')) {
                 unset($saved['socials']);
             }
+            // Ancien crédit « Site web réalisé par Wanilo Studio » (remplacé en décembre 2026 par
+            // « Site édité et réalisé par Tip Top Media ») : un pied de page enregistré avec
+            // l'ancien crédit affiche le crédit actuel des valeurs par défaut.
+            if (isset($saved['credit']) && str_contains(strtolower((string) json_encode($saved['credit'])), 'wanilo')) {
+                unset($saved['credit']);
+            }
 
             return $saved + self::defaultFooter();
         }

@@ -35,7 +35,7 @@ class TranslationsTranslate extends Command
     private const PROTECT = [
         // Marques et noms de site (jamais traduits).
         'Le Petit Train de Cotonou', 'Petit Train de Cotonou', 'Dahomey Discovery', 'Bonne Arrivée',
-        'Wanilo Studio', 'Amazone Airlines', 'Bénin Tours', 'Benin Tours', 'DD Care', 'Zoulfati Hassan Derby',
+        'Wanilo Studio', 'Tip Top Media', 'Amazone Airlines', 'Bénin Tours', 'Benin Tours', 'DD Care', 'Zoulfati Hassan Derby',
         // « Bienvenue » n'est pas protégé : dans une phrase, il doit être traduit.
         'BonneArrivee',
         // Toponymes et termes culturels béninois.

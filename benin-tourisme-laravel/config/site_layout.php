@@ -332,9 +332,9 @@ Cotonou — Bénin',
             ['label' => 'Mentions légales', 'url' => '/mentions-legales'],
         ],
         'credit' => [
-            'prefix' => 'Site web réalisé par',
-            'label' => 'Wanilo Studio',
-            'url' => 'https://www.wanilo.studio/',
+            'prefix' => 'Site édité et réalisé par',
+            'label' => 'Tip Top Media',
+            'url' => 'https://tip-top-media.com/',
         ],
     ],
 ];
