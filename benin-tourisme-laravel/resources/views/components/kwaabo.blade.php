@@ -15,6 +15,7 @@
         'fr' => [
             'fab' => 'Poser une question à Kwaabo',
             'sousTitre' => 'Votre guide accompagnateur',
+            'invite' => ['Une question sur votre voyage ?', 'Visa, budget, itinéraire : je vous réponds', 'Kwaabo, votre guide pour le Bénin'],
             'bienvenue' => 'Je suis Kwaabo, votre guide accompagnateur.',
             'suggestions' => ['Faut-il un visa pour le Bénin ?', 'Que voir à Ouidah en une journée ?', 'Quel budget pour une semaine ?', 'Quand ont lieu les Vodun Days ?'],
             'placeholder' => 'Écrivez votre question…',
@@ -33,6 +34,7 @@
         'en' => [
             'fab' => 'Ask Kwaabo a question',
             'sousTitre' => 'Your companion guide',
+            'invite' => ['A question about your trip?', 'Visa, budget, itinerary: just ask', 'Kwaabo, your guide to Benin'],
             'bienvenue' => 'I’m Kwaabo, your companion guide.',
             'suggestions' => ['Do I need a visa for Benin?', 'What to see in Ouidah in one day?', 'What budget for a week?', 'When are the Vodun Days?'],
             'placeholder' => 'Type your question…',
@@ -51,6 +53,7 @@
         'es' => [
             'fab' => 'Hacer una pregunta a Kwaabo',
             'sousTitre' => 'Su guía acompañante',
+            'invite' => ['¿Una pregunta sobre su viaje?', 'Visado, presupuesto, itinerario: pregúnteme', 'Kwaabo, su guía de Benín'],
             'bienvenue' => 'Soy Kwaabo, su guía acompañante.',
             'suggestions' => ['¿Necesito visado para Benín?', '¿Qué ver en Ouidah en un día?', '¿Qué presupuesto para una semana?', '¿Cuándo son los Vodun Days?'],
             'placeholder' => 'Escriba su pregunta…',
@@ -69,6 +72,7 @@
         'pt' => [
             'fab' => 'Fazer uma pergunta ao Kwaabo',
             'sousTitre' => 'Seu guia acompanhante',
+            'invite' => ['Uma pergunta sobre sua viagem?', 'Visto, orçamento, roteiro: pergunte-me', 'Kwaabo, seu guia do Benin'],
             'bienvenue' => 'Eu sou o Kwaabo, seu guia acompanhante.',
             'suggestions' => ['Preciso de visto para o Benim?', 'O que ver em Ouidah em um dia?', 'Qual orçamento para uma semana?', 'Quando são os Vodun Days?'],
             'placeholder' => 'Escreva sua pergunta…',
@@ -87,6 +91,7 @@
         'zh' => [
             'fab' => '向 Kwaabo 提问',
             'sousTitre' => '您的随行向导',
+            'invite' => ['关于旅行有问题吗？', '签证、预算、行程：问我就行', 'Kwaabo，您的贝宁向导'],
             'bienvenue' => '我是 Kwaabo，您的随行向导。',
             'suggestions' => ['去贝宁需要签证吗？', '在维达（Ouidah）一天能看什么？', '一周需要多少预算？', 'Vodun Days 什么时候举行？'],
             'placeholder' => '请输入您的问题……',
@@ -114,7 +119,7 @@
 <div class="kw" id="kwaabo" data-ba-just="non" data-kw="{{ json_encode($kwConfig, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}">
     <button type="button" class="kw-fab" aria-expanded="false" aria-controls="kw-panel" aria-label="{{ $kwConfig['t']['fab'] }}">
         <span class="kw-medaillon" aria-hidden="true">K</span>
-        <span class="kw-fab__nom">Kwaabo</span>
+        <span class="kw-sr">Kwaabo</span>
     </button>
 </div>
 <script src="/assets/kwaabo.js?v={{ @filemtime(public_path('assets/kwaabo.js')) }}" defer></script>

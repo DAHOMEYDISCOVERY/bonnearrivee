@@ -13,6 +13,10 @@
     var t = cfg.t || {};
     var CLE = 'kwaabo.v1';
     var fab = racine.querySelector('.kw-fab');
+    // Comme le bouton de l'écosystème : Kwaabo vit à la racine de la page, pour passer
+    // au-dessus de l'en-tête du site au lieu de rester pris dans le pied de page.
+    try { if (racine.parentNode !== document.body) document.body.appendChild(racine); } catch (e) { /* rien */ }
+
     var panneau = null, fil = null, saisie = null, envoyer = null;
     var etat = lireEtat();
     var enCours = false;
@@ -163,7 +167,7 @@
 
     function ajuster() {
         saisie.style.height = 'auto';
-        saisie.style.height = Math.min(saisie.scrollHeight, 120) + 'px';
+        saisie.style.height = Math.max(42, Math.min(saisie.scrollHeight, 140)) + 'px';
     }
 
     function afficherTout() {
@@ -333,6 +337,7 @@
     function ouvrir(focus) {
         if (!panneau) construire();
         panneau.hidden = false;
+        montrerInvite(false);
         fab.setAttribute('aria-expanded', 'true');
         document.documentElement.classList.add('kw-open');
         etat.ouvert = true;
@@ -348,6 +353,35 @@
         etat.ouvert = false;
         garder();
         fab.focus({ preventScroll: true });
+    }
+
+    /* ---------------- bulle d'invite ----------------
+       Trois messages à tour de rôle (« Une question sur votre voyage ? »…) : elle apparaît et
+       disparaît au même rythme que la bulle du bouton de l'écosystème (« Besoin d'autres services ? »). */
+    var invite = document.createElement('span');
+    invite.className = 'kw-invite';
+    invite.setAttribute('aria-hidden', 'true');
+    invite.innerHTML = '<i></i><span></span>';
+    var invites = Array.isArray(t.invite) && t.invite.length ? t.invite : ['Une question sur votre voyage ?'];
+    var nInvite = 0;
+    racine.appendChild(invite);
+    invite.addEventListener('click', function () { montrerInvite(false); ouvrir(); });
+    function montrerInvite(oui) {
+        oui = !!oui && !(panneau && !panneau.hidden);
+        if (oui && !invite.classList.contains('is-vu')) invite.lastChild.textContent = invites[nInvite++ % invites.length];
+        invite.classList.toggle('is-vu', oui);
+    }
+    var eco = document.querySelector('[data-ba-eco]');
+    if (eco && window.MutationObserver) {
+        new MutationObserver(function () { montrerInvite(eco.classList.contains('is-bulle')); })
+            .observe(eco, { attributes: true, attributeFilter: ['class'] });
+    } else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        (function cycle() {
+            setTimeout(function () {
+                montrerInvite(!document.hidden);
+                setTimeout(function () { montrerInvite(false); cycle(); }, 4500);
+            }, 3000);
+        })();
     }
 
     fab.addEventListener('click', function () {

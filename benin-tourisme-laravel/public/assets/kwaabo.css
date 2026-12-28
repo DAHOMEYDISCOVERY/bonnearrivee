@@ -23,13 +23,13 @@
     left: 1.25rem;
     bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
     z-index: 960;
-    display: inline-flex;
-    align-items: center;
-    gap: .7rem;
-    height: 58px;
-    padding: 0 1.35rem 0 .45rem;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
     border: 0;
-    border-radius: 999px;
+    border-radius: 50%;
     background: var(--kw-foret);
     color: var(--kw-blanc);
     font: inherit;
@@ -40,10 +40,51 @@
     box-shadow: 0 14px 34px -12px rgba(11, 61, 44, .55), 0 2px 6px rgba(11, 61, 44, .18);
     transition: transform .25s cubic-bezier(.2, .7, .3, 1), box-shadow .25s, background-color .2s, opacity .2s;
 }
-.kw-fab:hover { background: var(--kw-foret-2); transform: translateY(-2px); }
+.kw-fab:hover { background: var(--kw-foret-2); transform: scale(1.05); }
 .kw-fab:focus-visible { outline: 3px solid var(--kw-or); outline-offset: 3px; }
 .kw-fab[aria-expanded="true"] { opacity: 0; pointer-events: none; transform: scale(.9); }
-.kw-fab__nom { line-height: 1; }
+.kw-fab .kw-medaillon { width: 48px; height: 48px; font-size: 1.5rem; }
+
+/* Bulle d'invite, au même rythme que celle du bouton de l'écosystème */
+.kw-invite {
+    position: fixed;
+    left: calc(1.25rem + 60px + 14px);
+    bottom: calc(1.25rem + 30px + env(safe-area-inset-bottom, 0px));
+    z-index: 960;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    max-width: calc(100vw - 7rem);
+    padding: .5rem .875rem .5rem .7rem;
+    border-radius: 12px;
+    background: var(--kw-blanc);
+    color: var(--kw-encre);
+    font-size: .86rem;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(16, 40, 28, .08), 0 14px 30px -14px rgba(16, 40, 28, .45);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-8px, 50%);
+    transition: opacity .3s, transform .3s, visibility .3s;
+}
+.kw-invite > span { overflow: hidden; text-overflow: ellipsis; }
+.kw-invite i { flex: 0 0 auto; width: .5rem; height: .5rem; border-radius: 50%; background: var(--kw-or); }
+.kw-invite::after {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    width: .75rem;
+    height: .75rem;
+    background: var(--kw-blanc);
+    transform: translateY(-50%) rotate(45deg);
+    box-shadow: -1px 1px 0 rgba(16, 40, 28, .08);
+}
+.kw-invite.is-vu { opacity: 1; visibility: visible; transform: translate(0, 50%); }
+html.kw-open .kw-invite, html.ba-cookies-ouvert .kw-invite { display: none; }
 
 .kw-medaillon {
     flex: 0 0 auto;
@@ -63,14 +104,20 @@
 
 @media (min-width: 768px) {
     .kw-fab { left: 1.75rem; bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px)); }
+    .kw-invite { left: calc(1.75rem + 60px + 14px); bottom: calc(1.75rem + 30px + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* Kwaabo occupe le coin bas gauche (l'ancien bouton des cookies) ; le bouton « écosystème »
    garde le coin bas droit. */
 
 @media (max-width: 767.98px) {
-    .kw-fab { left: .875rem; bottom: calc(.875rem + env(safe-area-inset-bottom, 0px)); height: 54px; font-size: .95rem; padding-right: 1.1rem; }
-    .kw-medaillon { width: 42px; height: 42px; font-size: 1.3rem; }
+    .kw-fab { left: .875rem; bottom: calc(.875rem + env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; }
+    .kw-fab .kw-medaillon { width: 42px; height: 42px; font-size: 1.3rem; }
+    /* Sur mobile, la bulle se place au-dessus du cercle : elle ne croise jamais celle de l'écosystème. */
+    .kw-invite { left: .875rem; bottom: calc(.875rem + 52px + 12px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 1.75rem); transform: translateY(8px); }
+    .kw-invite.is-vu { transform: none; }
+    .kw-invite::after { left: 20px; top: auto; bottom: -6px; transform: rotate(45deg); box-shadow: 1px 1px 0 rgba(16, 40, 28, .08); }
+    html.ba-flot-haut .kw-invite { bottom: calc(6.5rem + 52px + 12px + env(safe-area-inset-bottom, 0px)); }
     /* En haut de l'accueil (vignettes du diaporama), même hauteur que les autres boutons. */
     html.ba-flot-haut .kw-fab { bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); }
     html.kw-open .ba-eco { visibility: hidden; }
@@ -81,11 +128,13 @@
     position: fixed;
     left: 1.75rem;
     bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
-    z-index: 1000;
+    z-index: 2147483000;
     display: flex;
     flex-direction: column;
     width: 404px;
     height: min(680px, calc(100vh - 3.5rem));
+    height: min(680px, calc(100dvh - 3.5rem));
+    max-width: calc(100vw - 3.5rem);
     border-radius: var(--kw-rayon);
     background: var(--kw-fond);
     overflow: hidden;
@@ -116,9 +165,10 @@
     place-items: center;
     width: 38px;
     height: 38px;
-    border: 0;
+    border: 0 !important;
     border-radius: 50%;
     background: transparent;
+    box-shadow: none;
     color: var(--kw-blanc);
     cursor: pointer;
     transition: background-color .2s;
@@ -143,7 +193,8 @@
     padding: .75rem .95rem;
     border-radius: 18px 18px 18px 5px;
     background: var(--kw-blanc);
-    border: 1px solid var(--kw-trait);
+    border: 0;
+    box-shadow: 0 1px 2px rgba(11, 61, 44, .06), 0 4px 14px -6px rgba(11, 61, 44, .12);
     font-size: .93rem;
     line-height: 1.55;
     text-align: left !important;
@@ -165,7 +216,7 @@
 .kw-bulle a:hover { text-decoration-color: var(--kw-foret); }
 
 /* Sources sous une réponse */
-.kw-sources { margin: .65rem 0 0; padding-top: .6rem; border-top: 1px solid var(--kw-trait); }
+.kw-sources { margin: .8rem 0 0; }
 .kw-sources__t { margin: 0 0 .35rem; font-size: .74rem; font-weight: 700; color: var(--kw-gris); }
 .kw-sources ul { list-style: none; margin: 0 0 .45rem; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
 .kw-sources li { margin: 0; }
@@ -191,10 +242,11 @@
 /* Suggestions de départ */
 .kw-suggestions { display: flex; flex-wrap: wrap; gap: .45rem; margin: -.2rem 0 1rem 2.4rem; }
 .kw-suggestions button {
-    padding: .5rem .8rem;
-    border: 1.5px solid var(--kw-foret);
+    padding: .55rem .9rem;
+    border: 0 !important;
     border-radius: 999px;
     background: var(--kw-blanc);
+    box-shadow: 0 1px 2px rgba(11, 61, 44, .06), 0 4px 12px -6px rgba(11, 61, 44, .14);
     color: var(--kw-foret);
     font: inherit;
     font-size: .84rem;
@@ -204,8 +256,8 @@
     cursor: pointer;
     transition: background-color .2s, color .2s;
 }
-.kw-suggestions button:hover { background: var(--kw-foret); color: var(--kw-blanc); }
-.kw-suggestions button:focus-visible { outline: 3px solid var(--kw-or); outline-offset: 2px; }
+.kw-suggestions button:hover { background: #e4eee7; }
+.kw-suggestions button:focus-visible { outline: 2px solid var(--kw-foret); outline-offset: 2px; }
 
 /* Réflexion en cours */
 .kw-attente { display: flex; align-items: center; gap: .6rem; }
@@ -216,64 +268,82 @@
 @keyframes kw-point { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
 .kw-etape { font-size: .84rem; color: var(--kw-gris); }
 
-/* Saisie */
-.kw-pied { padding: .65rem .85rem calc(.7rem + env(safe-area-inset-bottom, 0px)); background: var(--kw-blanc); border-top: 1px solid var(--kw-trait); }
+/* Saisie — comme les grands assistants : pas de cadre, un fond doux, un champ qui grandit
+   avec le texte et un bouton rond qui s'allume quand il y a quelque chose à envoyer.
+   Les styles des formulaires du site (bordure, ombre, hauteur) sont neutralisés ici. */
+.kw-pied { padding: .5rem .85rem calc(.6rem + env(safe-area-inset-bottom, 0px)); background: var(--kw-blanc); }
 .kw-form {
     display: flex;
     align-items: flex-end;
     gap: .5rem;
-    padding: .35rem .35rem .35rem .95rem;
-    border: 1.5px solid var(--kw-trait);
-    border-radius: 18px;
-    background: var(--kw-blanc);
-    transition: border-color .2s;
-}
-.kw-form:focus-within { border-color: var(--kw-foret); }
-.kw-saisie {
-    flex: 1 1 auto;
-    min-height: 40px;
-    max-height: 120px;
-    padding: .55rem 0;
+    margin: 0;
+    padding: .3rem .3rem .3rem 1.1rem;
     border: 0;
-    outline: 0;
+    border-radius: 26px;
+    background: #eef2ef;
+    transition: background-color .2s, box-shadow .2s;
+}
+.kw-form:focus-within { background: var(--kw-blanc); box-shadow: 0 2px 14px -2px rgba(11, 61, 44, .18), 0 0 0 1px rgba(11, 61, 44, .06); }
+.kw .kw-form textarea.kw-saisie {
+    flex: 1 1 auto;
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+    height: 42px;
+    min-height: 42px !important;
+    max-height: 140px;
+    margin: 0 !important;
+    padding: .6rem 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    -webkit-appearance: none;
+    appearance: none;
     resize: none;
-    background: transparent;
+    overflow-y: auto;
     color: var(--kw-encre);
     font: inherit;
     font-size: 16px; /* évite le zoom automatique d'iOS */
     line-height: 1.4;
+    text-align: left;
 }
-.kw-saisie::placeholder { color: #8a978f; }
+.kw .kw-form textarea.kw-saisie::placeholder { color: #7d8a83; opacity: 1; }
 .kw-envoyer {
     flex: 0 0 auto;
     display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
+    margin: 0 0 2px;
+    padding: 0;
     border: 0;
-    border-radius: 14px;
-    background: var(--kw-or);
-    color: var(--kw-foret);
+    border-radius: 50%;
+    background: var(--kw-foret);
+    color: var(--kw-blanc);
     cursor: pointer;
-    transition: transform .15s, opacity .2s;
+    transition: background-color .2s, color .2s, transform .15s;
 }
-.kw-envoyer:hover { transform: scale(1.05); }
-.kw-envoyer:disabled { opacity: .45; cursor: default; transform: none; }
-.kw-envoyer:focus-visible { outline: 3px solid var(--kw-foret); outline-offset: 2px; }
-.kw-envoyer svg { width: 20px; height: 20px; }
-.kw-mentions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem .75rem; margin: .5rem .2rem 0; font-size: .72rem; line-height: 1.35; color: var(--kw-gris); }
+.kw-envoyer:hover { background: var(--kw-foret-2); }
+.kw-envoyer:active { transform: scale(.94); }
+.kw-envoyer:disabled { background: #d5ddd8; color: #fff; cursor: default; transform: none; }
+.kw-envoyer:focus-visible { outline: 2px solid var(--kw-foret); outline-offset: 2px; }
+.kw-envoyer svg { width: 18px; height: 18px; }
+.kw-mentions { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .75rem; margin: .45rem .2rem 0; font-size: .72rem; line-height: 1.35; color: var(--kw-gris); }
 .kw-mentions a { color: var(--kw-foret); font-weight: 700; text-decoration: none; }
 .kw-mentions a:hover { text-decoration: underline; }
 
 .kw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- Mobile : plein écran ---------- */
-@media (max-width: 767.98px) {
+/* ---------- Mobile (et téléphone couché) : plein écran ---------- */
+@media (max-width: 767.98px), (max-height: 520px) {
     .kw-panel {
         inset: 0;
         left: 0;
         bottom: 0;
         width: 100%;
+        max-width: none;
         height: 100%;
         height: 100dvh;
         border-radius: 0;
@@ -287,6 +357,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .kw-fab, .kw-panel, .kw-points i, .kw-fil { animation: none !important; transition: none !important; scroll-behavior: auto; }
+    .kw-fab, .kw-invite, .kw-panel, .kw-points i, .kw-fil { animation: none !important; transition: none !important; scroll-behavior: auto; }
 }
 @media print { .kw { display: none; } }
