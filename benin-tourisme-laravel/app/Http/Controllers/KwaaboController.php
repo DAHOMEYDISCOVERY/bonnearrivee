@@ -68,12 +68,13 @@ final class KwaaboController extends Controller
         $debut = microtime(true);
 
         // Une première question identique (même langue) est resservie depuis le cache.
-        $cleCache = $historique === [] ? 'kwaabo:rep:'.$locale.':'.md5(mb_strtolower($question)) : null;
+        $cleCache = $historique === [] ? 'kwaabo:rep2:'.$locale.':'.md5(mb_strtolower($question)) : null;
         try {
             $resultat = $cleCache ? Cache::get($cleCache) : null;
             if (! is_array($resultat)) {
                 $resultat = $kwaabo->repondre($question, $locale, $historique);
-                if ($cleCache) {
+                // Une réponse faite sans aucune information trouvée n'est pas gardée.
+                if ($cleCache && ($resultat['origine'] ?? '') !== 'aucune') {
                     Cache::put($cleCache, $resultat, now()->addMinutes((int) config('kwaabo.cache_minutes')));
                 }
             }

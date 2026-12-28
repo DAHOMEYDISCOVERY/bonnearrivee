@@ -77,7 +77,7 @@
     @foreach($cv['themes'] as $k => $t)
         @if(! empty($parTheme[$k]))
         <section class="cv-in cv-bloc" id="{{ $k }}" aria-labelledby="t-{{ $k }}">
-            <h2 id="t-{{ $k }}"><span>{{ count($parTheme[$k]) }}&nbsp;questions</span>{{ $t['libelle'] }}</h2>
+            <h2 id="t-{{ $k }}"><span>{{ count($parTheme[$k]) }}&nbsp;{{ count($parTheme[$k]) > 1 ? 'questions' : 'question' }}</span>{{ $t['libelle'] }}</h2>
             <ul class="cv-cartes">
                 @foreach($parTheme[$k] as $s => $m)
                     <li>

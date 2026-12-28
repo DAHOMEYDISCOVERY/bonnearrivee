@@ -20,7 +20,7 @@ return [
         'hero'         => '/assets/img/arene-de-ouidah-1024x576.jpg',
         'siteOfficiel' => 'https://vodundays.bj/',
         'description'  => 'Les Vodun Days rassemblent chaque année à Ouidah les héritiers du culte vodun, des artistes venus de toute la diaspora, et des visiteurs du monde entier autour de la spiritualité, des arts et de la mémoire.',
-        'chapo'        => 'Une semaine où la ville de Ouidah devient la capitale mondiale du vodun. Cérémonies, concerts, expositions, forums académiques et défilés se succèdent sur la Route de l\'Esclave, dans les temples, sur les plages et jusqu\'à la Porte du Non-Retour.',
+        'chapo'        => 'Du samedi 2 au samedi 9 janvier 2027, Ouidah accueille la 4e édition : sept spectacles à l\'Arène face à l\'océan, des animations vodun chaque jour sur les places et dans la forêt sacrée de Kpassè, des visites accompagnées des couvents et un village des festivités. L\'entrée est libre, sauf au Temple des Pythons et en tribune VIP.',
 
         'blocks' => [
             [
@@ -29,28 +29,31 @@ return [
             ],
             [
                 'titre' => 'Ce qui vous attend',
-                'texte' => 'Cérémonies traditionnelles ouvertes au public, danses masquées zangbéto et gèlèdè, défilé de la flamme de la mémoire depuis le fort portugais jusqu\'à la plage, concerts en soirée, marché d\'artisans et de plantes rituelles, forums avec chercheurs et prêtres vodun. Chaque édition ajuste son programme autour du 10 janvier, journée nationale du vodun.',
+                'texte' => 'Chaque jour : Egungun place Maro, Zangbéto, Wuru et Atara sur l\'esplanade du Fort français, Xeviosso, Hunvè, Kanbada, Koku et Gù dans la forêt sacrée de Kpassè, visites des couvents Mami-Dan de Toligbé et Sakpata de Zoungbodji (10 h – 18 h 30), Temple des Pythons (8 h – 19 h). Le soir, un spectacle à l\'Arène, sauf le mercredi 6. La fête nationale des religions traditionnelles tombe le vendredi 8 janvier 2027 (deuxième vendredi de janvier).',
             ],
             [
                 'titre' => 'Y aller',
-                'texte' => 'Ouidah est à 42 km à l\'ouest de Cotonou, soit 45 min à 1 h en voiture par la route côtière. Réservez votre hébergement dès l\'annonce du programme : les hôtels de Ouidah et Grand-Popo se remplissent très vite pendant la semaine. L’agence partenaire Dahomey Discovery propose des séjours en immersion pour toute la durée du festival.',
+                'texte' => 'Ouidah est à une quarantaine de kilomètres à l\'ouest de Cotonou. Le centre-ville est piéton pendant le festival : parkings gratuits en entrée de ville (Route des Pêches depuis Cotonou par la plage, Vasseho depuis Pahou ou le péage, carrefour Y depuis Lomé). Navette gratuite de la mairie vers le couvent de Toligbé tous les quarts d\'heure. Réservez votre hébergement tôt. L’agence partenaire Dahomey Discovery propose des séjours en immersion pour toute la durée du festival.',
             ],
         ],
 
         'programme' => [
-            ['jour' => 'Jour 1',   'titre' => 'Arrivées & Ouverture officielle', 'lieu' => 'Fort portugais',    'texte' => 'Cérémonie d\'ouverture avec les autorités traditionnelles, allocutions, allumage de la flamme de la mémoire.'],
-            ['jour' => 'Jour 2-3', 'titre' => 'Sorties de masques',              'lieu' => 'Ville de Ouidah',    'texte' => 'Sorties gèlèdè le jour, zangbéto à la lumière des lampes-tempête la nuit. Codes rituels précis, guide local recommandé.'],
-            ['jour' => 'Jour 4',   'titre' => 'Route de l\'Esclave',              'lieu' => 'Ouidah → plage',    'texte' => 'Défilé mémoriel sur les 4 km qui séparent le centre de la Porte du Non-Retour. Arrêts aux stations symboliques.'],
-            ['jour' => 'Jour 5-6', 'titre' => 'Forums & concerts',               'lieu' => 'Places & scènes',   'texte' => 'Tables rondes en journée avec chercheurs et prêtres vodun, concerts en soirée mêlant musique traditionnelle et scènes actuelles.'],
-            ['jour' => '10 janvier', 'titre' => 'Journée nationale du vodun',     'lieu' => 'Plage de Ouidah',   'texte' => 'Grande cérémonie de clôture. Bain rituel dans l\'océan pour ceux qui le souhaitent, offrande collective sur la plage.'],
+            ['jour' => 'Sam. 2 janv.', 'titre' => 'Vodun Sunset', 'lieu' => 'L\'Arène · dès 17 h 30', 'texte' => 'Spectacle d\'ouverture. Le soir, percussions place Maro et danses traditionnelles place Ninsouxwé (21 h – 23 h).'],
+            ['jour' => 'Dim. 3 janv.', 'titre' => 'Terre sacrée', 'lieu' => 'L\'Arène · 17 h 30 – 18 h 30', 'texte' => 'Sakpata, Dawetin et Kanbada. Zangbéto sur l\'esplanade du Fort français jusqu\'à 23 h.'],
+            ['jour' => 'Lun. 4 janv.', 'titre' => 'Feu du ciel', 'lieu' => 'L\'Arène · 17 h 30 – 18 h 30', 'texte' => 'Xeviosso, maître de la foudre. Animations musicales sur l\'esplanade de 21 h à 23 h.'],
+            ['jour' => 'Mar. 5 janv.', 'titre' => 'Gardiens de la nuit', 'lieu' => 'L\'Arène · 17 h 30 – 19 h', 'texte' => 'Koku et Zangbéto. Animations musicales sur l\'esplanade de 21 h à 23 h.'],
+            ['jour' => 'Mer. 6 janv.', 'titre' => 'Soirée en ville', 'lieu' => 'Kpassè · esplanade · village', 'texte' => 'Pas de spectacle à l\'Arène. La forêt sacrée de Kpassè reste animée jusqu\'à 23 h.'],
+            ['jour' => 'Jeu. 7 janv.', 'titre' => 'Esprits des ancêtres', 'lieu' => 'L\'Arène · 19 h – 21 h', 'texte' => 'Egungun. Jour férié : percussions place Maro, danses place Ninsouxwé, animations Bourian au Temple des Pythons.'],
+            ['jour' => 'Ven. 8 janv.', 'titre' => 'Grande Cérémonie Vodun', 'lieu' => 'L\'Arène · dès 19 h', 'texte' => 'Fête nationale des religions traditionnelles, jour férié. Suivie du spectacle Les Voix du Patrimoine.'],
+            ['jour' => 'Sam. 9 janv.', 'titre' => 'Apothéose', 'lieu' => 'L\'Arène · dès 16 h', 'texte' => 'Grand spectacle de clôture, puis soirée de clôture au village des festivités.'],
         ],
 
         'tips' => [
-            ['ic' => '👕', 'label' => 'Tenue',     'texte' => 'Blanc conseillé pour les cérémonies. Épaules couvertes dans les enceintes rituelles.'],
-            ['ic' => '📸', 'label' => 'Photo',     'texte' => 'Toujours demander l\'autorisation avant de photographier une personne masquée ou en transe.'],
+            ['ic' => '👕', 'label' => 'Tenue',     'texte' => 'Tenue adaptée, chaussures faciles à enlever : on les retire à l\'entrée des espaces consacrés des couvents.'],
+            ['ic' => '📸', 'label' => 'Photo',     'texte' => 'Demandez l\'autorisation avant de photographier ou filmer les cérémonies, les personnes et les espaces sacrés.'],
             ['ic' => '💵', 'label' => 'Paiement',  'texte' => 'Prévoir du liquide (F CFA). Peu de commerces acceptent la carte à Ouidah.'],
             ['ic' => '🌡️', 'label' => 'Météo',     'texte' => 'Saison sèche. 30 °C en journée, 22 °C la nuit. Chapeau et crème solaire obligatoires.'],
-            ['ic' => '🚗', 'label' => 'Transport', 'texte' => 'Voiture avec chauffeur recommandée : les sites sont dispersés dans la ville et jusqu\'à la plage.'],
+            ['ic' => '🚗', 'label' => 'Transport', 'texte' => 'Centre-ville piéton pendant le festival : garez-vous sur un parking gratuit en entrée de ville et prévoyez 1 h 30 à 2 h avant un spectacle à l\'Arène.'],
         ],
 
         'combinerAvec' => [
@@ -59,10 +62,10 @@ return [
         ],
 
         'stats' => [
-            ['nb' => '6-8', 'label' => 'jours de programme'],
-            ['nb' => '2019', 'label' => 'année de création'],
-            ['nb' => '40+', 'label' => 'pays représentés'],
-            ['nb' => '10 janv.', 'label' => 'journée nationale'],
+            ['nb' => '8', 'label' => 'jours, du 2 au 9 janvier 2027'],
+            ['nb' => '2024', 'label' => 'première édition'],
+            ['nb' => '7', 'label' => 'spectacles à l\'Arène'],
+            ['nb' => '8 janv.', 'label' => 'fête nationale 2027'],
         ],
 
         'ambiance' => [
@@ -89,18 +92,18 @@ return [
         ],
 
         'tempsForts' => [
-            ['titre' => 'Ouverture officielle', 'sous' => 'Vague 1 · lundi', 'texte' => 'Discours des autorités traditionnelles et de l\'État, salut aux délégations étrangères, allumage de la flamme de la mémoire.'],
-            ['titre' => 'Danses et sorties de masques', 'sous' => 'Vague 2 · mardi & mercredi', 'texte' => 'Gèlèdè le jour, zangbéto la nuit. Chants codifiés, tambours qui se répondent à travers les quartiers.'],
-            ['titre' => 'Défilé mémoriel', 'sous' => 'Vague 3 · jeudi', 'texte' => 'Marche silencieuse de la ville jusqu\'à la plage, avec haltes aux stations symboliques.'],
-            ['titre' => 'Scènes musicales', 'sous' => 'Vague 4 · vendredi & samedi', 'texte' => 'Musiques traditionnelles revisitées, jazz d\'inspiration vodun, chœurs mixtes. Programmation entièrement dévoilée en amont sur le site officiel.'],
-            ['titre' => 'Grande cérémonie de clôture', 'sous' => 'Vague 5 · 10 janvier', 'texte' => 'Rassemblement final sur la plage. Bain rituel possible, offrande collective, dernier chant des officiants.'],
+            ['titre' => 'Vodun Sunset', 'sous' => 'Samedi 2 janvier · 17 h 30', 'texte' => 'Le spectacle d\'ouverture, à l\'Arène face à l\'océan. Place VIP 20 000 FCFA, tribune grand public gratuite.'],
+            ['titre' => 'Trois soirées thématiques', 'sous' => '3, 4 et 5 janvier · 17 h 30', 'texte' => 'Terre sacrée (Sakpata, Dawetin, Kanbada), Feu du ciel (Xeviosso), Gardiens de la nuit (Koku, Zangbéto). Place VIP 10 000 FCFA.'],
+            ['titre' => 'Esprits des ancêtres', 'sous' => 'Jeudi 7 janvier · 19 h', 'texte' => 'Les Egungun à l\'Arène, un jour férié. Place VIP 20 000 FCFA.'],
+            ['titre' => 'Grande Cérémonie Vodun', 'sous' => 'Vendredi 8 janvier · 19 h', 'texte' => 'Le jour de la fête nationale des religions traditionnelles, suivie des Voix du Patrimoine. Place VIP 10 000 FCFA.'],
+            ['titre' => 'Apothéose', 'sous' => 'Samedi 9 janvier · 16 h', 'texte' => 'Le grand spectacle de clôture. Place VIP 20 000 FCFA, sur boutique.vodundays.bj.'],
         ],
 
         'histoire' => [
             'titre' => 'Comment est né l\'événement',
             'paragraphs' => [
-                'Le vodun est reconnu religion nationale depuis 1997. La journée du 10 janvier devient férié dans la foulée, mais l\'événement reste longtemps circonscrit à Ouidah et à ses temples. Il fallait un cadre plus large pour montrer que le vodun est autre chose qu\'une image d\'Épinal — une pratique vivante, contemporaine, en dialogue avec les arts et la science.',
-                'Les Vodun Days sont lancés en 2022 sur cette ambition. En trois éditions, la manifestation s\'est imposée comme le grand rendez-vous international du vodun, avec une programmation qui mêle rituels, forums académiques et créations d\'artistes contemporains issus du Bénin et de sa diaspora.',
+                'La première célébration nationale des religions traditionnelles a lieu le 10 janvier 1996. La loi n° 97-031 du 20 août 1997 en fait une date fixe et chômée : pendant près de trente ans, le 10 janvier est le jour du vodun, particulièrement à Ouidah.',
+                'En 2024, la fête devient un festival international sous le nom de Vodun Days (première édition les 9 et 10 janvier 2024). La loi n° 2024-32 la fixe désormais au deuxième vendredi de janvier, chômé avec le jeudi qui le précède. L\'édition 2027, la quatrième, se tient du 2 au 9 janvier ; la fête nationale tombe le vendredi 8.',
             ],
         ],
 
@@ -128,8 +131,9 @@ return [
             ['q' => 'Faut-il être invité pour assister aux cérémonies ?', 'r' => 'Non — la plupart des moments publics sont ouverts à tous. Seules certaines cérémonies d\'initiation restent réservées aux initiés.'],
             ['q' => 'Peut-on venir avec des enfants ?', 'r' => 'Oui, les journées se prêtent aux familles. Les sorties nocturnes de masques sont plus intenses — à réserver aux ados et adultes.'],
             ['q' => 'La photo est-elle autorisée ?', 'r' => 'Elle l\'est sur les scènes publiques et défilés. Elle est interdite ou déconseillée dans les temples et pendant les transes rituelles. Toujours demander.'],
-            ['q' => 'Combien de jours prévoir ?', 'r' => 'Un séjour de 4 jours autour du 10 janvier permet de vivre les moments-clés. La semaine entière si vous voulez tout suivre.'],
-            ['q' => 'Peut-on venir sans réserver ?', 'r' => 'Non. Ouidah affiche complet dès novembre. Réservez hébergement et guide dès l\'annonce du programme.'],
+            ['q' => 'Combien de jours prévoir ?', 'r' => 'Trois ou quatre jours entre le jeudi 7 et le samedi 9 janvier 2027 couvrent les temps forts (Esprits des ancêtres, Grande Cérémonie Vodun, Apothéose). La semaine entière si vous voulez tout suivre.'],
+            ['q' => 'C\'est payant ?', 'r' => 'Non, les Vodun Days sont gratuits et ouverts à tous. Seuls le Temple des Pythons (2 000 FCFA) et les places VIP de l\'Arène (10 000 ou 20 000 FCFA selon le spectacle, sur boutique.vodundays.bj) sont payants.'],
+            ['q' => 'Peut-on venir sans réserver ?', 'r' => 'Pour le festival, oui : l\'entrée est libre. Pour l\'hébergement, non : Ouidah affiche vite complet, réservez dès maintenant ou logez à Cotonou.'],
         ],
     ],
 

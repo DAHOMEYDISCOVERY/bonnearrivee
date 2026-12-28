@@ -274,7 +274,7 @@
         med.setAttribute('aria-hidden', 'true');
         var bulle = el('div', 'kw-bulle kw-attente');
         bulle.innerHTML = '<span class="kw-points" aria-hidden="true"><i></i><i></i><i></i></span>';
-        var etape = el('span', 'kw-etape', (t.etapes || [''])[0]);
+        var etape = el('span', 'kw-sr', (t.etapes || [''])[0]); // lu par les lecteurs d'écran, invisible à l'écran
         bulle.appendChild(etape);
         attente.appendChild(med); attente.appendChild(bulle);
         fil.appendChild(attente);

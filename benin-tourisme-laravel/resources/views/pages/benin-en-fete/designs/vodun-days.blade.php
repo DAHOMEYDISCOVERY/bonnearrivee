@@ -140,7 +140,7 @@
         <div class="vd-hero__img"><img src="{{ $event['hero'] }}" alt="{{ $event['title'] }}" fetchpriority="high" decoding="async"></div>
         <div class="vd-seal" aria-hidden="true">
             <svg viewBox="0 0 140 140"><defs><path id="vdc" d="M70,70 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text font-size="9.5" letter-spacing="3.2" fill="rgba(255,255,255,.85)" font-family="Montserrat,sans-serif" font-weight="700"><textPath href="#vdc">JOURNÉE NATIONALE DU VODUN · OUIDAH · </textPath></text></svg>
-            <div><b>10</b><small>janvier</small></div>
+            <div><b>2-9</b><small>janvier 2027</small></div>
         </div>
     </header>
     @include('pages.benin-en-fete.designs._crumb')

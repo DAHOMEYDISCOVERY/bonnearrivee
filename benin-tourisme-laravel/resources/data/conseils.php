@@ -22,6 +22,7 @@ return [
         'destinations' => ['libelle' => 'Destinations et itinéraires', 'couleur' => '#3b4a8c'],
         'famille' => ['libelle' => 'En famille', 'couleur' => '#8c4f8e'],
         'evenements' => ['libelle' => 'Actualités et événements', 'couleur' => '#9b2d30'],
+        'culture' => ['libelle' => 'Culture et traditions', 'couleur' => '#6b4a1f'],
     ],
     'articles' => [
         'le-benin-est-il-sur' => [
@@ -1090,6 +1091,106 @@ return [
 <h2 id="et-si-je-veux-prolonger-mon-sejour">Et si je veux prolonger mon séjour ?</h2>
 <p>Les organisateurs invitent les festivaliers à poursuivre vers Porto-Novo, Abomey, Ganvié ou Grand-Popo. Prévoyez quelques jours de plus, surtout si vous venez de loin.</p>
 <p>La plateforme <a href="/">bonnearrivee.bj</a> accompagne les touristes avant et pendant leur séjour. Un conseiller répond gratuitement, par téléphone ou sur WhatsApp, au +229 01 67 11 01 10.</p>',
+        ],
+        'vodun-days-2027-guide-pratique-du-visiteur' => [
+            'n' => 43,
+            'date' => '2026-12-28',
+            'auteur' => 'La rédaction',
+            'titre' => 'Vodun Days 2027 : le guide pratique du visiteur, jour par jour',
+            'seo' => 'Vodun Days 2027 : programme jour par jour, parkings, navette et tarifs',
+            'description' => 'Programme heure par heure du 2 au 9 janvier 2027, parkings selon votre route, navette de Toligbé, Arène, places VIP et règles des couvents à Ouidah.',
+            'theme' => 'evenements',
+            'image' => 'ouidah-route',
+            'ref' => '/benin-en-fete/vodun-days',
+            'ref_label' => 'Les Vodun Days',
+            'minutes' => 6,
+            'sommaire' => [['se-garer-et-circuler', 'Se garer et circuler'], ['l-arene-face-a-l-ocean', 'L’Arène, face à l’océan'], ['ce-qui-se-passe-tous-les-jours', 'Ce qui se passe tous les jours'], ['le-programme-jour-par-jour', 'Le programme, jour par jour'], ['ce-qui-est-gratuit-ce-qui-est-payant', 'Ce qui est gratuit, ce qui est payant'], ['dans-les-couvents', 'Dans les couvents'], ['dans-le-sac-et-les-numeros-utiles', 'Dans le sac, et les numéros utiles']],
+            'chapo' => 'Le guide officiel du visiteur de la 4e édition est paru. Nous en avons tiré l’essentiel : où laisser sa voiture, comment rejoindre les couvents, à quelle heure se présenter à l’Arène, et ce qui se passe chaque jour, place par place.',
+            'html' => '<h2 id="se-garer-et-circuler">Se garer et circuler</h2>
+<p>Pendant les Vodun Days, les voitures particulières ne circulent pas dans le centre-ville de Ouidah. On laisse son véhicule en entrée de ville, sur l’un des parkings, tous gratuits :</p>
+<ul>
+<li><strong>Vous venez de Cotonou par la route des Pêches</strong> : parking Route des Pêches, sur la plage.</li>
+<li><strong>Vous venez de Pahou ou de Cotonou par le péage</strong> : parking Vasseho.</li>
+<li><strong>Vous venez de Lomé</strong> : parking du carrefour Y.</li>
+<li><strong>Vous êtes à moto</strong> : stationnement place Maro et en face du parking VIP de l’Arène.</li>
+</ul>
+<p>Ensuite, tout se fait à pied : place Maro, esplanade du Fort français, place Ninsouxwé, Temple des Pythons et forêt sacrée de Kpassè sont proches les uns des autres. Des tricycles payants complètent l’offre.</p>
+<p><strong>Vous logez à Ouidah ?</strong> Gardez sur vous votre preuve de réservation ou de résidence, sur papier ou sur téléphone : elle est demandée aux points de contrôle pour rejoindre votre logement en voiture.</p>
+<p><strong>Pour le couvent Mami-Dan de Toligbé</strong>, à 7 km environ du centre, une navette gratuite part de la mairie de Ouidah tous les quarts d’heure, tous les jours. Départs de la mairie de 9 h 30 à 17 h, retours de Toligbé de 10 h 15 à 19 h, environ 30 minutes de trajet.</p>
+<p>Le laissez-passer VIP concerne le véhicule : il donne accès au parking VIP le jour indiqué. Le billet VIP, lui, donne accès à la tribune VIP de l’Arène.</p>
+<p>Avant un spectacle à l’Arène, prévoyez <strong>1 h 30 à 2 h</strong> entre le parking et votre place, surtout les 2, 8 et 9 janvier. Les 7 et 8 janvier sont fériés : forte affluence attendue.</p>
+<h2 id="l-arene-face-a-l-ocean">L’Arène, face à l’océan</h2>
+<p>Les spectacles se jouent sur une scène posée sur le sable, au centre de l’Arène, face à l’océan. Vue depuis la terre, la <strong>tribune grand public</strong>, en accès libre, est à gauche ; la <strong>tribune VIP</strong>, payante, à droite. La tribune présidentielle est réservée aux officiels.</p>
+<h2 id="ce-qui-se-passe-tous-les-jours">Ce qui se passe tous les jours</h2>
+<ul>
+<li><strong>Place Maro</strong> : animations Egungun de 16 h à 18 h 30, et aussi de 10 h à 12 h 30 sauf les 4, 5 et 6 janvier.</li>
+<li><strong>Esplanade du Fort français</strong> : Zangbéto, Wuru et Atara, aux mêmes horaires que la place Maro.</li>
+<li><strong>Forêt sacrée de Kpassè</strong> : Xeviosso, Hunvè, Kanbada, Koku et Gù, de 9 h à 13 h et de 15 h à 18 h.</li>
+<li><strong>Couvent Mami-Dan de Toligbé</strong> et <strong>couvent Sakpata de Zoungbodji</strong> : visites accompagnées de 10 h à 18 h 30, animations de 10 h à 12 h 30 et de 16 h à 18 h 30.</li>
+<li><strong>Temple des Pythons</strong>, face à la basilique : visite de 8 h à 19 h.</li>
+<li><strong>Village des festivités</strong>, près de la Porte du Non-Retour : artisans, créateurs et restaurateurs dès 10 h, set DJ le soir.</li>
+</ul>
+<h2 id="le-programme-jour-par-jour">Le programme, jour par jour</h2>
+<ul>
+<li><strong>Samedi 2 janvier</strong> : ouverture avec <strong>Vodun Sunset</strong> à l’Arène, dès 17 h 30. Le soir, percussions Gbon et Gangan place Maro, animations sur l’esplanade du Fort français et danses traditionnelles (Akonhoun, Adja, Agbotchébou) place Ninsouxwé, de 21 h à 23 h.</li>
+<li><strong>Dimanche 3 janvier</strong> : <strong>Terre sacrée</strong> (Sakpata, Dawetin et Kanbada) à l’Arène, de 17 h 30 à 18 h 30. Zangbéto sur l’esplanade du Fort français de 16 h à 23 h.</li>
+<li><strong>Lundi 4 janvier</strong> : <strong>Feu du ciel</strong> (Xeviosso) à l’Arène, de 17 h 30 à 18 h 30. Animations musicales sur l’esplanade de 21 h à 23 h.</li>
+<li><strong>Mardi 5 janvier</strong> : <strong>Gardiens de la nuit</strong> (Koku et Zangbéto) à l’Arène, de 17 h 30 à 19 h. Animations musicales sur l’esplanade de 21 h à 23 h.</li>
+<li><strong>Mercredi 6 janvier</strong> : pas de spectacle à l’Arène. La forêt sacrée de Kpassè reste animée de 15 h à 23 h, musique sur l’esplanade de 21 h à 23 h.</li>
+<li><strong>Jeudi 7 janvier</strong>, férié : <strong>Esprits des ancêtres</strong> (Egungun) à l’Arène, de 19 h à 21 h. Percussions place Maro de 19 h à 23 h, danses place Ninsouxwé et animations Bourian au Temple des Pythons de 21 h à 23 h, Kpassè animée jusqu’à 23 h.</li>
+<li><strong>Vendredi 8 janvier</strong>, fête nationale et férié : <strong>Grande Cérémonie Vodun</strong> à l’Arène dès 19 h, suivie du spectacle Les Voix du Patrimoine. Set DJ au village dès 22 h.</li>
+<li><strong>Samedi 9 janvier</strong> : <strong>Apothéose</strong>, grand spectacle de clôture à l’Arène dès 16 h. Danses place Ninsouxwé de 21 h à 23 h et soirée de clôture au village.</li>
+</ul>
+<h2 id="ce-qui-est-gratuit-ce-qui-est-payant">Ce qui est gratuit, ce qui est payant</h2>
+<p>Les Vodun Days sont gratuits et ouverts à tous : places, couvents, village et tribune grand public de l’Arène, dans la limite des places disponibles. Deux exceptions :</p>
+<ul>
+<li><strong>Temple des Pythons</strong> : 2 000 FCFA l’entrée.</li>
+<li><strong>Places VIP à l’Arène</strong> : 20 000 FCFA pour Vodun Sunset, Esprits des ancêtres et Apothéose ; 10 000 FCFA pour Terre sacrée, Feu du ciel, Gardiens de la nuit et la Grande Cérémonie Vodun. Réservation sur <a href="https://boutique.vodundays.bj" target="_blank" rel="noopener">boutique.vodundays.bj</a>.</li>
+</ul>
+<h2 id="dans-les-couvents">Dans les couvents</h2>
+<p>Chaque visite est conduite par un guide professionnel et un médiateur initié du couvent, en français ou en anglais, en petits groupes. On retire ses chaussures à l’entrée des espaces consacrés : préférez des chaussures faciles à enlever. Portez une tenue adaptée et demandez l’autorisation avant de photographier ou de filmer les cérémonies, les personnes et les espaces sacrés ; certains autels ne sont pas ouverts au public. Les offrandes sont libres, aucun achat n’est obligatoire. En cas de cérémonie, de deuil ou d’événement de la communauté, les horaires peuvent changer et un site peut fermer.</p>
+<h2 id="dans-le-sac-et-les-numeros-utiles">Dans le sac, et les numéros utiles</h2>
+<p>De l’eau, un chapeau, une tenue légère et des chaussures confortables pour marcher ; une pièce d’identité et des espèces en FCFA pour les petits achats.</p>
+<ul>
+<li>Police : <strong>117</strong></li>
+<li>Sapeurs-pompiers : <strong>118</strong></li>
+<li>SAMU : <strong>112</strong></li>
+<li>Point info et objets trouvés : <a href="mailto:contact@vodundays.bj">contact@vodundays.bj</a></li>
+</ul>
+<p>Informations officielles : <a href="https://vodundays.bj" target="_blank" rel="noopener">vodundays.bj</a>.</p>
+<p>Pour les dates, le visa et la valise, lisez aussi <a href="/conseils-voyage/vodun-days-2027-ce-qu-il-faut-savoir">Vodun Days 2027 : ce qu’il faut savoir avant de partir pour Ouidah</a>. Un conseiller Bonne Arrivée répond gratuitement, par téléphone ou sur WhatsApp, au +229 01 67 11 01 10.</p>',
+        ],
+        'noms-d-inspiration-vodun-chez-les-fon' => [
+            'n' => 44,
+            'date' => '2026-12-28',
+            'auteur' => 'Tédougbé Alain Aimé Agbomahenan',
+            'titre' => 'Noms d’inspiration vodun : quand l’état civil fon garde la mémoire du culte',
+            'seo' => 'Noms d’inspiration vodun chez les Fon du Bénin : sept familles de noms',
+            'description' => 'Prêtres, fidèles, divinités, lieux d’origine, objets sacrés, gratitude : les sept familles de noms qui inscrivent le vodun dans l’état civil des Fon du Bénin.',
+            'theme' => 'culture',
+            'image' => 'ouidah-pythons',
+            'ref' => '/explorez/terre-de-traditions/le-vodun',
+            'ref_label' => 'Le vodun',
+            'minutes' => 3,
+            'sommaire' => [['un-nom-n-est-pas-qu-une-etiquette', 'Un nom n’est pas qu’une étiquette'], ['sept-familles-de-noms', 'Sept familles de noms'], ['pourquoi-s-y-interesser-en-voyage', 'Pourquoi s’y intéresser en voyage']],
+            'chapo' => 'Au Bénin, un nom de famille raconte souvent une histoire. Chez les Fon, beaucoup portent la trace du vodun : on y lit une fonction religieuse, une protection, un lieu ou un hommage aux puissances du monde invisible.',
+            'html' => '<h2 id="un-nom-n-est-pas-qu-une-etiquette">Un nom n’est pas qu’une étiquette</h2>
+<p>Au Bénin, les noms propres occupent une place importante dans la vie sociale, culturelle et spirituelle. Ils ne servent pas seulement à identifier une personne : ils transmettent des valeurs, des croyances et la mémoire collective.</p>
+<p>Dans la tradition vodun des Fon, certains noms expriment une reconnaissance spirituelle, une protection, une appartenance religieuse ou un hommage aux divinités. Les étudier aide à comprendre la place du vodun dans l’identité de chacun et de la communauté, et pourquoi il est, au sens propre, au cœur de l’état civil béninois.</p>
+<h2 id="sept-familles-de-noms">Sept familles de noms</h2>
+<p>Les noms de famille d’inspiration vodun se rangent en sept grandes familles :</p>
+<ol>
+<li>les noms de <strong>prêtres</strong> du vodun ;</li>
+<li>les noms de <strong>fidèles</strong> du vodun ;</li>
+<li>les noms donnés à <strong>l’enfant d’un fidèle</strong> ;</li>
+<li>les noms qui indiquent <strong>l’origine géographique</strong> d’un vodun ;</li>
+<li>les noms qui sont ceux <strong>des divinités</strong> elles-mêmes ;</li>
+<li>les noms qui désignent des <strong>éléments matériels et symboliques</strong> du culte ;</li>
+<li>les noms qui expriment <strong>la gratitude</strong> envers le vodun et affirment sa puissance.</li>
+</ol>
+<h2 id="pourquoi-s-y-interesser-en-voyage">Pourquoi s’y intéresser en voyage</h2>
+<p>Sur une enseigne, une plaque de rue ou une carte de visite, ces noms sont partout dans le sud du Bénin. Savoir qu’ils portent souvent une histoire religieuse ou familiale ouvre la conversation : demander à quelqu’un ce que signifie son nom est généralement bien reçu, et la réponse en dit long sur sa lignée et sa région.</p>
+<p>Cet article s’appuie sur les travaux de <strong>Tédougbé Alain Aimé Agbomahenan</strong>, professeur certifié de sciences naturelles, planificateur de projets d’alphabétisation fonctionnelle, consultant en traduction et communication bilingue français-fongbé. Pour aller plus loin sur le culte, lisez notre page <a href="/explorez/terre-de-traditions/le-vodun">Le vodun</a>.</p>',
         ],
     ],
 ];

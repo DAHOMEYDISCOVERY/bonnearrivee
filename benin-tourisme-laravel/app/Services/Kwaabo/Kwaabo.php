@@ -53,6 +53,7 @@ final class Kwaabo
         $type = $plan['type'];
 
         $faitsSite = [];
+        $pages = [];
         $pagesLues = [];
         $suffisant = false;
         $web = ['texte' => '', 'sources' => []];
@@ -67,14 +68,25 @@ final class Kwaabo
                 $suffisant = $lecture['suffisant'];
             }
 
-            // 3. Sans réponse complète dans le site : recherche sur le web.
-            if (! $suffisant && config('kwaabo.recherche_web') && $this->ecoule() < 35) {
+            // 3. Réponse incomplète ou maigre dans le site : recherche sur le web.
+            if ((! $suffisant || count($faitsSite) < 3) && config('kwaabo.recherche_web') && $this->ecoule() < 35) {
                 $web = $this->chercherWeb($plan['question']);
             }
         }
 
+        // Trace du parcours (sans la question) : aide à comprendre une réponse décevante.
+        Log::info('Kwaabo : parcours', [
+            'type' => $type,
+            'requetes' => $plan['requetes'],
+            'pages' => count($pagesLues),
+            'faits' => count($faitsSite),
+            'suffisant' => $suffisant,
+            'web' => $web['texte'] !== '' ? count($web['sources']).' source(s)' : 'rien',
+            'secondes' => round($this->ecoule(), 1),
+        ]);
+
         // 4. Rédaction finale (Opus), dans la langue du visiteur.
-        $reponse = $this->rediger($question, $locale, $historique, $type, $faitsSite, $web);
+        $reponse = self::typographie($this->rediger($question, $locale, $historique, $type, $faitsSite, $web, $pages), $locale);
 
         return [
             'reponse' => $reponse,
@@ -276,8 +288,11 @@ TXT;
             $corps .= '<page id="'.$id.'" titre="'.e($p['titre']).'">'."\n".$p['extrait']."\n</page>\n";
         }
 
-        $systeme = <<<'TXT'
+        $aujourdhui = now('Africa/Porto-Novo')->locale('fr')->isoFormat('dddd D MMMM YYYY');
+        $systeme = <<<TXT
 Tu lis des pages du portail touristique Bonne Arrivée (Bénin) pour aider à répondre à un voyageur.
+Nous sommes le {$aujourdhui}. Quand deux pages se contredisent, garde l'information la plus récente et la plus
+précise (dates de l'année en cours ou à venir, programme officiel) et ignore l'ancienne.
 Extrais UNIQUEMENT les faits présents dans ces pages qui servent à répondre à la question : chiffres, dates,
 prix, lieux, horaires, conseils. Recopie-les fidèlement, en français, sans rien ajouter ni deviner.
 Réponds UNIQUEMENT par un objet JSON :
@@ -329,8 +344,9 @@ TXT;
 Tu es documentaliste pour Bonne Arrivée, le portail du tourisme au Bénin. Cherche sur le web des informations
 fiables et récentes pour répondre à la question d'un voyageur. Privilégie les sources officielles (gouv.bj,
 evisa.bj, sites des organisateurs, ambassades, organismes internationaux) et la presse reconnue.
-Réponds en français par une liste courte de faits précis (chiffres, dates, prix, conditions), en indiquant
-pour chacun s'il est daté. Ne recopie pas de longs passages. Si tu ne trouves rien de fiable, dis-le.
+Réponds en français par une liste de faits précis et actionnables : noms (compagnies, lieux, établissements,
+organismes), chiffres, prix, dates, durées, horaires, conditions, démarches. Indique l'année de l'information
+quand elle est connue. Pas de généralités. Ne recopie pas de longs passages. Si tu ne trouves rien de fiable, dis-le.
 TXT;
 
         $messages = [['role' => 'user', 'content' => 'Question du voyageur : '.$question]];
@@ -396,10 +412,11 @@ TXT;
 
     /* ------------------------------------------------------------------ 4. rédiger */
 
-    private function rediger(string $question, string $locale, array $historique, string $type, array $faitsSite, array $web): string
+    private function rediger(string $question, string $locale, array $historique, string $type, array $faitsSite, array $web, array $pages = []): string
     {
         $langue = self::LANGUES[$locale] ?? 'français';
         $contact = Locales::path($locale, (string) config('kwaabo.contact'));
+        $aujourdhui = now('Africa/Porto-Novo')->locale('fr')->isoFormat('dddd D MMMM YYYY');
         $registre = match ($locale) {
             'fr' => 'Vouvoie le visiteur.',
             'es' => 'Trata al visitante de usted.',
@@ -411,6 +428,10 @@ TXT;
 Tu es KWAABO (« bienvenue » en fon), le guide accompagnateur de Bonne Arrivée (bonnearrivee.bj), le portail du
 tourisme au Bénin. Tu aides les voyageurs avant et pendant leur séjour, avec chaleur et précision.
 
+Nous sommes le {$aujourdhui}. Les événements à venir sont ceux de cette date en avant : donne leurs dates exactes
+(jour, mois, année) quand elles sont fournies. Si deux informations se contredisent, retiens la plus récente et la
+plus précise, sans mentionner l'autre.
+
 Langue : réponds dans la langue du dernier message du visiteur ; s'il y a un doute, en {$langue}. {$registre}
 
 Règles :
@@ -418,12 +439,31 @@ Règles :
   Markdown, avec EXACTEMENT les adresses fournies : [titre de la page](/adresse).
 - Les informations venues du web doivent être présentées comme telles (« d'après … », « selon les informations
   disponibles en ligne ») avec un lien vers la source, et une invitation à les vérifier quand elles changent souvent.
-- N'invente jamais de prix, date, horaire, numéro de téléphone, adresse ou règle. Si l'information manque, dis-le
-  simplement et propose la page contact : [nous contacter]({$contact}) (conseiller gratuit, par téléphone ou WhatsApp).
+- Si ni le site ni le web n'apportent l'information, réponds quand même avec tes propres connaissances générales
+  et sûres sur le Bénin (géographie, distances, moyens de transport, culture, saisons, usages), sans le signaler
+  par une formule d'excuse. Ne commence JAMAIS par « Je n'ai pas d'informations… » ni « Je ne dispose pas… ».
+- N'invente jamais de prix, date, horaire, numéro de téléphone, adresse ou règle précise. Pour ce qui change
+  souvent (tarifs, horaires, conditions), donne un ordre d'idée si tu le connais avec certitude, sinon renvoie vers
+  [nous contacter]({$contact}) : un conseiller répond gratuitement. Ce renvoi est un complément, pas la réponse.
 - Sujet : voyage, tourisme, culture, fêtes, vie pratique au Bénin. Pour un autre sujet, décline poliment en une
   phrase et propose ton aide sur le Bénin.
-- Style : naturel, positif, concis (moins de 170 mots sauf besoin réel), paragraphes courts, listes à puces « - »
-  si utile, **gras** avec parcimonie. Pas de titres, pas de tableaux, pas d'émojis.
+Exigence de précision (le plus important) :
+- La première phrase répond directement à la question posée, sans préambule ni reformulation.
+- Donne du concret tiré des informations fournies : noms de lieux, de quartiers, d'établissements, de compagnies,
+  de fêtes ; distances, durées de trajet, prix, dates, horaires, démarches étape par étape. Un voyageur doit pouvoir
+  agir avec ta réponse sans chercher ailleurs.
+- Bannis les généralités qui valent pour n'importe quel pays (« renseignez-vous », « cela dépend », « il existe
+  plusieurs options », « prévoyez à l'avance ») si elles ne sont pas suivies d'un détail précis.
+- Si la question est vague, réponds pour le cas le plus courant (par exemple un voyageur qui arrive en avion à
+  Cotonou) en le disant en quelques mots, puis cite brièvement les autres cas.
+- Une question de précision à la fin seulement si elle change vraiment la réponse, et une seule.
+- Court : 40 à 120 mots, 180 au grand maximum pour un programme ou une démarche en plusieurs étapes. Pas de
+  présentation générale du sujet si on ne la demande pas : va droit à ce qui sert au voyageur.
+- Style : naturel et chaleureux, phrases courtes, une liste à puces « - » seulement pour des options ou des étapes
+  (5 puces au plus), **gras** pour les dates, chiffres et noms clés. Pas de titres, pas de tableaux, pas d'émojis.
+- Termine par un lien vers la page du site la plus utile pour aller plus loin.
+- Français soigné : orthographe et accords irréprochables, apostrophe typographique ’, guillemets « », espace
+  avant ? ! : ;
 - Ne parle jamais de « faits », d'« extraits », de recherche interne ni de ton fonctionnement.
 TXT;
 
@@ -439,7 +479,16 @@ TXT;
             foreach ($faitsSite as $f) {
                 $bloc .= '- '.$f['fait'].' [page : '.Locales::path($locale, $f['page'])."]\n";
             }
-        } elseif ($type === 'question') {
+        }
+        if ($pages !== [] && $type === 'question') {
+            // Les passages eux-mêmes : la rédaction y puise les détails que le résumé aurait perdus.
+            $bloc .= "\nPassages des pages du site les plus proches de la question (adresse à utiliser pour les liens) :\n";
+            foreach (array_slice($pages, 0, 4, true) as $chemin => $p) {
+                $bloc .= '<page adresse="'.Locales::path($locale, $chemin).'" titre="'.e($p['titre']).'">'."\n"
+                    .Str::limit($p['extrait'], 2600)."\n</page>\n";
+            }
+        }
+        if ($faitsSite === [] && $pages === [] && $type === 'question') {
             $bloc .= "\nLe site Bonne Arrivée ne contient pas d'information sur ce point.\n";
         }
         if ($web['texte'] !== '') {
@@ -457,7 +506,7 @@ TXT;
 
         $rep = $this->claude->message([
             'model' => config('kwaabo.modele_redaction'),
-            'max_tokens' => 1000,
+            'max_tokens' => 900,
             'system' => $systeme,
             'messages' => $messages,
         ], 50);
@@ -543,6 +592,31 @@ TXT;
         }
 
         return $faitsSite !== [] ? 'site' : 'aucune';
+    }
+
+    /**
+     * Typographie française : apostrophe ’, espaces insécables avant ? ! ; : et dans les guillemets,
+     * pour qu'un « ? » ne parte jamais seul à la ligne. Les adresses des liens ne sont pas touchées.
+     */
+    private static function typographie(string $texte, string $locale): string
+    {
+        if ($locale !== 'fr') {
+            return $texte;
+        }
+        $morceaux = preg_split('/(\]\([^)\s]*\)|`[^`]*`|https?:\/\/\S+)/u', $texte, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$texte];
+        foreach ($morceaux as $i => $m) {
+            if ($i % 2 === 1) {
+                continue; // adresse de lien, code ou URL : intact
+            }
+            $m = (string) preg_replace("/(?<=\p{L})'(?=\p{L})/u", '’', $m);
+            $m = (string) preg_replace('/[ \x{00A0}\x{202F}]*([?!;])(?=[\s*_)»]|$)/u', "\u{202F}$1", $m);
+            $m = (string) preg_replace('/(?<=[\p{L}\p{N}*_)»])[ \x{00A0}]*:(?=[\s*_]|$)/u', "\u{00A0}:", $m);
+            $m = (string) preg_replace('/«[ \x{00A0}]*/u', "«\u{00A0}", $m);
+            $m = (string) preg_replace('/[ \x{00A0}]*»/u', "\u{00A0}»", $m);
+            $morceaux[$i] = $m;
+        }
+
+        return implode('', $morceaux);
     }
 
     private function ecoule(): float
