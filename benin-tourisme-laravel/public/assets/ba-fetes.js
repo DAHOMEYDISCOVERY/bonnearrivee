@@ -2,7 +2,7 @@
    1. Une pluie légère d'étoiles et de confettis aux couleurs du Bénin, à chaque chargement de page,
       quelques secondes, sans jamais bloquer un clic (pointer-events: none).
    2. La classe html.ba-fetes : petite étoile dorée qui scintille sur le bouton Kwaabo.
-   3. Un petit sapin en guirlande lumineuse à droite du logo de l'en-tête.
+   3. Une frise lumineuse en pleine largeur sous l'en-tête (guirlande aux couleurs du drapeau).
    Hors de la période, le script ne fait rien. Respecte « réduire les animations ». */
 (function () {
     'use strict';
@@ -15,57 +15,175 @@
 
     document.documentElement.classList.add('ba-fetes');
 
-    /* Sapin en guirlande lumineuse, à droite du logo de l'en-tête. */
-    function sapin() {
-        // Le logo est dans un bloc filtré en blanc (brightness/invert) : le sapin est donc
-        // posé dans l'en-tête lui-même, à côté du logo, pour garder ses couleurs.
+    /* Frise lumineuse sous l'en-tête, sur toute la largeur.
+       Un fil doré retombe en festons ; les ampoules ont les couleurs du drapeau béninois.
+       - une vague de lumière court de gauche à droite ;
+       - toutes les trois vagues, « le drapeau » : les verts, puis les jaunes, puis les rouges s'allument ;
+       - les ampoules s'éclairent sous la souris ; un toucher fait jaillir quelques étoiles.
+       L'animation s'arrête quand la frise n'est plus visible ou que l'onglet est caché. */
+    var REDUIT = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function frise() {
         var entete = document.querySelector('.site-header');
-        var logo = entete && entete.querySelector('.menuLogo .brand-logo img, .menuLogo');
-        if (!logo || entete.querySelector('.ba-sapin')) return;
+        if (!entete || entete.querySelector('.ba-frise')) return;
+        var NS = 'http://www.w3.org/2000/svg';
+        var DRAPEAU = ['#008751', '#fcd116', '#e8112d'];
+
         var style = document.createElement('style');
         style.textContent =
-            '.ba-sapin{position:absolute;z-index:5;width:40px;height:54px;pointer-events:none}' +
-            '.ba-sapin svg{display:block;width:100%;height:100%;overflow:visible}' +
-            '.ba-sapin .b{animation:baBulbe 1.8s ease-in-out infinite;animation-delay:var(--d)}' +
-            '.ba-sapin .e{transform-origin:20px 6px;animation:baEtoile 3s ease-in-out infinite}' +
-            '@keyframes baBulbe{0%,100%{opacity:.35}50%{opacity:1}}' +
-            '@keyframes baEtoile{0%,100%{transform:scale(.9)}50%{transform:scale(1.12)}}' +
-            '@media (max-width:767.98px){.ba-sapin{width:25px;height:34px}}' +
-            '@media (prefers-reduced-motion:reduce){.ba-sapin .b,.ba-sapin .e{animation:none;opacity:1}}';
+            '.ba-frise{position:absolute;left:0;right:0;z-index:4;height:46px;pointer-events:none;overflow:visible}' +
+            '.ba-frise svg{display:block;width:100%;height:100%;overflow:visible}' +
+            '.ba-frise .halo{transition:opacity .12s linear}' +
+            '.ba-frise-eclat{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:960}';
         document.head.appendChild(style);
 
-        // Fil de la guirlande : zigzag qui s'élargit vers le bas, avec un léger affaissement.
-        var fil = 'M20 10 Q15 15 11 18 Q20 21 29 19 Q19 26 8 29 Q20 33 32 31 Q19 38 5 41 Q20 46 35 44';
-        var pts = [[17,13],[13,17],[20,19.6],[27,19.6],[22,23.5],[14,27],[9,29],[17,31.6],[25,32],[31,31.3],[25,35],[15,38.5],[7,40.6],[14,43.4],[22,44.6],[30,44.4]];
-        var couleurs = ['#fcd116', '#e8112d', '#00a05d'];
-        var bulbes = '';
-        pts.forEach(function (p, i) {
-            bulbes += '<circle class="b" cx="' + p[0] + '" cy="' + p[1] + '" r="1.9" fill="' + couleurs[i % 3] + '" style="--d:' + ((i * 0.37) % 1.8).toFixed(2) + 's"/>';
-        });
-        var etoile = '<path class="e" fill="#fcd116" d="M20 1l1.5 3.4 3.7.3-2.8 2.4.9 3.6L20 8.8l-3.3 1.9.9-3.6-2.8-2.4 3.7-.3z"/>';
-        var span = document.createElement('span');
-        span.className = 'ba-sapin';
-        span.setAttribute('aria-hidden', 'true');
-        span.innerHTML = '<svg viewBox="0 0 40 54" xmlns="http://www.w3.org/2000/svg">' +
-            '<path d="' + fil + '" fill="none" stroke="#fcd116" stroke-opacity=".75" stroke-width="1" stroke-linecap="round"/>' +
-            '<rect x="18.3" y="46.5" width="3.4" height="5" rx="1" fill="#fcd116" fill-opacity=".75"/>' +
-            bulbes + etoile + '</svg>';
+        var boite = document.createElement('div');
+        boite.className = 'ba-frise';
+        boite.setAttribute('aria-hidden', 'true');
         if (getComputedStyle(entete).position === 'static') entete.style.position = 'relative';
-        entete.appendChild(span);
+        entete.appendChild(boite);
 
-        // À droite du logo sur ordinateur ; à gauche sur mobile (à droite, la langue est trop proche).
-        function placer() {
-            var h = entete.getBoundingClientRect(), l = logo.getBoundingClientRect();
-            if (!l.width) return;
-            var mobile = window.innerWidth < 768, w = mobile ? 25 : 40, ht = mobile ? 34 : 54;
-            span.style.left = Math.round(mobile ? l.left - h.left - w - 8 : l.right - h.left + 12) + 'px';
-            span.style.top = Math.round(l.bottom - h.top - ht - (mobile ? 4 : 6)) + 'px';
+        var svg = document.createElementNS(NS, 'svg');
+        boite.appendChild(svg);
+        var ampoules = [], largeur = 0, mobile = false;
+
+        function el(nom, attrs, parent) {
+            var e = document.createElementNS(NS, nom);
+            for (var k in attrs) e.setAttribute(k, attrs[k]);
+            (parent || svg).appendChild(e);
+            return e;
         }
-        placer();
-        window.addEventListener('resize', placer, { passive: true });
-        window.addEventListener('load', placer);
+
+        function construire() {
+            largeur = entete.clientWidth;
+            mobile = window.innerWidth < 768;
+            boite.style.top = (entete.offsetHeight - (mobile ? 6 : 10)) + 'px';
+            while (svg.firstChild) svg.removeChild(svg.firstChild);
+            ampoules = [];
+            svg.setAttribute('viewBox', '0 0 ' + largeur + ' 46');
+
+            var pas = mobile ? 72 : 118, creux = mobile ? 11 : 15, parFeston = mobile ? 3 : 4, y0 = 4;
+            var n = Math.max(2, Math.round(largeur / pas)), w = largeur / n;
+            var d = 'M0 ' + y0;
+            for (var i = 0; i < n; i++) {
+                var xa = i * w, xb = xa + w;
+                d += ' Q' + (xa + w / 2).toFixed(1) + ' ' + (y0 + creux * 2) + ' ' + xb.toFixed(1) + ' ' + y0;
+            }
+            // Fil : un trait sombre et un reflet doré, comme un vrai fil de guirlande.
+            el('path', { d: d, fill: 'none', stroke: '#10251b', 'stroke-opacity': '.55', 'stroke-width': '2.2' });
+            el('path', { d: d, fill: 'none', stroke: '#fcd116', 'stroke-opacity': '.55', 'stroke-width': '.9' });
+            // Attaches dorées aux points hauts.
+            for (var j = 0; j <= n; j++) el('circle', { cx: (j * w).toFixed(1), cy: y0, r: mobile ? 1.8 : 2.4, fill: '#fcd116' });
+
+            var k = 0;
+            for (var f = 0; f < n; f++) {
+                for (var b = 1; b <= parFeston; b++) {
+                    var t = b / (parFeston + 1), xa2 = f * w;
+                    // Point de la courbe (Bézier quadratique) et pente, pour incliner l'ampoule.
+                    var x = xa2 + w * t, y = y0 + 2 * (1 - t) * t * (creux * 2);
+                    var pente = Math.atan2(2 * (1 - 2 * t) * creux * 2, w) * 180 / Math.PI;
+                    var coul = DRAPEAU[k % 3];
+                    var g = el('g', { transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + pente.toFixed(1) + ')' });
+                    var r = mobile ? 3.4 : 4.4;
+                    var halo = el('circle', { class: 'halo', cx: 0, cy: r + 3, r: r * 2.6, fill: coul, opacity: 0 }, g);
+                    el('rect', { x: -r * 0.55, y: -1, width: r * 1.1, height: 3.2, rx: .8, fill: '#c9a227' }, g);
+                    var verre = el('ellipse', { cx: 0, cy: r + 2.2, rx: r * 0.78, ry: r, fill: coul, opacity: .4 }, g);
+                    el('ellipse', { cx: -r * 0.28, cy: r + 0.6, rx: r * 0.22, ry: r * 0.35, fill: '#fff', opacity: .55 }, g);
+                    ampoules.push({ x: x, y: y + r + 2, coul: k % 3, halo: halo, verre: verre, alea: Math.random() * 6.28, v: 0 });
+                    k++;
+                }
+            }
+        }
+        construire();
+        var attente;
+        window.addEventListener('resize', function () { clearTimeout(attente); attente = setTimeout(construire, 150); }, { passive: true });
+
+        if (REDUIT) {
+            ampoules.forEach(function (a) { a.verre.setAttribute('opacity', '.95'); a.halo.setAttribute('opacity', '.18'); });
+            return;
+        }
+
+        // Souris : position dans le repère de la frise.
+        var sx = -9999, sy = -9999;
+        window.addEventListener('pointermove', function (e) {
+            var r = boite.getBoundingClientRect();
+            sx = (e.clientX - r.left) * (largeur / r.width); sy = e.clientY - r.top;
+        }, { passive: true });
+
+        // Toucher une ampoule : quelques étoiles jaillissent.
+        window.addEventListener('pointerdown', function (e) {
+            var r = boite.getBoundingClientRect();
+            if (e.clientY < r.top - 6 || e.clientY > r.bottom + 6) return;
+            var px = (e.clientX - r.left) * (largeur / r.width), proche = null, dmin = 28;
+            ampoules.forEach(function (a) { var dd = Math.abs(a.x - px); if (dd < dmin) { dmin = dd; proche = a; } });
+            if (proche) { proche.v = 1.6; eclat(r.left + proche.x * r.width / largeur, r.top + proche.y, DRAPEAU[proche.coul]); }
+        }, { passive: true });
+
+        var visible = true, enCours = false;
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !enCours) { enCours = true; requestAnimationFrame(image); } }).observe(boite);
+        }
+
+        var debut = performance.now();
+        function image(t) {
+            if (!visible || document.hidden) { enCours = false; return; }
+            enCours = true;
+            var s = (t - debut) / 1000;
+            var cycle = 4.2;                         // durée d'une vague (s)
+            var vague = Math.floor(s / cycle), phase = (s % cycle) / cycle;
+            var drapeau = vague % 3 === 2;           // une vague sur trois : le drapeau
+            var tete = -0.15 + phase * 1.3;          // position de la vague (0 → 1 sur la largeur)
+            for (var i = 0; i < ampoules.length; i++) {
+                var a = ampoules[i], u = a.x / largeur, lum;
+                if (drapeau) {
+                    // Verts, puis jaunes, puis rouges, puis tout ensemble.
+                    var etape = Math.floor(phase * 4);
+                    lum = (etape === 3 || etape === a.coul) ? 0.95 : 0.25;
+                } else {
+                    var dv = (u - tete) / 0.11;
+                    lum = 0.3 + 0.7 * Math.exp(-dv * dv) + 0.12 * Math.sin(s * 2.3 + a.alea);
+                }
+                var dx = a.x - sx, dy = a.y - sy, dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 90) lum = Math.max(lum, 1 - dist / 110);
+                if (a.v > 0) { lum = Math.max(lum, Math.min(1, a.v)); a.v -= 0.025; }
+                lum = Math.max(0.2, Math.min(1, lum));
+                a.verre.setAttribute('opacity', (0.35 + lum * 0.65).toFixed(2));
+                a.halo.setAttribute('opacity', (Math.max(0, lum - 0.45) * 0.5).toFixed(2));
+            }
+            requestAnimationFrame(image);
+        }
+        document.addEventListener('visibilitychange', function () { if (!document.hidden && !enCours) { enCours = true; requestAnimationFrame(image); } });
+        enCours = true;
+        requestAnimationFrame(image);
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sapin); else sapin();
+
+    // Petite gerbe d'étoiles à l'endroit touché.
+    function eclat(x, y, couleur) {
+        var c = document.createElement('canvas');
+        c.className = 'ba-frise-eclat';
+        document.body.appendChild(c);
+        var ratio = Math.min(window.devicePixelRatio || 1, 2), ctx = c.getContext('2d');
+        c.width = innerWidth * ratio; c.height = innerHeight * ratio; ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        var ps = [], cols = [couleur, '#fcd116', '#fff'];
+        for (var i = 0; i < 14; i++) {
+            var a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 120;
+            ps.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, r: 2 + Math.random() * 3, c: cols[i % 3], rot: Math.random() * 6 });
+        }
+        var t0 = performance.now(), prec = t0;
+        (function pas(t) {
+            var dt = Math.min((t - prec) / 1000, .05), age = (t - t0) / 1000; prec = t;
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            ps.forEach(function (p) {
+                p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += 4 * dt;
+                ctx.save(); ctx.globalAlpha = Math.max(0, 1 - age / 0.9); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+                ctx.beginPath();
+                for (var k = 0; k < 10; k++) { var an = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? p.r * .45 : p.r; ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); }
+                ctx.closePath(); ctx.fill(); ctx.restore();
+            });
+            if (age < 0.9) requestAnimationFrame(pas); else c.remove();
+        })(t0);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', frise); else frise();
 
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // La pluie d'étoiles revient à chaque chargement de page (actualisation comprise).
