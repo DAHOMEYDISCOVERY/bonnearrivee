@@ -1,7 +1,8 @@
 /* Bonne Arrivée — décor des fêtes (du 15 décembre au 10 janvier, heure du Bénin).
-   1. Une pluie légère d'étoiles et de confettis aux couleurs du Bénin, une fois par visite,
+   1. Une pluie légère d'étoiles et de confettis aux couleurs du Bénin, à chaque chargement de page,
       quelques secondes, sans jamais bloquer un clic (pointer-events: none).
    2. La classe html.ba-fetes : petite étoile dorée qui scintille sur le bouton Kwaabo.
+   3. Un petit sapin en guirlande lumineuse à droite du logo de l'en-tête.
    Hors de la période, le script ne fait rien. Respecte « réduire les animations ». */
 (function () {
     'use strict';
@@ -14,11 +15,60 @@
 
     document.documentElement.classList.add('ba-fetes');
 
+    /* Sapin en guirlande lumineuse, à droite du logo de l'en-tête. */
+    function sapin() {
+        // Le logo est dans un bloc filtré en blanc (brightness/invert) : le sapin est donc
+        // posé dans l'en-tête lui-même, à côté du logo, pour garder ses couleurs.
+        var entete = document.querySelector('.site-header');
+        var logo = entete && entete.querySelector('.menuLogo .brand-logo img, .menuLogo');
+        if (!logo || entete.querySelector('.ba-sapin')) return;
+        var style = document.createElement('style');
+        style.textContent =
+            '.ba-sapin{position:absolute;z-index:5;width:40px;height:54px;pointer-events:none}' +
+            '.ba-sapin svg{display:block;width:100%;height:100%;overflow:visible}' +
+            '.ba-sapin .b{animation:baBulbe 1.8s ease-in-out infinite;animation-delay:var(--d)}' +
+            '.ba-sapin .e{transform-origin:20px 6px;animation:baEtoile 3s ease-in-out infinite}' +
+            '@keyframes baBulbe{0%,100%{opacity:.35}50%{opacity:1}}' +
+            '@keyframes baEtoile{0%,100%{transform:scale(.9)}50%{transform:scale(1.12)}}' +
+            '@media (max-width:767.98px){.ba-sapin{width:25px;height:34px}}' +
+            '@media (prefers-reduced-motion:reduce){.ba-sapin .b,.ba-sapin .e{animation:none;opacity:1}}';
+        document.head.appendChild(style);
+
+        // Fil de la guirlande : zigzag qui s'élargit vers le bas, avec un léger affaissement.
+        var fil = 'M20 10 Q15 15 11 18 Q20 21 29 19 Q19 26 8 29 Q20 33 32 31 Q19 38 5 41 Q20 46 35 44';
+        var pts = [[17,13],[13,17],[20,19.6],[27,19.6],[22,23.5],[14,27],[9,29],[17,31.6],[25,32],[31,31.3],[25,35],[15,38.5],[7,40.6],[14,43.4],[22,44.6],[30,44.4]];
+        var couleurs = ['#fcd116', '#e8112d', '#00a05d'];
+        var bulbes = '';
+        pts.forEach(function (p, i) {
+            bulbes += '<circle class="b" cx="' + p[0] + '" cy="' + p[1] + '" r="1.9" fill="' + couleurs[i % 3] + '" style="--d:' + ((i * 0.37) % 1.8).toFixed(2) + 's"/>';
+        });
+        var etoile = '<path class="e" fill="#fcd116" d="M20 1l1.5 3.4 3.7.3-2.8 2.4.9 3.6L20 8.8l-3.3 1.9.9-3.6-2.8-2.4 3.7-.3z"/>';
+        var span = document.createElement('span');
+        span.className = 'ba-sapin';
+        span.setAttribute('aria-hidden', 'true');
+        span.innerHTML = '<svg viewBox="0 0 40 54" xmlns="http://www.w3.org/2000/svg">' +
+            '<path d="' + fil + '" fill="none" stroke="#fcd116" stroke-opacity=".75" stroke-width="1" stroke-linecap="round"/>' +
+            '<rect x="18.3" y="46.5" width="3.4" height="5" rx="1" fill="#fcd116" fill-opacity=".75"/>' +
+            bulbes + etoile + '</svg>';
+        if (getComputedStyle(entete).position === 'static') entete.style.position = 'relative';
+        entete.appendChild(span);
+
+        // À droite du logo sur ordinateur ; à gauche sur mobile (à droite, la langue est trop proche).
+        function placer() {
+            var h = entete.getBoundingClientRect(), l = logo.getBoundingClientRect();
+            if (!l.width) return;
+            var mobile = window.innerWidth < 768, w = mobile ? 25 : 40, ht = mobile ? 34 : 54;
+            span.style.left = Math.round(mobile ? l.left - h.left - w - 8 : l.right - h.left + 12) + 'px';
+            span.style.top = Math.round(l.bottom - h.top - ht - (mobile ? 4 : 6)) + 'px';
+        }
+        placer();
+        window.addEventListener('resize', placer, { passive: true });
+        window.addEventListener('load', placer);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sapin); else sapin();
+
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    try {
-        if (sessionStorage.getItem('ba-fetes-pluie')) return;
-        sessionStorage.setItem('ba-fetes-pluie', '1');
-    } catch (e) { /* navigation privée : on montre la pluie */ }
+    // La pluie d'étoiles revient à chaque chargement de page (actualisation comprise).
 
     var COULEURS = ['#008751', '#fcd116', '#e8112d', '#fcd116'];
     var DUREE_EMISSION = 4200, DUREE_TOTALE = 8500;
