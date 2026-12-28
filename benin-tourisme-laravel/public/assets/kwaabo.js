@@ -167,7 +167,8 @@
 
     function ajuster() {
         saisie.style.height = 'auto';
-        saisie.style.height = Math.max(42, Math.min(saisie.scrollHeight, 140)) + 'px';
+        saisie.style.height = Math.max(36, Math.min(saisie.scrollHeight, 130)) + 'px';
+        saisie.style.overflowY = saisie.scrollHeight > 130 ? 'auto' : 'hidden';
     }
 
     function afficherTout() {
