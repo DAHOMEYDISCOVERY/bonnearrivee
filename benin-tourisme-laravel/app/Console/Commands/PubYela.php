@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Schema;
  */
 final class PubYela extends Command
 {
-    protected $signature = 'pub:yela {--retirer : suspend la campagne sans la supprimer} {--url= : lien de destination (lien affilié)} {--email= : envoie le lien du rapport à cette adresse}';
+    protected $signature = 'pub:yela {--retirer : suspend la campagne sans la supprimer} {--url= : lien de destination (lien affilié)} {--email= : envoie le lien du rapport à cette adresse} {--langue= : langue de l’e-mail et du rapport (fr, en, es, pt, zh)}';
 
     protected $description = 'Diffuse la bannière Yela Travel eSIM sur toutes les pages Organisez';
 
@@ -82,9 +82,10 @@ final class PubYela extends Command
             if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $this->error('Adresse e-mail invalide : rien n’a été envoyé.');
             } else {
-                AdCampaign::query()->where('advertiser', self::ANNONCEUR)->update(['advertiser_email' => $email]);
+                $langue = \App\Support\RapportTextes::valide($this->option('langue') ?: AdCampaign::langueAnnonceur(self::ANNONCEUR));
+                AdCampaign::query()->where('advertiser', self::ANNONCEUR)->update(['advertiser_email' => $email, 'advertiser_locale' => $langue]);
                 try {
-                    \Illuminate\Support\Facades\Mail::to($email)->send(new \App\Mail\RapportAnnonceur(self::ANNONCEUR));
+                    \Illuminate\Support\Facades\Mail::to($email)->send(new \App\Mail\RapportAnnonceur(self::ANNONCEUR, '', $langue));
                     $this->info('E-mail avec le lien du rapport envoyé à '.$email.'.');
                 } catch (\Throwable $e) {
                     $this->error('L’e-mail n’a pas pu partir : '.$e->getMessage());

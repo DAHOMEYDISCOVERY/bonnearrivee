@@ -67,7 +67,9 @@ final class PubStatsController extends Controller
         $annonceur = AdCampaign::annonceurDuJeton($jeton);
         abort_if($annonceur === null, 404);
 
-        $periodes = ['7' => '7 derniers jours', '30' => '30 derniers jours', '90' => '90 derniers jours', 'tout' => 'Depuis le début'];
+        // Langue : ?lang= dans le lien, sinon celle enregistrée pour l'annonceur, sinon français.
+        $l = \App\Support\RapportTextes::valide($request->filled('lang') ? (string) $request->query('lang') : AdCampaign::langueAnnonceur($annonceur));
+        $periodes = (array) \App\Support\RapportTextes::brut($l, 'periodes');
         $periode = array_key_exists((string) $request->query('periode'), $periodes) ? (string) $request->query('periode') : '30';
 
         $campagnes = AdCampaign::query()->where('advertiser', $annonceur)->orderBy('placement')->get();
@@ -92,7 +94,7 @@ final class PubStatsController extends Controller
         $parPage = $dans()->selectRaw('page, SUM(vues) v, SUM(clics) c')->groupBy('page')->orderByDesc(DB::raw('SUM(clics)'))->orderByDesc(DB::raw('SUM(vues)'))->limit(15)->get();
 
         return response()
-            ->view('pages.pub-rapport', compact('annonceur', 'periodes', 'periode', 'campagnes', 'total', 'jours', 'parCampagne', 'parPage', 'debut', 'fin', 'jeton'))
+            ->view('pages.pub-rapport', compact('l', 'annonceur', 'periodes', 'periode', 'campagnes', 'total', 'jours', 'parCampagne', 'parPage', 'debut', 'fin', 'jeton'))
             ->header('X-Robots-Tag', 'noindex, nofollow')
             ->header('Cache-Control', 'private, no-store');
     }

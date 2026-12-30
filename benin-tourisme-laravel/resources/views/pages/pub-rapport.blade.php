@@ -1,35 +1,38 @@
 @php
-    $fmt = fn ($n) => number_format((int) $n, 0, ',', "\u{202F}");
-    $taux = fn ($v, $c) => $v > 0 ? number_format($c * 100 / $v, 1, ',', '')."\u{00A0}%" : '—';
+    $TX = \App\Support\RapportTextes::class;
+    $T = fn (string $cle, array $vars = []) => $TX::t($l, $cle, $vars);
+    $fmt = fn ($n) => $TX::nombre($l, (int) $n);
+    $taux = fn ($v, $c) => $TX::taux($l, (int) $v, (int) $c);
+    $q = fn (string $periodeCle) => '?periode='.$periodeCle.($l !== 'fr' ? '&lang='.$l : '');
     $v = (int) ($total->v ?? 0);
     $c = (int) ($total->c ?? 0);
     $max = max(1, collect($jours)->max('v'));
     $nb = count($jours);
     $W = 920; $H = 180; $pas = $W / max(1, $nb); $bw = max(2, min(22, $pas * 0.62));
-    $moisFr = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-    $date = fn ($d) => $d->day.' '.$moisFr[$d->month - 1].' '.$d->year;
+    $date = fn ($d) => $TX::date($l, $d);
+    $etats = (array) $TX::brut($l, 'etats');
     $statut = function ($camp) {
         $auj = now()->startOfDay();
-        if (! $camp->is_active) return ['Suspendue', 'off'];
-        if ($camp->starts_at && $camp->starts_at->gt($auj)) return ['Programmée', 'off'];
-        if ($camp->ends_at && $camp->ends_at->lt($auj)) return ['Terminée', 'off'];
-        return ['En diffusion', 'on'];
+        if (! $camp->is_active) return ['off', 'off'];
+        if ($camp->starts_at && $camp->starts_at->gt($auj)) return ['avenir', 'off'];
+        if ($camp->ends_at && $camp->ends_at->lt($auj)) return ['fini', 'off'];
+        return ['on', 'on'];
     };
 @endphp
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ $l === 'zh' ? 'zh-Hans' : $l }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Rapport de diffusion · {{ $annonceur }} · Bonne Arrivée</title>
+<title>{{ $T('doc') }} · {{ $annonceur }} · Bonne Arrivée</title>
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--vert:#0b3d2c;--or:#fcd116;--papier:#f6f4ef;--encre:#0b3d2c;--doux:rgba(11,61,44,.66);--trait:rgba(11,61,44,.12)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papier);color:var(--encre);font:400 15px/1.55 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 15px/1.55 Montserrat,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 .in{max-width:1040px;margin:0 auto;padding:0 22px}
 header{background:var(--vert);color:#fff;padding:26px 0 84px}
 .marque{display:flex;align-items:center;gap:12px;font-weight:600;font-size:13px;color:rgba(255,255,255,.8)}
@@ -75,12 +78,12 @@ h2{font-size:1.05rem;margin:0 0 14px;font-weight:700}
 <body>
 <header>
     <div class="in">
-        <div class="marque"><img src="/assets/img/logo-bonne-arrivee-180.webp" alt="" width="42" height="42"> Bonne Arrivée · Régie publicitaire</div>
+        <div class="marque"><img src="/assets/img/logo-bonne-arrivee-180.webp" alt="" width="42" height="42"> {{ $T('marque') }}</div>
         <h1>{{ $annonceur }}</h1>
-        <p class="sous">Rapport de diffusion, du {{ $date($debut) }} au {{ $date($fin) }}. <span class="direct" aria-live="polite"><i aria-hidden="true"></i>En direct · mis à jour à <time data-maj>{{ now()->format('H:i') }}</time></span></p>
-        <nav class="periodes" aria-label="Période">
+        <p class="sous">{{ $T('sous', ['debut' => $date($debut), 'fin' => $date($fin)]) }} <span class="direct" aria-live="polite"><i aria-hidden="true"></i>{{ $T('direct') }} <time data-maj>{{ now()->format('H:i') }}</time></span></p>
+        <nav class="periodes" aria-label="{{ $T('periode') }}">
             @foreach ($periodes as $k => $libelle)
-                <a href="?periode={{ $k }}" @if ((string) $k === $periode) aria-current="true" @endif>{{ $libelle }}</a>
+                <a href="{{ $q((string) $k) }}" @if ((string) $k === $periode) aria-current="true" @endif>{{ $libelle }}</a>
             @endforeach
         </nav>
     </div>
@@ -88,24 +91,24 @@ h2{font-size:1.05rem;margin:0 0 14px;font-weight:700}
 
 <main class="in">
     <div class="kpis">
-        <div class="kpi"><b>{{ $fmt($v) }}</b><span>Affichages</span><small>Annonce réellement vue à l’écran</small></div>
-        <div class="kpi"><b>{{ $fmt($c) }}</b><span>Clics</span><small>Visiteurs envoyés vers votre site</small></div>
-        <div class="kpi"><b>{{ $taux($v, $c) }}</b><span>Taux de clic</span><small>Clics rapportés aux affichages</small></div>
+        <div class="kpi"><b>{{ $fmt($v) }}</b><span>{{ $T('k_aff') }}</span><small>{{ $T('k_aff_s') }}</small></div>
+        <div class="kpi"><b>{{ $fmt($c) }}</b><span>{{ $T('k_clics') }}</span><small>{{ $T('k_clics_s') }}</small></div>
+        <div class="kpi"><b>{{ $taux($v, $c) }}</b><span>{{ $T('k_taux') }}</span><small>{{ $T('k_taux_s') }}</small></div>
     </div>
 
     <section aria-labelledby="t-jours">
-        <h2 id="t-jours">Jour par jour</h2>
-        <p class="legende"><span><i style="background:var(--vert)"></i>Affichages</span><span><i style="background:var(--or)"></i>Clics</span></p>
+        <h2 id="t-jours">{{ $T('jours') }}</h2>
+        <p class="legende"><span><i style="background:var(--vert)"></i>{{ $T('k_aff') }}</span><span><i style="background:var(--or)"></i>{{ $T('k_clics') }}</span></p>
         @if ($v + $c === 0)
-            <p class="vide">Aucune donnée sur cette période pour l’instant : les premiers affichages apparaîtront ici dès la mise en ligne de l’annonce.</p>
+            <p class="vide">{{ $T('vide') }}</p>
         @else
             @php $maxC = max(1, collect($jours)->max('c')); @endphp
-            <div class="graphe"><svg viewBox="0 0 {{ $W }} {{ $H + 26 }}" role="img" aria-label="Affichages et clics par jour">
+            <div class="graphe"><svg viewBox="0 0 {{ $W }} {{ $H + 26 }}" role="img" aria-label="{{ $T('aria_graphe') }}">
                 <line x1="0" y1="{{ $H }}" x2="{{ $W }}" y2="{{ $H }}" stroke="rgba(11,61,44,.15)"/>
                 @foreach ($jours as $i => $j)
                     @php $x = $i * $pas + ($pas - $bw) / 2; $h = $j['v'] / $max * ($H - 14); $hc = $j['c'] / $max * ($H - 14); @endphp
-                    <rect x="{{ round($x, 1) }}" y="{{ round($H - $h, 1) }}" width="{{ round($bw, 1) }}" height="{{ round($h, 1) }}" rx="2" fill="#0b3d2c"><title>{{ $date($j['date']) }} : {{ $j['v'] }} affichage(s), {{ $j['c'] }} clic(s)</title></rect>
-                    @if ($j['c'] > 0)<rect x="{{ round($x, 1) }}" y="{{ round($H - max(3, $hc), 1) }}" width="{{ round($bw, 1) }}" height="{{ round(max(3, $hc), 1) }}" rx="2" fill="#fcd116"><title>{{ $date($j['date']) }} : {{ $j['c'] }} clic(s)</title></rect>@endif
+                    <rect x="{{ round($x, 1) }}" y="{{ round($H - $h, 1) }}" width="{{ round($bw, 1) }}" height="{{ round($h, 1) }}" rx="2" fill="#0b3d2c"><title>{{ $T('bulle', ['date' => $date($j['date']), 'v' => $j['v'], 'c' => $j['c']]) }}</title></rect>
+                    @if ($j['c'] > 0)<rect x="{{ round($x, 1) }}" y="{{ round($H - max(3, $hc), 1) }}" width="{{ round($bw, 1) }}" height="{{ round(max(3, $hc), 1) }}" rx="2" fill="#fcd116"><title>{{ $T('bulle_c', ['date' => $date($j['date']), 'c' => $j['c']]) }}</title></rect>@endif
                     @if ($nb <= 14 || $i % (int) ceil($nb / 10) === 0)
                         <text class="axe" x="{{ round($i * $pas + $pas / 2, 1) }}" y="{{ $H + 18 }}" text-anchor="middle">{{ $j['date']->format('d/m') }}</text>
                     @endif
@@ -115,14 +118,14 @@ h2{font-size:1.05rem;margin:0 0 14px;font-weight:700}
     </section>
 
     <section aria-labelledby="t-empl">
-        <h2 id="t-empl">Par emplacement</h2>
+        <h2 id="t-empl">{{ $T('empl') }}</h2>
         <table class="tab">
-            <thead><tr><th>Page et emplacement</th><th class="n">Affichages</th><th class="n">Clics</th><th class="n masque">Taux</th></tr></thead>
+            <thead><tr><th>{{ $T('th_empl') }}</th><th class="n">{{ $T('k_aff') }}</th><th class="n">{{ $T('k_clics') }}</th><th class="n masque">{{ $T('th_taux') }}</th></tr></thead>
             <tbody>
             @foreach ($campagnes as $camp)
                 @php $s = $parCampagne[$camp->id] ?? null; [$etat, $cls] = $statut($camp); @endphp
                 <tr>
-                    <td>{{ \App\Models\AdCampaign::libelleEmplacement($camp->placement) }}<br><span class="etat {{ $cls }}">{{ $etat }}</span></td>
+                    <td>{{ $TX::emplacement($l, $camp->placement) }}<br><span class="etat {{ $cls }}">{{ $etats[$etat] ?? $etat }}</span></td>
                     <td class="n">{{ $fmt($s->v ?? 0) }}</td>
                     <td class="n">{{ $fmt($s->c ?? 0) }}</td>
                     <td class="n masque">{{ $taux((int) ($s->v ?? 0), (int) ($s->c ?? 0)) }}</td>
@@ -134,9 +137,9 @@ h2{font-size:1.05rem;margin:0 0 14px;font-weight:700}
 
     @if ($parPage->count())
     <section aria-labelledby="t-pages">
-        <h2 id="t-pages">Pages du site qui ont généré le plus de clics</h2>
+        <h2 id="t-pages">{{ $T('top') }}</h2>
         <table class="tab">
-            <thead><tr><th>Page</th><th class="n">Affichages</th><th class="n">Clics</th></tr></thead>
+            <thead><tr><th>{{ $T('th_page') }}</th><th class="n">{{ $T('k_aff') }}</th><th class="n">{{ $T('k_clics') }}</th></tr></thead>
             <tbody>
             @foreach ($parPage as $p)
                 <tr><td class="chemin"><a href="{{ $p->page }}" style="color:inherit">bonnearrivee.bj{{ $p->page }}</a></td><td class="n">{{ $fmt($p->v) }}</td><td class="n">{{ $fmt($p->c) }}</td></tr>
@@ -146,11 +149,11 @@ h2{font-size:1.05rem;margin:0 0 14px;font-weight:700}
     </section>
     @endif
 
-    <p class="note">Méthode : un affichage est compté quand l’annonce est visible au moins à moitié à l’écran pendant une seconde ; un même visiteur n’est compté qu’une fois par page et par demi-heure, et un clic répété dans les dix minutes ne compte qu’une fois. Les robots et moteurs de recherche sont exclus. Aucune donnée personnelle n’est collectée.</p>
+    <p class="note">{{ $T('methode') }}</p>
 
     <div class="pied">
-        <span>Une question sur votre campagne ? <a href="mailto:contact@bonnearrivee.bj">contact@bonnearrivee.bj</a></span>
-        <button type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+        <span>{{ $T('question') }} <a href="mailto:contact@bonnearrivee.bj">contact@bonnearrivee.bj</a></span>
+        <button type="button" onclick="window.print()">{{ $T('imprimer') }}</button>
     </div>
 </main>
 <script>

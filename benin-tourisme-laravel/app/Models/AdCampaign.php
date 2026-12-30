@@ -84,7 +84,7 @@ final class AdCampaign extends Model
     }
 
     protected $fillable = [
-        'title', 'advertiser', 'advertiser_email', 'placement', 'image_path', 'image_alt', 'description',
+        'title', 'advertiser', 'advertiser_email', 'advertiser_locale', 'placement', 'image_path', 'image_alt', 'description',
         'button_label', 'url', 'starts_at', 'ends_at', 'is_active', 'sort_order',
     ];
 
@@ -125,9 +125,24 @@ final class AdCampaign extends Model
         return substr(hash_hmac('sha256', 'rapport-annonceur|'.mb_strtolower(trim($annonceur)), (string) config('app.key')), 0, 24);
     }
 
-    public static function lienRapport(string $annonceur): string
+    /** Lien du rapport, dans la langue demandée (sinon celle enregistrée pour l'annonceur, sinon français). */
+    public static function lienRapport(string $annonceur, ?string $langue = null): string
     {
-        return rtrim((string) config('app.url'), '/').'/pub/rapport/'.self::jetonRapport($annonceur);
+        $langue = \App\Support\RapportTextes::valide($langue ?? self::langueAnnonceur($annonceur));
+
+        return rtrim((string) config('app.url'), '/').'/pub/rapport/'.self::jetonRapport($annonceur).($langue !== 'fr' ? '?lang='.$langue : '');
+    }
+
+    /** Langue enregistrée pour un annonceur (fr par défaut). */
+    public static function langueAnnonceur(string $annonceur): string
+    {
+        try {
+            $l = self::query()->where('advertiser', $annonceur)->whereNotNull('advertiser_locale')->value('advertiser_locale');
+        } catch (\Throwable) {
+            $l = null;
+        }
+
+        return \App\Support\RapportTextes::valide($l);
     }
 
     /** Annonceur correspondant à un jeton de rapport, ou null. */

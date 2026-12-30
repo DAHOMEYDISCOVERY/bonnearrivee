@@ -38,6 +38,10 @@ class AdCampaignResource extends Resource
                 Forms\Components\TextInput::make('advertiser_email')
                     ->label('E-mail de l’annonceur')->email()->maxLength(190)
                     ->helperText('Sert à lui envoyer le lien de son rapport de diffusion (bouton « Envoyer le rapport »).'),
+                Forms\Components\Select::make('advertiser_locale')
+                    ->label('Langue de l’annonceur')->options(\App\Support\RapportTextes::langues())
+                    ->placeholder('Français')->native(false)
+                    ->helperText('Langue de l’e-mail et de la page du rapport.'),
                 Forms\Components\Textarea::make('description')
                     ->label('Texte descriptif')->rows(3)->maxLength(400)
                     ->helperText('Court : une ou deux phrases suffisent.')->columnSpanFull(),
@@ -135,6 +139,7 @@ class AdCampaignResource extends Resource
                     ->form(fn (AdCampaign $r): array => [
                         Forms\Components\TextInput::make('lien')->label('Lien du rapport')
                             ->default(AdCampaign::lienRapport((string) $r->advertiser))->readOnly()
+                            ->helperText('Langue du rapport : '.(\App\Support\RapportTextes::langues()[AdCampaign::langueAnnonceur((string) $r->advertiser)] ?? 'Français').'.')
                             ->suffixAction(Forms\Components\Actions\Action::make('ouvrir')->icon('heroicon-o-arrow-top-right-on-square')
                                 ->url(AdCampaign::lienRapport((string) $r->advertiser), shouldOpenInNewTab: true)),
                     ])
@@ -145,16 +150,22 @@ class AdCampaignResource extends Resource
                     ->modalHeading(fn (AdCampaign $record): string => 'Envoyer le rapport à '.$record->advertiser)
                     ->modalDescription('L’annonceur reçoit un e-mail avec le lien unique de son rapport : un seul lien pour toutes ses campagnes, mis à jour en direct.')
                     ->form(fn (AdCampaign $record): array => [
-                        Forms\Components\TextInput::make('email')->label('E-mail de l’annonceur')->email()->required()
-                            ->default($record->advertiser_email ?: AdCampaign::query()->where('advertiser', $record->advertiser)->whereNotNull('advertiser_email')->value('advertiser_email')),
+                        // Champ vide à chaque envoi : l'adresse se saisit à nouveau (aucune adresse précédente reprise).
+                        Forms\Components\TextInput::make('email')->label('E-mail du destinataire')->email()->required()
+                            ->placeholder('nom@entreprise.com')->autocomplete('off'),
+                        Forms\Components\Select::make('langue')->label('Langue de l’e-mail et du rapport')
+                            ->options(\App\Support\RapportTextes::langues())->required()->native(false)
+                            ->default(AdCampaign::langueAnnonceur((string) $record->advertiser)),
                         Forms\Components\Textarea::make('message')->label('Message personnel (facultatif)')->rows(3)->maxLength(800)
-                            ->placeholder('Par exemple : Merci pour votre confiance, voici le suivi de votre campagne.'),
+                            ->placeholder('Par exemple : Merci pour votre confiance, voici le suivi de votre campagne.')
+                            ->helperText('Envoyé tel quel : écrivez-le dans la langue choisie.'),
                     ])
                     ->modalSubmitActionLabel('Envoyer l’e-mail')
                     ->action(function (AdCampaign $record, array $data): void {
                         $email = mb_strtolower(trim((string) $data['email']));
+                        $langue = \App\Support\RapportTextes::valide((string) ($data['langue'] ?? 'fr'));
                         try {
-                            \Illuminate\Support\Facades\Mail::to($email)->send(new \App\Mail\RapportAnnonceur((string) $record->advertiser, (string) ($data['message'] ?? '')));
+                            \Illuminate\Support\Facades\Mail::to($email)->send(new \App\Mail\RapportAnnonceur((string) $record->advertiser, (string) ($data['message'] ?? ''), $langue));
                         } catch (\Throwable $e) {
                             \Illuminate\Support\Facades\Log::error('Régie : envoi du rapport annonceur impossible', ['annonceur' => $record->advertiser, 'erreur' => $e->getMessage()]);
                             \Filament\Notifications\Notification::make()->title('L’e-mail n’a pas pu partir')
@@ -162,10 +173,8 @@ class AdCampaignResource extends Resource
 
                             return;
                         }
-                        // L'adresse est retenue pour toutes les campagnes de cet annonceur qui n'en ont pas encore.
-                        AdCampaign::query()->where('advertiser', $record->advertiser)
-                            ->where(fn ($q) => $q->whereNull('advertiser_email')->orWhere('advertiser_email', ''))
-                            ->update(['advertiser_email' => $email]);
+                        // La langue choisie devient celle de l'annonceur (e-mail et rapport).
+                        AdCampaign::query()->where('advertiser', $record->advertiser)->update(['advertiser_locale' => $langue]);
                         \Illuminate\Support\Facades\Log::info('Régie : rapport annonceur envoyé', ['annonceur' => $record->advertiser, 'email' => $email]);
                         \Filament\Notifications\Notification::make()->title('Rapport envoyé')->body('Le lien a été envoyé à '.$email.'.')->success()->send();
                     }),

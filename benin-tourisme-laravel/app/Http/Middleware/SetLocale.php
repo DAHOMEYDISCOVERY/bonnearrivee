@@ -49,6 +49,8 @@ class SetLocale
         'en', 'es', 'pt', 'zh', 'langue', 'admin', 'livewire', 'filament', 'storage', 'build',
         'assets', 'css', 'js', 'img', 'images', 'fonts', 'media', 'vendor',
         'api', 'sanctum', 'up', 'mes-restos', 'restaurants',
+        // Régie : mesure d'audience (POST, jamais redirigée) et rapport annonceur (langue choisie par ?lang=).
+        'pub',
         'sitemap.xml', 'robots.txt', 'favicon.ico',
     ];
 
