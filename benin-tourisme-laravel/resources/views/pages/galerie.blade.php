@@ -52,25 +52,23 @@
 @section('content')
 <div class="content-wrapper no-terms">
 
-    {{-- En-tête commun des pages du site (même gabarit que Checklist, Convertisseur…) :
-         c'est lui qui rend l'en-tête du site transparent au-dessus de la photo. --}}
-    <section class="ba-page-hero" aria-label="Galerie photo">
-        <img src="{{ $src($couverture, 1920) }}" srcset="{{ $src($couverture, 960) }} 960w, {{ $src($couverture, 1920) }} 1920w" sizes="100vw" alt="" loading="eager" fetchpriority="high" draggable="false">
-        <div class="ba-page-hero__overlay">
-            <nav class="ba-page-hero__breadcrumb" aria-label="Fil d'ariane">
-                <ol>
-                    <li><a href="/">Accueil</a></li>
-                    <li aria-hidden="true">/</li>
-                    <li aria-current="page">Galerie photo</li>
-                </ol>
-            </nav>
-            <div class="ba-page-hero__center">
-                <p class="ba-page-hero__eyebrow">Regards, la galerie photo</p>
-                <h1 class="ba-page-hero__title">{{ $album['titre'] }}</h1>
-                <p class="ba-page-hero__lead">{{ $total }} photographies de Ouidah, entre la lagune et l’océan : le sel, la mémoire, la mangrove, le rivage et la ville.</p>
+    {{-- En-tête commun des pages du site (même gabarit que Où dormir, Conseils, Le vodun…) :
+         titre centré sur la photo ; c'est aussi lui qui rend l'en-tête du site transparent. --}}
+    <div class="woody-component woody-component-hero has-title has-pretitle tpl_02 isRel bgimg-op100 bg-black has-bgimg">
+        <div class="hero-bg backgroundMedia img">
+            <figure class="isRel imageObject">
+                <img width="1920" height="1280" class="imageObject-img img-responsive" src="{{ $src($couverture, 1920) }}" srcset="{{ $src($couverture, 960) }} 960w, {{ $src($couverture, 1920) }} 1920w" sizes="100vw" alt="Pirogues de pêche tirées sur la plage de Ouidah" fetchpriority="high" decoding="async" draggable="false">
+            </figure>
+        </div>
+        <div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md">
+            <div class="hero-titles flex-container flex-dir-column align-center align-middle text-center">
+                <div class="hero-texts has-pretitle has-title">
+                    <span class="hero-pretitle block-span">Regards, la galerie photo</span>
+                    <h1 class="hero-title">{{ $album['titre'] }}</h1>
+                </div>
             </div>
         </div>
-    </section>
+    </div>
 
 <div class="rg" data-ba-just="non">
 
@@ -85,7 +83,7 @@
     </nav>
 
     <div class="rg-intro">
-        <p>Une journée à Ouidah, entre la lagune et l’Atlantique. Le sel qu’on fait bouillir au bord de l’eau, la mémoire de la traite face à l’océan, les passerelles de la mangrove, les pirogues sous les cocotiers et les rues ocre du centre ancien. Touchez une photo pour l’ouvrir en grand.</p>
+        <p>{{ $total }} photographies, une journée à Ouidah, entre la lagune et l’Atlantique. Le sel qu’on fait bouillir au bord de l’eau, la mémoire de la traite face à l’océan, les passerelles de la mangrove, les pirogues sous les cocotiers et les rues ocre du centre ancien. Touchez une photo pour l’ouvrir en grand.</p>
     </div>
 
     {{-- Les chapitres --}}
@@ -101,7 +99,7 @@
                     @continue($p['chapitre'] !== $cle)
                     @php $i++; @endphp
                     <a class="rg-photo" href="#photo-{{ $i }}" data-rg-i="{{ $i - 1 }}" style="--r:{{ round($p['w'] / $p['h'], 4) }};background-color:{{ $p['couleur'] }}" aria-label="Ouvrir la photo {{ $i }} : {{ $p['legende'] }}">
-                        <img src="{{ $src($p, 480) }}" srcset="{{ $src($p, 480) }} 480w, {{ $src($p, 960) }} 960w" sizes="(min-width: 1200px) 34vw, (min-width: 768px) 48vw, 100vw" width="{{ $p['w'] }}" height="{{ $p['h'] }}" alt="{{ $p['legende'] }}" loading="lazy" decoding="async" draggable="false">
+                        <img src="{{ $src($p, 480) }}" srcset="{{ $src($p, 480) }} 480w, {{ $src($p, 960) }} 960w" sizes="(min-width: 768px) 480px, 50vw" width="{{ $p['w'] }}" height="{{ $p['h'] }}" alt="{{ $p['legende'] }}" loading="lazy" decoding="async" draggable="false">
                         <span class="rg-photo__leg" aria-hidden="true">{{ $p['legende'] }}</span>
                     </a>
                 @endforeach
@@ -158,7 +156,7 @@
 <style>
 /* ---------- Regards : 3 couleurs — encre (vert très sombre), papier, or ---------- */
 .rg{--encre:#12201a;--papier:#f4efe6;--or:#d9a520;background:var(--papier);color:var(--encre)}
-.rg img,.ba-page-hero>img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+.rg img,.woody-component-hero img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 
 
 /* Chapitres : barre collée en haut */
@@ -212,9 +210,11 @@
 .rg-vis__bouton svg{width:19px;height:19px}
 .rg-vis__fermer{width:42px;padding:0;justify-content:center}
 .rg-vis__bouton:focus-visible,.rg-vis__fleche:focus-visible{outline:2px solid #d9a520;outline-offset:2px}
-.rg-vis__scene{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;min-height:0;margin:0;padding:0 clamp(.5rem,6vw,6rem) clamp(1rem,3vh,2rem)}
-.rg-vis__img{max-width:100%;max-height:calc(100% - 3.5rem);object-fit:contain;border-radius:3px;transition:opacity .25s;-webkit-user-drag:none;-webkit-touch-callout:none}
-.rg-vis__img.is-sombre{opacity:.55}
+.rg-vis__scene{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:.9rem;min-height:0;margin:0;padding:0 clamp(.5rem,6vw,6rem) clamp(1rem,3vh,2rem)}
+/* L'image occupe tout l'espace disponible : la vignette (déjà chargée) s'affiche en grand, floutée,
+   puis le grand format la remplace, net, dès qu'il est arrivé. */
+.rg-vis__img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;transition:filter .35s;-webkit-user-drag:none;-webkit-touch-callout:none}
+.rg-vis__img.is-sombre{filter:blur(10px)}
 .rg-vis__leg{max-width:70ch;margin:0;text-align:center;font-size:.95rem;line-height:1.5;opacity:.9}
 .rg-vis__fleche{position:absolute;top:50%;display:grid;place-items:center;width:52px;height:52px;margin-top:-26px;border:0;border-radius:50%;background:rgba(244,239,230,.1);color:#f4efe6;cursor:pointer;transition:background-color .2s}
 .rg-vis__fleche:hover{background:rgba(244,239,230,.22)}
@@ -234,6 +234,7 @@ html.rg-vis-ouverte .kw-fab,html.rg-vis-ouverte .ba-eco,html.rg-vis-ouverte .kw-
     .rg-vis__fleche{display:none}
     .rg-vis__scene{padding:0 0 1rem}
     .rg-vis__leg{padding:0 1rem;font-size:.9rem}
+    .rg-vis__img.is-sombre{filter:blur(6px)}
 }
 @media (prefers-reduced-motion:reduce){
     .rg-photo img,.rg-photo__leg,.rg-vis__img{transition:none}
@@ -249,6 +250,10 @@ html.rg-vis-ouverte .kw-fab,html.rg-vis-ouverte .ba-eco,html.rg-vis-ouverte .kw-
     var donnees = JSON.parse(document.getElementById('rg-donnees').textContent);
     var photos = donnees.photos;
 
+    // Connexion lente ou « économie de données » : pas de préchargement en avance (il occuperait la ligne).
+    var cnx = navigator.connection || {};
+    var bonneConnexion = !cnx.saveData && !/(^|-)2g$|^3g$/.test(cnx.effectiveType || '');
+
     /* ---------- Les images apparaissent en fondu une fois chargées ---------- */
     document.querySelectorAll('.rg-photo img').forEach(function (img) {
         if (img.complete) img.classList.add('is-chargee');
@@ -257,10 +262,10 @@ html.rg-vis-ouverte .kw-fab,html.rg-vis-ouverte .ba-eco,html.rg-vis-ouverte .kw-
 
     /* ---------- Protection simple : ni menu contextuel ni glisser-déposer sur les photos ---------- */
     document.addEventListener('contextmenu', function (e) {
-        if (e.target.closest && e.target.closest('.rg-photo, .rg-vis__img, .ba-page-hero')) e.preventDefault();
+        if (e.target.closest && e.target.closest('.rg-photo, .rg-vis__img, .woody-component-hero')) e.preventDefault();
     });
     document.addEventListener('dragstart', function (e) {
-        if (e.target.closest && e.target.closest('.rg, .ba-page-hero')) e.preventDefault();
+        if (e.target.closest && e.target.closest('.rg, .woody-component-hero')) e.preventDefault();
     });
 
     /* ---------- Rangées justifiées : chaque rangée remplit la largeur, à hauteur égale ---------- */
@@ -340,6 +345,7 @@ html.rg-vis-ouverte .kw-fab,html.rg-vis-ouverte .ba-eco,html.rg-vis-ouverte .kw-
     var courant = 0, retourFocus = null;
 
     function prechargement(i) {
+        if (!bonneConnexion) return;
         [i - 1, i + 1].forEach(function (k) {
             var p = photos[(k + photos.length) % photos.length];
             var im = new Image(); im.src = window.innerWidth < 1100 ? p.m : p.g;
@@ -354,7 +360,9 @@ html.rg-vis-ouverte .kw-fab,html.rg-vis-ouverte .ba-eco,html.rg-vis-ouverte .kw-
         img.src = p.t;
         img.classList.add('is-sombre');
         var nouvelle = new Image();
-        nouvelle.onload = function () { if (photos[courant] === p) { img.src = voulue; img.classList.remove('is-sombre'); } };
+        try { nouvelle.fetchPriority = 'high'; } catch (e) { /* navigateur ancien */ }
+        // Les photos voisines ne se chargent qu'une fois la photo affichée prête : elle passe en premier.
+        nouvelle.onload = function () { if (photos[courant] === p) { img.src = voulue; img.classList.remove('is-sombre'); prechargement(courant); } };
         nouvelle.src = voulue;
         leg.textContent = p.l;
         num.textContent = courant + 1;
@@ -363,7 +371,6 @@ html.rg-vis-ouverte .kw-fab,html.rg-vis-ouverte .ba-eco,html.rg-vis-ouverte .kw-
         dl.setAttribute('download', 'bonne-arrivee-' + p.n + '.webp');
         partTxt.textContent = 'Partager';
         history.replaceState(null, '', '#photo-' + (courant + 1));
-        prechargement(courant);
     }
     function ouvrir(i) {
         retourFocus = document.activeElement;
@@ -379,8 +386,18 @@ html.rg-vis-ouverte .kw-fab,html.rg-vis-ouverte .ba-eco,html.rg-vis-ouverte .kw-
         if (retourFocus && retourFocus.focus) retourFocus.focus();
     }
 
+    var dejaPrecharge = {};
     document.querySelectorAll('[data-rg-i]').forEach(function (a) {
-        a.addEventListener('click', function (e) { e.preventDefault(); ouvrir(parseInt(a.getAttribute('data-rg-i'), 10)); });
+        var k = parseInt(a.getAttribute('data-rg-i'), 10);
+        a.addEventListener('click', function (e) { e.preventDefault(); ouvrir(k); });
+        // Survol ou appui : le grand format se charge déjà, il sera prêt à l'ouverture.
+        var precharger = function () {
+            if (dejaPrecharge[k] || !bonneConnexion) return;
+            dejaPrecharge[k] = true;
+            var im = new Image(); im.src = window.innerWidth < 1100 ? photos[k].m : photos[k].g;
+        };
+        a.addEventListener('pointerenter', precharger, { passive: true });
+        a.addEventListener('touchstart', precharger, { passive: true });
     });
     vis.querySelector('[data-rg-prec]').addEventListener('click', function () { afficher(courant - 1); });
     vis.querySelector('[data-rg-suiv]').addEventListener('click', function () { afficher(courant + 1); });

@@ -2,13 +2,15 @@
  *
  * - Pages : réseau d'abord ; la dernière version consultée est gardée pour être relue
  *   hors connexion. Sans réseau ni copie : page « Vous êtes hors ligne » (/hors-ligne).
- * - Fichiers du site (/assets, polices, images) : servis depuis le cache, mis à jour en
- *   arrière-plan.
+ * - Feuilles de style et scripts : servis depuis le cache, mis à jour en arrière-plan.
+ * - Images et polices : servies depuis le cache si elles y sont, sinon téléchargées puis gardées.
+ * - Photos de la galerie (/assets/img/galerie/) : jamais interceptées ni gardées (trop lourdes,
+ *   et une file d'attente du cache retardait l'ouverture des grands formats).
  * - Jamais mis en cache : administration, formulaires, chat Kwaabo, paiements, autres sites.
  *
  * Changer VERSION remplace tous les caches à la prochaine visite.
  */
-const VERSION = 'ba-2026-12-28';
+const VERSION = 'ba-2026-12-30';
 const PAGES = VERSION + '-pages';
 const STATIQUE = VERSION + '-statique';
 const HORS_LIGNE = '/hors-ligne';
@@ -49,7 +51,12 @@ self.addEventListener('activate', (event) => {
     })());
 });
 
+// Le nettoyage parcourt tout le cache : une fois toutes les 30 secondes au plus, pas à chaque fichier.
+const dernierNettoyage = {};
 async function limiter(nom, max) {
+    const maintenant = Date.now();
+    if (dernierNettoyage[nom] && maintenant - dernierNettoyage[nom] < 30000) return;
+    dernierNettoyage[nom] = maintenant;
     const cache = await caches.open(nom);
     const cles = await cache.keys();
     for (let i = 0; i < cles.length - max; i++) {
@@ -70,6 +77,18 @@ async function page(request) {
             || (await cache.match(HORS_LIGNE))
             || new Response('Hors ligne', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     }
+}
+
+// Images et polices : elles changent rarement. Copie en cache servie telle quelle ; sinon réseau, puis mise en cache.
+async function image(request) {
+    const cache = await caches.open(STATIQUE);
+    const enCache = await cache.match(request);
+    if (enCache) return enCache;
+    const reponse = await fetch(request);
+    if (reponse.ok && reponse.type === 'basic') {
+        cache.put(request, reponse.clone()).then(() => limiter(STATIQUE, STATIQUE_MAX)).catch(() => {});
+    }
+    return reponse;
 }
 
 async function statique(request) {
@@ -94,7 +113,12 @@ self.addEventListener('fetch', (event) => {
         event.respondWith(page(request));
         return;
     }
-    if (/^\/(assets|css|js|storage)\//.test(url.pathname) || /\.(css|js|woff2?|webp|png|jpe?g|svg|ico)$/i.test(url.pathname)) {
+    if (url.pathname.startsWith('/assets/img/galerie/')) return;   // le navigateur s'en charge seul
+    if (/\.(woff2?|webp|png|jpe?g|gif|svg|ico|avif)$/i.test(url.pathname)) {
+        event.respondWith(image(request));
+        return;
+    }
+    if (/^\/(assets|css|js|storage)\//.test(url.pathname) || /\.(css|js)$/i.test(url.pathname)) {
         event.respondWith(statique(request));
     }
 });
