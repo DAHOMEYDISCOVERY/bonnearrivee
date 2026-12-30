@@ -27,6 +27,9 @@ class AdCampaignResource extends Resource
     protected static ?string $navigationGroup = 'Espace publicitaire';
     protected static ?int $navigationSort = 20;
 
+    /** Accès par Espace publicitaire › Annonceurs (une ligne par entreprise, puis ses campagnes). */
+    protected static bool $shouldRegisterNavigation = false;
+
     public static function form(Form $form): Form
     {
         return $form->schema([
@@ -126,6 +129,10 @@ class AdCampaignResource extends Resource
             ])
             ->defaultSort('sort_order')
             ->filters([
+                Tables\Filters\SelectFilter::make('advertiser')->label('Annonceur')
+                    ->options(fn (): array => AdCampaign::query()->whereNotNull('advertiser')->where('advertiser', '!=', '')
+                        ->distinct()->orderBy('advertiser')->pluck('advertiser', 'advertiser')->all())
+                    ->searchable(),
                 Tables\Filters\SelectFilter::make('placement')->label('Emplacement')
                     ->options(AdCampaign::EMPLACEMENTS)->searchable(),
                 Tables\Filters\TernaryFilter::make('is_active')->label('Active'),

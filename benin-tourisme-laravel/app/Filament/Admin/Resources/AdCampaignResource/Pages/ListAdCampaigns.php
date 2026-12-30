@@ -15,7 +15,19 @@ class ListAdCampaigns extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [Actions\CreateAction::make()];
+        return [
+            Actions\Action::make('annonceurs')->label('Tous les annonceurs')->icon('heroicon-o-arrow-left')->color('gray')
+                ->url(\App\Filament\Admin\Pages\Annonceurs::getUrl()),
+            Actions\CreateAction::make(),
+        ];
+    }
+
+    /** Titre : nom de l'entreprise quand la liste est filtrée sur un annonceur. */
+    public function getTitle(): string
+    {
+        $annonceur = $this->tableFilters['advertiser']['value'] ?? null;
+
+        return filled($annonceur) ? 'Campagnes de '.$annonceur : 'Campagnes partenaires';
     }
 
     /** Un onglet par page : les bannières de chaque page se gèrent à part. */
