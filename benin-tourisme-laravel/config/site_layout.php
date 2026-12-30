@@ -285,6 +285,11 @@ Cotonou — Bénin',
         // Boutons toujours présents dans le pied de page (ajoutés après ceux de l'admin).
         'pinned' => [
             [
+                'label' => 'Galerie photo',
+                'url' => '/galerie',
+                'title' => 'Regards : la galerie photo de Bonne Arrivée',
+            ],
+            [
                 'label' => 'Ambassades au Bénin',
                 'url' => '/ambassades-au-benin',
                 'title' => 'Les ambassades et représentations diplomatiques au Bénin',
