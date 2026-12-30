@@ -35,6 +35,9 @@ class AdCampaignResource extends Resource
                     ->label('Titre de la campagne')->required()->maxLength(120),
                 Forms\Components\TextInput::make('advertiser')
                     ->label('Annonceur / partenaire')->maxLength(120),
+                Forms\Components\TextInput::make('advertiser_email')
+                    ->label('E-mail de l’annonceur')->email()->maxLength(190)
+                    ->helperText('Sert à lui envoyer le lien de son rapport de diffusion (bouton « Envoyer le rapport »).'),
                 Forms\Components\Textarea::make('description')
                     ->label('Texte descriptif')->rows(3)->maxLength(400)
                     ->helperText('Court : une ou deux phrases suffisent.')->columnSpanFull(),
@@ -128,7 +131,7 @@ class AdCampaignResource extends Resource
                     ->label('Rapport annonceur')->icon('heroicon-o-chart-bar')->color('gray')
                     ->visible(fn (AdCampaign $r): bool => filled($r->advertiser))
                     ->modalHeading(fn (AdCampaign $r): string => 'Rapport de diffusion : '.$r->advertiser)
-                    ->modalDescription('Lien privé à transmettre à l’annonceur : affichages, clics et taux de clic de toutes ses campagnes, jour par jour et par emplacement. La page n’est pas référencée par les moteurs de recherche.')
+                    ->modalDescription('Lien privé à transmettre à l’annonceur : affichages, clics et taux de clic de toutes ses campagnes, jour par jour et par emplacement.')
                     ->form(fn (AdCampaign $r): array => [
                         Forms\Components\TextInput::make('lien')->label('Lien du rapport')
                             ->default(AdCampaign::lienRapport((string) $r->advertiser))->readOnly()
@@ -136,6 +139,36 @@ class AdCampaignResource extends Resource
                                 ->url(AdCampaign::lienRapport((string) $r->advertiser), shouldOpenInNewTab: true)),
                     ])
                     ->modalSubmitAction(false)->modalCancelActionLabel('Fermer'),
+                Tables\Actions\Action::make('envoyerRapport')
+                    ->label('Envoyer le rapport')->icon('heroicon-o-paper-airplane')->color('primary')
+                    ->visible(fn (AdCampaign $record): bool => filled($record->advertiser))
+                    ->modalHeading(fn (AdCampaign $record): string => 'Envoyer le rapport à '.$record->advertiser)
+                    ->modalDescription('L’annonceur reçoit un e-mail avec le lien unique de son rapport : un seul lien pour toutes ses campagnes, mis à jour en direct.')
+                    ->form(fn (AdCampaign $record): array => [
+                        Forms\Components\TextInput::make('email')->label('E-mail de l’annonceur')->email()->required()
+                            ->default($record->advertiser_email ?: AdCampaign::query()->where('advertiser', $record->advertiser)->whereNotNull('advertiser_email')->value('advertiser_email')),
+                        Forms\Components\Textarea::make('message')->label('Message personnel (facultatif)')->rows(3)->maxLength(800)
+                            ->placeholder('Par exemple : Merci pour votre confiance, voici le suivi de votre campagne.'),
+                    ])
+                    ->modalSubmitActionLabel('Envoyer l’e-mail')
+                    ->action(function (AdCampaign $record, array $data): void {
+                        $email = mb_strtolower(trim((string) $data['email']));
+                        try {
+                            \Illuminate\Support\Facades\Mail::to($email)->send(new \App\Mail\RapportAnnonceur((string) $record->advertiser, (string) ($data['message'] ?? '')));
+                        } catch (\Throwable $e) {
+                            \Illuminate\Support\Facades\Log::error('Régie : envoi du rapport annonceur impossible', ['annonceur' => $record->advertiser, 'erreur' => $e->getMessage()]);
+                            \Filament\Notifications\Notification::make()->title('L’e-mail n’a pas pu partir')
+                                ->body('Vérifiez la configuration d’envoi des e-mails du site. Le lien reste disponible avec le bouton « Rapport annonceur ».')->danger()->send();
+
+                            return;
+                        }
+                        // L'adresse est retenue pour toutes les campagnes de cet annonceur qui n'en ont pas encore.
+                        AdCampaign::query()->where('advertiser', $record->advertiser)
+                            ->where(fn ($q) => $q->whereNull('advertiser_email')->orWhere('advertiser_email', ''))
+                            ->update(['advertiser_email' => $email]);
+                        \Illuminate\Support\Facades\Log::info('Régie : rapport annonceur envoyé', ['annonceur' => $record->advertiser, 'email' => $email]);
+                        \Filament\Notifications\Notification::make()->title('Rapport envoyé')->body('Le lien a été envoyé à '.$email.'.')->success()->send();
+                    }),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])

@@ -36,6 +36,10 @@ header{background:var(--vert);color:#fff;padding:26px 0 84px}
 .marque img{width:42px;height:42px;filter:brightness(0) invert(1)}
 h1{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;margin:22px 0 4px;letter-spacing:-.01em}
 .sous{margin:0;color:rgba(255,255,255,.78)}
+.direct{display:inline-flex;align-items:center;gap:7px;margin-left:6px;font-weight:600;color:#fff;white-space:nowrap}
+.direct i{width:8px;height:8px;border-radius:50%;background:var(--or);animation:pouls 2s infinite}
+@keyframes pouls{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.direct i{animation:none}}
 .periodes{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .periodes a{color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1)}
 .periodes a[aria-current]{background:var(--or);color:var(--vert)}
@@ -73,7 +77,7 @@ h2{font-size:1.05rem;margin:0 0 14px;font-weight:700}
     <div class="in">
         <div class="marque"><img src="/assets/img/logo-bonne-arrivee-180.webp" alt="" width="42" height="42"> Bonne Arrivée · Régie publicitaire</div>
         <h1>{{ $annonceur }}</h1>
-        <p class="sous">Rapport de diffusion, du {{ $date($debut) }} au {{ $date($fin) }}. Les chiffres se mettent à jour en continu.</p>
+        <p class="sous">Rapport de diffusion, du {{ $date($debut) }} au {{ $date($fin) }}. <span class="direct" aria-live="polite"><i aria-hidden="true"></i>En direct · mis à jour à <time data-maj>{{ now()->format('H:i') }}</time></span></p>
         <nav class="periodes" aria-label="Période">
             @foreach ($periodes as $k => $libelle)
                 <a href="?periode={{ $k }}" @if ((string) $k === $periode) aria-current="true" @endif>{{ $libelle }}</a>
@@ -149,5 +153,33 @@ h2{font-size:1.05rem;margin:0 0 14px;font-weight:700}
         <button type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
     </div>
 </main>
+<script>
+/* Rapport en direct : les chiffres se rafraîchissent toutes les 60 secondes tant que la page est ouverte
+   (pause quand l'onglet est en arrière-plan, reprise immédiate au retour). */
+(function () {
+    var DELAI = 60000, minuterie;
+    function maj() {
+        if (document.hidden) return;
+        fetch(location.href, { cache: 'no-store', credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.text() : null; })
+            .then(function (html) {
+                if (!html) return;
+                var doc = new DOMParser().parseFromString(html, 'text/html');
+                var neuf = doc.querySelector('main'), ancien = document.querySelector('main');
+                if (neuf && ancien) ancien.innerHTML = neuf.innerHTML;
+                heure();
+            })
+            .catch(function () {});
+    }
+    function heure() {
+        var t = document.querySelector('[data-maj]'), d = new Date();
+        if (t) t.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    heure();
+    function planifier() { clearInterval(minuterie); minuterie = setInterval(maj, DELAI); }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { maj(); planifier(); } });
+    planifier();
+})();
+</script>
 </body>
 </html>

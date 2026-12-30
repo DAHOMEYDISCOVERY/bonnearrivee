@@ -15,12 +15,13 @@ use Illuminate\Support\Facades\Schema;
  *
  *   php artisan pub:yela              diffuser (ou mettre à jour)
  *   php artisan pub:yela --retirer    suspendre la diffusion (les fiches restent dans l'admin)
+ *   php artisan pub:yela --email=contact@yela.com   envoie aussi à Yela l'e-mail avec le lien de son rapport
  *
  * Ensuite, tout se règle dans l'admin : Espace publicitaire › Campagnes partenaires.
  */
 final class PubYela extends Command
 {
-    protected $signature = 'pub:yela {--retirer : suspend la campagne sans la supprimer} {--url= : lien de destination (lien affilié)}';
+    protected $signature = 'pub:yela {--retirer : suspend la campagne sans la supprimer} {--url= : lien de destination (lien affilié)} {--email= : envoie le lien du rapport à cette adresse}';
 
     protected $description = 'Diffuse la bannière Yela Travel eSIM sur toutes les pages Organisez';
 
@@ -76,7 +77,20 @@ final class PubYela extends Command
             $this->line('  ✓ '.AdCampaign::libelleEmplacement($emplacement));
         }
         AdCampaign::query()->where('title', self::TITRE)->whereIn('placement', self::ANCIENS)->update(['is_active' => false]);
-        $this->line('Rapport privé de l’annonceur (à transmettre à Yela) : '.AdCampaign::lienRapport(self::ANNONCEUR));
+        $this->line('Rapport privé de l’annonceur : '.AdCampaign::lienRapport(self::ANNONCEUR));
+        if ($email = mb_strtolower(trim((string) $this->option('email')))) {
+            if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $this->error('Adresse e-mail invalide : rien n’a été envoyé.');
+            } else {
+                AdCampaign::query()->where('advertiser', self::ANNONCEUR)->update(['advertiser_email' => $email]);
+                try {
+                    \Illuminate\Support\Facades\Mail::to($email)->send(new \App\Mail\RapportAnnonceur(self::ANNONCEUR));
+                    $this->info('E-mail avec le lien du rapport envoyé à '.$email.'.');
+                } catch (\Throwable $e) {
+                    $this->error('L’e-mail n’a pas pu partir : '.$e->getMessage());
+                }
+            }
+        }
         $this->info('Campagne Yela diffusée sur '.count(self::EMPLACEMENTS).' pages Organisez (lien : '.$url.').');
 
         return self::SUCCESS;
