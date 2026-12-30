@@ -25,7 +25,7 @@ final class AdminTwoFactorRequired
         }
 
         $user = Filament::auth()->user();
-        if (! $user instanceof User || $user->hasTwoFactor()) {
+        if (! $user instanceof User || $user->hasTwoFactor() || $user->isTwoFactorExempt()) {
             return $next($request);
         }
 

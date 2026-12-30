@@ -54,6 +54,15 @@ class User extends Authenticatable implements FilamentUser
         return $this->role === self::ROLE_VIEWER;
     }
 
+    /**
+     * Compte dispensé de double authentification (le développeur) : accordé uniquement
+     * en ligne de commande sur le serveur, voir AdminTwoFactorDispense.
+     */
+    public function isTwoFactorExempt(): bool
+    {
+        return (bool) ($this->two_factor_exempt ?? false);
+    }
+
     /** Double authentification activée et confirmée par un premier code. */
     public function hasTwoFactor(): bool
     {
@@ -95,6 +104,7 @@ class User extends Authenticatable implements FilamentUser
             'two_factor_secret' => 'encrypted',
             'two_factor_recovery_codes' => 'encrypted:array',
             'two_factor_confirmed_at' => 'datetime',
+            'two_factor_exempt' => 'boolean',
         ];
     }
 }

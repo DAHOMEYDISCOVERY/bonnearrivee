@@ -73,7 +73,10 @@ class Login extends BaseLogin
             $this->throwFailureValidationException();
         }
 
-        if ($user instanceof User && $user->hasTwoFactor()) {
+        if ($user instanceof User && $user->isTwoFactorExempt()) {
+            // Compte dispensé (développeur) : connexion avec le seul mot de passe, tracée dans le journal.
+            Log::notice('Back-office : connexion sans double authentification (compte dispensé)', ['utilisateur' => $user->getKey(), 'ip' => request()->ip()]);
+        } elseif ($user instanceof User && $user->hasTwoFactor()) {
             session()->put(self::EN_ATTENTE, [
                 'id' => $user->getAuthIdentifier(),
                 'remember' => (bool) ($data['remember'] ?? false),
