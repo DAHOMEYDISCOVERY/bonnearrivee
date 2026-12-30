@@ -54,7 +54,7 @@
         </div>
     </header>
 
-    <div class="rg" data-regie data-choix="{{ $choix }}" data-whatsapp="2290154292929">
+    <div class="rg" data-regie data-choix="{{ $choix }}" data-whatsapp="2290167110110">
         <nav class="rg-sommaire" aria-label="Sections de la page">
             <a href="#rg-site">Le site</a><a href="#rg-emplacements">Emplacements</a><a href="#rg-campagne">Tarifs</a><a href="#rg-conditions">Conditions</a><a href="#rg-contact">Contact</a>
         </nav>
@@ -237,7 +237,7 @@
                     <dl>
                         <dt>Mail</dt><dd><a href="mailto:contact@bonnearrivee.bj?subject=R%C3%A9gie%20publicitaire">contact@bonnearrivee.bj</a></dd>
                         <dt>Téléphone</dt><dd><a href="tel:+2290167110110">+229 01 67 11 01 10</a></dd>
-                        <dt>WhatsApp</dt><dd><a href="https://wa.me/2290154292929" target="_blank" rel="noopener noreferrer">+229 01 54 29 29 29</a></dd>
+                        <dt>WhatsApp</dt><dd><a href="https://wa.me/2290167110110" target="_blank" rel="noopener noreferrer">+229 01 67 11 01 10</a></dd>
                         <dt>Adresse</dt><dd>Rond-point Akpakpa, Ciné Concorde, Cotonou</dd>
                     </dl>
                 </div>

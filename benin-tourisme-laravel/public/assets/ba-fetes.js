@@ -56,15 +56,31 @@
             return e;
         }
 
+        // En-tête transparent posé sur une grande photo (accueil, pages avec bloc d'ouverture) :
+        // la frise pend librement sur la photo. Sur les pages à en-tête blanc, elle se fait
+        // discrète : une guirlande fine, posée juste sous l'en-tête, qui ne masque pas le contenu.
+        var HEROS = '.woody-component-hero,.emerv-hero,.event-hero,.ba-page-hero,.benin-page-hero,.wd-hero,.wd2-hero,.wv-hero,.landswpr';
+        function surPhoto() {
+            if (document.body.classList.contains('home')) return true;
+            var c = document.querySelector('main .content-wrapper'), p = c && c.firstElementChild;
+            while (p && /^(STYLE|SCRIPT|LINK|META|NOSCRIPT)$/.test(p.tagName)) p = p.nextElementSibling;
+            return !!(p && (p.matches(HEROS) || p.querySelector(':scope > .landswpr')));
+        }
+
         function construire() {
             largeur = entete.clientWidth;
             mobile = window.innerWidth < 768;
-            boite.style.top = (entete.offsetHeight - (mobile ? 6 : 10)) + 'px';
+            var petit = window.innerWidth < 400, discret = !surPhoto();
+            var H = discret ? (mobile ? 18 : 24) : (mobile ? 36 : 46);
+            boite.style.height = H + 'px';
+            boite.style.top = (discret ? entete.offsetHeight - 1 : entete.offsetHeight - (mobile ? 6 : 10)) + 'px';
             while (svg.firstChild) svg.removeChild(svg.firstChild);
             ampoules = [];
-            svg.setAttribute('viewBox', '0 0 ' + largeur + ' 46');
+            svg.setAttribute('viewBox', '0 0 ' + largeur + ' ' + H);
 
-            var pas = mobile ? 72 : 118, creux = mobile ? 11 : 15, parFeston = mobile ? 3 : 4, y0 = 4;
+            var pas = discret ? (mobile ? 56 : 80) : (petit ? 62 : mobile ? 72 : 118),
+                creux = discret ? (mobile ? 3.5 : 5) : (petit ? 9 : mobile ? 11 : 15),
+                parFeston = discret ? 3 : (mobile ? 3 : 4), y0 = discret ? 2 : 4;
             var n = Math.max(2, Math.round(largeur / pas)), w = largeur / n;
             var d = 'M0 ' + y0;
             for (var i = 0; i < n; i++) {
@@ -75,7 +91,7 @@
             el('path', { d: d, fill: 'none', stroke: '#10251b', 'stroke-opacity': '.55', 'stroke-width': '2.2' });
             el('path', { d: d, fill: 'none', stroke: '#fcd116', 'stroke-opacity': '.55', 'stroke-width': '.9' });
             // Attaches dorées aux points hauts.
-            for (var j = 0; j <= n; j++) el('circle', { cx: (j * w).toFixed(1), cy: y0, r: mobile ? 1.8 : 2.4, fill: '#fcd116' });
+            for (var j = 0; j <= n; j++) el('circle', { cx: (j * w).toFixed(1), cy: y0, r: discret ? 1.4 : mobile ? 1.8 : 2.4, fill: '#fcd116' });
 
             var k = 0;
             for (var f = 0; f < n; f++) {
@@ -86,7 +102,7 @@
                     var pente = Math.atan2(2 * (1 - 2 * t) * creux * 2, w) * 180 / Math.PI;
                     var coul = DRAPEAU[k % 3];
                     var g = el('g', { transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + pente.toFixed(1) + ')' });
-                    var r = mobile ? 3.4 : 4.4;
+                    var r = discret ? (mobile ? 2.2 : 2.8) : (petit ? 3 : mobile ? 3.4 : 4.4);
                     var halo = el('circle', { class: 'halo', cx: 0, cy: r + 3, r: r * 2.6, fill: coul, opacity: 0 }, g);
                     el('rect', { x: -r * 0.55, y: -1, width: r * 1.1, height: 3.2, rx: .8, fill: '#c9a227' }, g);
                     var verre = el('ellipse', { cx: 0, cy: r + 2.2, rx: r * 0.78, ry: r, fill: coul, opacity: .4 }, g);
@@ -99,6 +115,8 @@
         construire();
         var attente;
         window.addEventListener('resize', function () { clearTimeout(attente); attente = setTimeout(construire, 150); }, { passive: true });
+        // La hauteur de l'en-tête bouge une fois le logo et les polices chargés : on recale la frise.
+        if (document.readyState !== 'complete') window.addEventListener('load', construire);
 
         if (REDUIT) {
             ampoules.forEach(function (a) { a.verre.setAttribute('opacity', '.95'); a.halo.setAttribute('opacity', '.18'); });

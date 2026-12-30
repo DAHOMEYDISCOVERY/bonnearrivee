@@ -24,15 +24,18 @@ final class PubYela extends Command
 
     protected $description = 'Diffuse la bannière Yela Travel eSIM sur toutes les pages Organisez';
 
-    /** Une bannière par page Organisez (« Où manger » : bannière pleine largeur de bas de page). */
+    /** Une bannière par page Organisez (« Où manger » : carrousel principal, en haut de page). */
     private const EMPLACEMENTS = [
         'ou-dormir-haut',
-        'ou-manger-bas',
+        'restaurants',
         'ou-sortir-haut',
         'se-deplacer-haut',
         'se-divertir-haut',
         'se-depenser-haut',
     ];
+
+    /** Anciens emplacements de la campagne : suspendus (jamais supprimés) pour éviter un doublon sur la même page. */
+    private const ANCIENS = ['ou-manger-bas'];
 
     private const TITRE = 'Voyagez connecté au Bénin';
 
@@ -45,7 +48,7 @@ final class PubYela extends Command
         }
 
         if ($this->option('retirer')) {
-            $n = AdCampaign::query()->where('title', self::TITRE)->whereIn('placement', self::EMPLACEMENTS)->update(['is_active' => false]);
+            $n = AdCampaign::query()->where('title', self::TITRE)->whereIn('placement', [...self::EMPLACEMENTS, ...self::ANCIENS])->update(['is_active' => false]);
             $this->info($n.' bannière(s) Yela suspendue(s).');
 
             return self::SUCCESS;
@@ -70,6 +73,7 @@ final class PubYela extends Command
             );
             $this->line('  ✓ '.AdCampaign::libelleEmplacement($emplacement));
         }
+        AdCampaign::query()->where('title', self::TITRE)->whereIn('placement', self::ANCIENS)->update(['is_active' => false]);
         $this->info('Campagne Yela diffusée sur '.count(self::EMPLACEMENTS).' pages Organisez (lien : '.$url.').');
 
         return self::SUCCESS;

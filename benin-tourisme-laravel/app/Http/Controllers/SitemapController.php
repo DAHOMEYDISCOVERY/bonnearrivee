@@ -33,7 +33,7 @@ final class SitemapController extends Controller
         // Pages internes (rédaction, débogage) que Google ne doit pas indexer.
         // Elles portent déjà `<meta robots="noindex">`, on les retire aussi ici
         // pour ne pas gaspiller le crawl budget.
-        $excluded = ['/fiche-de-relecture', '/hors-ligne'];
+        $excluded = ['/fiche-de-relecture', '/hors-ligne', '/credits-photos'];
 
         $paths = [];
         foreach ($this->pages->all() as $path => $_page) {

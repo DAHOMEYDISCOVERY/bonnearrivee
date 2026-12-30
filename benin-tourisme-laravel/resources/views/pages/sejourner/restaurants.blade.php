@@ -86,6 +86,8 @@
 
 @section('content')
 <div class="content-wrapper no-terms">
+<div class="woody-component woody-component-hero has-title has-pretitle tpl_02 isRel bgimg-op100 bg-black has-bgimg"><div class="hero-bg backgroundMedia img"><figure class="isRel imageObject"><img width="1920" height="960" class="imageObject-img img-responsive" src="/assets/img/cv-trois-plats-a-gouter-1920x960.webp" sizes="100vw" alt="Une assiette de cuisine béninoise : pâte et sauce aux légumes" fetchpriority="high" decoding="async"></figure></div><div class="fullcenterbox fcbCol grid-container padd-top-md padd-bottom-md"><div class="hero-titles flex-container flex-dir-column align-center align-middle text-center"><div class="hero-texts has-pretitle has-title"><span class="hero-pretitle block-span">Guide gourmand, édition 2026</span><h1 class="hero-title">Où manger au Bénin</h1></div></div></div></div>
+<header class="page-teaser" id="the-page-teaser"><div class="woody-component woody-component-teaser tpl_02 content-center"><div class="woody-component-breadcrumb breadcrumb-wrapper padd-all-sm"><ol vocab="https://schema.org/" typeof="BreadcrumbList" class="flex-container align-middle wrap grid-container"><li property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/"><span property="name">Accueil</span></a><meta property="position" content="1"></li><span class="wicon wicon-034-fleche-suivant"></span><li property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/sejourner"><span property="name">Organisez</span></a><meta property="position" content="2"></li><span class="wicon wicon-034-fleche-suivant"></span><li property="itemListElement" typeof="ListItem"><span property="item" typeof="WebPage"><span property="name">Où manger</span></span><meta property="position" content="3"></li></ol></div></div></header>
 @verbatim
 <style>
 /* ==========================================================================
@@ -106,12 +108,12 @@
 /* ---------- HERO ---------- */
 .rs-hero{position:relative;background:var(--rs-dark);color:#fff;overflow:hidden;isolation:isolate}
 .rs-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(900px 500px at 85% 20%,rgba(0,160,93,.35),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(252,209,22,.12),transparent 60%)}
-.rs-hero__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:40px 0 72px}
+.rs-hero__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:64px 0 72px}
 .rs-crumb{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 34px;padding:0;font-size:.82rem;color:rgba(255,255,255,.7)}
 .rs-crumb a{color:rgba(255,255,255,.85);text-decoration:none}
 .rs-crumb a:hover{color:#fff;text-decoration:underline}
 .rs-hero .rs-eyebrow{color:var(--benin-yellow,#fcd116)}
-.rs-hero__title{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.02;letter-spacing:-.01em;margin:0 0 22px;color:#fff}
+.rs-hero__title{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(2rem,4vw,3.2rem);line-height:1.02;letter-spacing:-.01em;margin:0 0 22px;color:#fff}
 .rs-hero__title em{font-style:italic;color:var(--benin-yellow,#fcd116)}
 .rs-hero__lead{font-size:1.12rem;line-height:1.65;color:rgba(255,255,255,.86);margin:0 0 30px;max-width:540px}
 .rs-hero__lead .rs-star{vertical-align:-2px}
@@ -303,8 +305,7 @@
     <div class="rs-wrap">
       <div class="rs-hero__grid">
         <div>
-<p class="rs-eyebrow">Guide gourmand · Édition 2026</p>
-          <h1 class="rs-hero__title" id="rs-title">Où manger <em>au Bénin</em></h1>
+<h2 class="rs-hero__title" id="rs-title">Toutes nos adresses, <em>en accès libre</em></h2>
           <p class="rs-hero__lead">Restaurants, maquis, cafés et bars&nbsp;: toutes nos adresses, en accès libre. Celles marquées d’une étoile <span class="rs-star">{!! $svgStar !!}</span> ont été testées sur place par l’équipe de Bonne Arrivée.</p>
           <div class="rs-ctas">
             @if ($testes->count())<a class="rs-btn rs-btn--gold" href="#testes"><span class="rs-star" style="color:inherit">{!! $svgStar !!}</span> Les adresses testées</a>@endif
@@ -324,14 +325,7 @@
       </div>
     </div>
   </section>
-  @verbatim<style>.rs-crumbbar{background:#fff;border-bottom:1px solid #e7e9e4;padding:.9rem 0}.rs-crumbbar .rs-crumb{justify-content:center;margin:0!important;color:#5d6b64!important;font-size:.82rem}.rs-crumbbar .rs-crumb a{color:#3d4a43!important}.rs-crumbbar .rs-crumb [aria-current]{color:var(--rs-green,#00a05d)!important}</style>@endverbatim
-  <div class="rs-crumbbar"><div class="rs-wrap"><nav aria-label="Fil d'Ariane">
-            <ol class="rs-crumb">
-              <li><a href="/">Accueil</a></li><li aria-hidden="true">/</li>
-              <li><a href="/sejourner">Organisez</a></li><li aria-hidden="true">/</li>
-              <li aria-current="page">Où manger</li>
-            </ol>
-          </nav></div></div>
+
 
   @verbatim<style>
 .rs-ads{background:var(--rs-paper,#f7f6f1);padding:40px 0 44px}
@@ -358,7 +352,11 @@
 .rs-ads__empty h3{margin:0 0 8px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.2rem,2.4vw,1.6rem);color:#0b3d2c}
 .rs-ads__empty p{margin:0 auto 18px;max-width:56ch;color:#4b5550}
 .rs-ads__empty a{display:inline-block;background:#0b3d2c;color:#fff!important;text-decoration:none!important;font-weight:600;padding:.7em 1.5em;border-radius:999px}
-@media (max-width:640px){.rs-ads__panel{max-width:100%;padding-left:24px;padding-right:24px}.rs-ads__nav{display:none}}
+.rs-ads__lien{display:block;background:#294898}
+.rs-ads__lien .rs-ads__img{object-fit:contain}
+.rs-ads__lien:focus-visible{outline:3px solid #fcd116;outline-offset:-3px}
+.rs-ads__sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){.rs-ads__lien .rs-ads__img{height:auto;aspect-ratio:16/5}.rs-ads__panel{max-width:100%;padding-left:24px;padding-right:24px}.rs-ads__nav{display:none}}
 @media (prefers-reduced-motion:reduce){.rs-ads__track{transition:none}}
 </style>@endverbatim
   {{-- ================= ESPACE PUBLICITAIRE (carrousel) ================= --}}
@@ -370,6 +368,10 @@
           <div class="rs-ads__track">
             @foreach ($adCampaigns as $k => $c)
               <div class="rs-ads__slide" role="group" aria-roledescription="diapositive" aria-label="{{ $k + 1 }} sur {{ $adCampaigns->count() }}">
+                @if (str_starts_with((string) $c->image_path, '/assets/img/partenaires/'))
+                  {{-- Visuel complet fourni par le partenaire (texte déjà dans l'image) : affiché en entier, sans voile ni texte par-dessus. --}}
+                  <a class="rs-ads__lien" href="{{ $c->url ?: '#' }}" target="_blank" rel="noopener sponsored"><img class="rs-ads__img" src="{{ $c->image_url }}" alt="{{ $c->image_alt ?: $c->title }}" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async"><span class="rs-ads__sr">{{ $c->button_label ?: 'En savoir plus' }}</span></a>
+                @else
                 <img class="rs-ads__img" src="{{ $c->image_url }}" alt="{{ $c->image_alt ?: $c->title }}" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async">
                 <div class="rs-ads__scrim"></div>
                 <div class="rs-ads__panel">
@@ -378,6 +380,7 @@
                   @if ($c->description)<p class="rs-ads__desc">{{ $c->description }}</p>@endif
                   @if ($c->url)<a class="rs-ads__btn" href="{{ $c->url }}" target="_blank" rel="noopener sponsored">{{ $c->button_label ?: 'En savoir plus' }}<span aria-hidden="true">&rarr;</span></a>@endif
                 </div>
+                @endif
               </div>
             @endforeach
           </div>

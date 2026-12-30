@@ -83,3 +83,5 @@ Artisan::command('site:verifier', function () {
  * est absente (le contenu non traduit retombe simplement sur le français).
  */
 \Illuminate\Support\Facades\Schedule::command('trad:sync')->dailyAt('05:45')->withoutOverlapping();
+// Photos envoyées depuis l'administration (menus, restaurants, campagnes) : allégées chaque nuit, originaux conservés.
+\Illuminate\Support\Facades\Schedule::command('images:optimiser')->dailyAt('04:10')->withoutOverlapping();

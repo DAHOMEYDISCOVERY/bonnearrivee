@@ -33,6 +33,14 @@
             'logo'  => '/assets/img/partenaires/ba-logo-petit-train-cotonou.webp',
             'logo2' => 'https://www.petit-train-cotonou.com/icons/client-180.png',
         ],
+        [
+            'href'  => 'https://www.yelabylam.com',
+            'brand' => '#fcd116',
+            'title' => 'Yela Travel eSIM',
+            'sub'   => 'Internet dès l’atterrissage au Bénin et dans plus de 200 pays, sans SIM physique.',
+            'logo'  => '/assets/img/partenaires/ba-logo-yela.webp',
+            'logo2' => '/assets/img/partenaires/ba-logo-yela.webp',
+        ],
     ];
 
     // Textes de l'interface dans la langue de la page (fr, en, es, pt). Les textes générés
@@ -42,13 +50,13 @@
         'fr' => ['nav' => 'Notre écosystème', 'bulle' => 'Besoin d’autres services ?', 'voir' => 'Voir nos sociétés', 'fermer' => 'Fermer', 'decouvrez' => 'Découvrez', 'onglet' => ' (nouvel onglet)',
                  'subs' => []],
         'en' => ['nav' => 'Our ecosystem', 'bulle' => 'Need other services?', 'voir' => 'See our companies', 'fermer' => 'Close', 'decouvrez' => 'Discover', 'onglet' => ' (new tab)',
-                 'subs' => ['The partner agency: accommodation, vehicles, tours and transfers all over Benin.', 'Podcast, video and photo studio in Cotonou. Professional equipment and a dedicated team.', 'The guided tour of Cotonou, from Place de l’Amazone to the Route des Pêches.']],
+                 'subs' => ['The partner agency: accommodation, vehicles, tours and transfers all over Benin.', 'Podcast, video and photo studio in Cotonou. Professional equipment and a dedicated team.', 'The guided tour of Cotonou, from Place de l’Amazone to the Route des Pêches.', 'Internet as soon as you land in Benin and in over 200 countries, no physical SIM needed.']],
         'es' => ['nav' => 'Nuestro ecosistema', 'bulle' => '¿Necesita otros servicios?', 'voir' => 'Ver nuestras empresas', 'fermer' => 'Cerrar', 'decouvrez' => 'Descubra', 'onglet' => ' (nueva pestaña)',
-                 'subs' => ['La agencia asociada: alojamiento, vehículos, circuitos y traslados en todo Benín.', 'Estudio de pódcast, vídeo y fotografía en Cotonú. Equipo profesional y personal dedicado.', 'La visita guiada de Cotonú, de la plaza de la Amazona a la Ruta de la Pesca.']],
+                 'subs' => ['La agencia asociada: alojamiento, vehículos, circuitos y traslados en todo Benín.', 'Estudio de pódcast, vídeo y fotografía en Cotonú. Equipo profesional y personal dedicado.', 'La visita guiada de Cotonú, de la plaza de la Amazona a la Ruta de la Pesca.', 'Internet desde el aterrizaje en Benín y en más de 200 países, sin SIM física.']],
         'pt' => ['nav' => 'Nosso ecossistema', 'bulle' => 'Precisa de outros serviços?', 'voir' => 'Ver nossas empresas', 'fermer' => 'Fechar', 'decouvrez' => 'Descubra', 'onglet' => ' (nova aba)',
-                 'subs' => ['A agência parceira: hospedagem, veículos, circuitos e traslados em todo o Benin.', 'Estúdio de podcast, vídeo e foto em Cotonou. Equipamento profissional e equipe dedicada.', 'O passeio guiado por Cotonou, da Praça da Amazona à Rota da Pesca.']],
+                 'subs' => ['A agência parceira: hospedagem, veículos, circuitos e traslados em todo o Benin.', 'Estúdio de podcast, vídeo e foto em Cotonou. Equipamento profissional e equipe dedicada.', 'O passeio guiado por Cotonou, da Praça da Amazona à Rota da Pesca.', 'Internet desde a chegada ao Benin e em mais de 200 países, sem chip físico.']],
         'zh' => ['nav' => '我们的生态体系', 'bulle' => '需要其他服务吗？', 'voir' => '查看我们的公司', 'fermer' => '关闭', 'decouvrez' => '了解', 'onglet' => '（新标签页）',
-                 'subs' => ['合作旅行社：贝宁全境的住宿、车辆、线路与接送服务。', '位于科托努的播客、视频与摄影工作室，专业设备，专属团队。', '科托努导览游，从亚马逊女战士广场到渔业之路。']],
+                 'subs' => ['合作旅行社：贝宁全境的住宿、车辆、线路与接送服务。', '位于科托努的播客、视频与摄影工作室，专业设备，专属团队。', '科托努导览游，从亚马逊女战士广场到渔业之路。', '落地即可上网：贝宁及 200 多个国家，无需实体 SIM 卡。']],
     ][$ecoLoc] ?? null;
     $ecoT ??= ['nav' => 'Notre écosystème', 'bulle' => 'Besoin d’autres services ?', 'voir' => 'Voir nos sociétés', 'fermer' => 'Fermer', 'decouvrez' => 'Découvrez', 'onglet' => ' (nouvel onglet)', 'subs' => []];
     foreach ($ecoLinks as $i => $l) {

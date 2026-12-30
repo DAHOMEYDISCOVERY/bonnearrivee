@@ -285,6 +285,7 @@ class PageContentEditor extends Page
         $base = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'image';
         $name = Str::limit($base, 60, '').'-'.Str::lower(Str::random(6)).'.'.strtolower($file->getClientOriginalExtension() ?: $file->extension());
         $file->storeAs(self::UPLOAD_DIR, $name, 'site_images');
+        \App\Support\ImageOptimizer::optimiser(public_path('assets/img/'.self::UPLOAD_DIR.'/'.$name));
 
         return '/assets/img/'.self::UPLOAD_DIR.'/'.$name;
     }

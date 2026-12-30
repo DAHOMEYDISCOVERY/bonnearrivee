@@ -121,6 +121,7 @@ final class MediaController extends Controller
         }
 
         $file->move($absoluteDir, $name);
+        \App\Support\ImageOptimizer::optimiser($absoluteDir.DIRECTORY_SEPARATOR.$name);
         return [
             'url'  => '/' . $relativeDir . '/' . $name,
             'name' => $name,
