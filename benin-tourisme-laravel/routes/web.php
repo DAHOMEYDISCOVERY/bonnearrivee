@@ -317,7 +317,7 @@ Route::view('/checklist', 'pages.checklist', [
 // Galerie photo « Regards » (albums : resources/data/galerie.php).
 Route::view('/galerie', 'pages.galerie', [
     'title' => 'Galerie photo : Ouidah, du sel à la mer | Bonne Arrivée',
-    'description' => 'Quarante et une photographies de Ouidah : le sel de la lagune, la Porte du Non-Retour, la mangrove, les pirogues de la Route des Pêches et les rues du centre ancien.',
+    'description' => 'Trente-cinq photographies de Ouidah : le sel de la lagune, la Porte du Non-Retour, la mangrove, les pirogues de la Route des Pêches et les rues du centre ancien.',
     'activeMenu' => null,
     'headProfile' => 'standard',
     'customContent' => null,

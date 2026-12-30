@@ -19,7 +19,8 @@
     $total = count($photos);
     $contact = \App\Support\Locales::path(app()->getLocale(), '/sejourner/toutes-les-infos-pratiques/nous-contacter');
     $src = fn (array $p, int $w) => $dossier.$p['nom'].'-'.$w.'.webp';
-    $couverture = collect($photos)->firstWhere('nom', $album['couverture']) ?? $photos[0];
+    // Photo d'ouverture : hors de la grille, pour qu'aucune image n'apparaisse deux fois.
+    $couverture = ['nom' => $album['couverture']];
 
     // Données structurées : galerie d'images, avec droits et page de licence (lues par Google Images).
     $ld = [
@@ -49,19 +50,29 @@
 @section('styles')<link rel="preload" as="image" href="{{ $src($couverture, 1920) }}" imagesrcset="{{ $src($couverture, 960) }} 960w, {{ $src($couverture, 1920) }} 1920w" imagesizes="100vw">@endsection
 
 @section('content')
-<div class="rg" data-ba-just="non">
+<div class="content-wrapper no-terms">
 
-    {{-- En-tête : la photo de couverture en plein écran --}}
-    <header class="rg-une">
-        <img class="rg-une__img" src="{{ $src($couverture, 1920) }}" srcset="{{ $src($couverture, 960) }} 960w, {{ $src($couverture, 1920) }} 1920w" sizes="100vw" alt="" draggable="false" fetchpriority="high">
-        <div class="rg-une__voile" aria-hidden="true"></div>
-        <div class="rg-une__texte">
-            <p class="rg-une__serie">Regards · la galerie de Bonne Arrivée</p>
-            <h1 class="rg-une__titre">{{ $album['titre'] }}</h1>
-            <p class="rg-une__sous">{{ $total }} photographies, de la lagune à l’océan.</p>
-            <a class="rg-une__btn" href="#rg-album">Voir l’album</a>
+    {{-- En-tête commun des pages du site (même gabarit que Checklist, Convertisseur…) :
+         c'est lui qui rend l'en-tête du site transparent au-dessus de la photo. --}}
+    <section class="ba-page-hero" aria-label="Galerie photo">
+        <img src="{{ $src($couverture, 1920) }}" srcset="{{ $src($couverture, 960) }} 960w, {{ $src($couverture, 1920) }} 1920w" sizes="100vw" alt="" loading="eager" fetchpriority="high" draggable="false">
+        <div class="ba-page-hero__overlay">
+            <nav class="ba-page-hero__breadcrumb" aria-label="Fil d'ariane">
+                <ol>
+                    <li><a href="/">Accueil</a></li>
+                    <li aria-hidden="true">/</li>
+                    <li aria-current="page">Galerie photo</li>
+                </ol>
+            </nav>
+            <div class="ba-page-hero__center">
+                <p class="ba-page-hero__eyebrow">Regards, la galerie photo</p>
+                <h1 class="ba-page-hero__title">{{ $album['titre'] }}</h1>
+                <p class="ba-page-hero__lead">{{ $total }} photographies de Ouidah, entre la lagune et l’océan : le sel, la mémoire, la mangrove, le rivage et la ville.</p>
+            </div>
         </div>
-    </header>
+    </section>
+
+<div class="rg" data-ba-just="non">
 
     {{-- Navigation par chapitre, collée en haut pendant le défilement --}}
     <nav class="rg-nav" id="rg-album" aria-label="Chapitres de l’album">
@@ -107,6 +118,7 @@
         </div>
     </aside>
 </div>
+</div>
 
 {{-- Visionneuse plein écran --}}
 <div class="rg-vis" id="rg-vis" role="dialog" aria-modal="true" aria-label="Visionneuse de photos" hidden data-ba-just="non">
@@ -146,19 +158,8 @@
 <style>
 /* ---------- Regards : 3 couleurs — encre (vert très sombre), papier, or ---------- */
 .rg{--encre:#12201a;--papier:#f4efe6;--or:#d9a520;background:var(--papier);color:var(--encre)}
-.rg img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+.rg img,.ba-page-hero>img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 
-/* En-tête */
-.rg-une{position:relative;height:min(92vh,980px);height:min(92svh,980px);min-height:520px;overflow:hidden;background:var(--encre)}
-.rg-une__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rg-une__voile{position:absolute;inset:0;background:rgba(18,32,26,.42)}
-.rg-une__texte{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(1.25rem,5vw,5rem) clamp(2.5rem,7vh,5rem);color:var(--papier);max-width:1280px;margin:0 auto}
-.rg-une__serie{margin:0 0 .9rem;font-size:clamp(.85rem,1vw,.95rem);font-weight:600;color:var(--or)}
-.rg-une__titre{margin:0;font-size:clamp(2.6rem,7.5vw,6.5rem);line-height:.98;font-weight:800;letter-spacing:-.02em;color:var(--papier);max-width:14ch}
-.rg-une__sous{margin:1.1rem 0 1.8rem;font-size:clamp(1rem,1.5vw,1.25rem);color:var(--papier);opacity:.92}
-.rg-une__btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.5rem;border-radius:999px;background:var(--or);color:var(--encre)!important;font-weight:700;text-decoration:none!important;transition:transform .2s}
-.rg-une__btn:hover{transform:translateY(-2px)}
-.rg-une__btn:focus-visible{outline:2px solid var(--papier);outline-offset:3px}
 
 /* Chapitres : barre collée en haut */
 .rg-nav{position:sticky;top:0;z-index:20;background:var(--encre)}
@@ -235,7 +236,7 @@ html.rg-vis-ouverte .kw-fab,html.rg-vis-ouverte .ba-eco,html.rg-vis-ouverte .kw-
     .rg-vis__leg{padding:0 1rem;font-size:.9rem}
 }
 @media (prefers-reduced-motion:reduce){
-    .rg-photo img,.rg-photo__leg,.rg-vis__img,.rg-une__btn{transition:none}
+    .rg-photo img,.rg-photo__leg,.rg-vis__img{transition:none}
     .rg-photo:hover img{transform:none}
 }
 </style>
@@ -256,10 +257,10 @@ html.rg-vis-ouverte .kw-fab,html.rg-vis-ouverte .ba-eco,html.rg-vis-ouverte .kw-
 
     /* ---------- Protection simple : ni menu contextuel ni glisser-déposer sur les photos ---------- */
     document.addEventListener('contextmenu', function (e) {
-        if (e.target.closest && e.target.closest('.rg-photo, .rg-vis__img, .rg-une__img')) e.preventDefault();
+        if (e.target.closest && e.target.closest('.rg-photo, .rg-vis__img, .ba-page-hero')) e.preventDefault();
     });
     document.addEventListener('dragstart', function (e) {
-        if (e.target.closest && e.target.closest('.rg')) e.preventDefault();
+        if (e.target.closest && e.target.closest('.rg, .ba-page-hero')) e.preventDefault();
     });
 
     /* ---------- Rangées justifiées : chaque rangée remplit la largeur, à hauteur égale ---------- */
@@ -291,6 +292,24 @@ html.rg-vis-ouverte .kw-fab,html.rg-vis-ouverte .ba-eco,html.rg-vis-ouverte .kw-
     justifier();
     var attente;
     window.addEventListener('resize', function () { clearTimeout(attente); attente = setTimeout(justifier, 120); }, { passive: true });
+
+    /* ---------- Barre des chapitres : juste sous l'en-tête du site quand il redescend ---------- */
+    var barre = document.querySelector('.rg-nav'), entete = document.querySelector('.site-header');
+    if (barre && entete) {
+        var suivi = 0;
+        var caler = function () {
+            var bas = entete.getBoundingClientRect().bottom;
+            barre.style.top = Math.max(0, Math.round(bas)) + 'px';
+            if (performance.now() < suivi) requestAnimationFrame(caler);
+        };
+        // L'en-tête glisse avec une animation : on suit sa position pendant le défilement et un peu après.
+        window.addEventListener('scroll', function () {
+            var relancer = performance.now() >= suivi;
+            suivi = performance.now() + 700;
+            if (relancer) requestAnimationFrame(caler);
+        }, { passive: true });
+        caler();
+    }
 
     /* ---------- Chapitre actif dans la barre ---------- */
     var liens = {};
