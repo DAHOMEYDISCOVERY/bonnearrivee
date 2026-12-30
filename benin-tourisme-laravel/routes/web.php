@@ -374,28 +374,28 @@ Route::post('/kwaabo/question', [\App\Http\Controllers\KwaaboController::class, 
 
 // « Mon espace » : comptes visiteurs (garde « membre »), profil voyageur et demandes
 // (conseiller voyage, espace publicitaire) traitées dans le back-office. Voir EspaceController.
-Route::prefix('espace')->name('espace')->group(function () {
+Route::prefix('espace')->group(function () {
     $E = \App\Http\Controllers\EspaceController::class;
-    Route::get('/inscription', [$E, 'inscription'])->name('.inscription');
-    Route::post('/inscription', [$E, 'inscrire'])->middleware('throttle:6,1');
-    Route::get('/connexion', [$E, 'connexion'])->name('.connexion');
-    Route::get('/etat', [$E, 'etat'])->middleware('throttle:60,1')->name('.etat');
-    Route::post('/connexion', [$E, 'connecter'])->middleware('throttle:10,1');
-    Route::get('/mot-de-passe-oublie', [$E, 'oubli'])->name('.oubli');
-    Route::post('/mot-de-passe-oublie', [$E, 'envoyerLien'])->middleware('throttle:5,1');
-    Route::get('/reinitialiser/{token}', [$E, 'reinitialisation'])->name('.reinitialiser');
-    Route::post('/reinitialiser', [$E, 'reinitialiser'])->middleware('throttle:10,1')->name('.reinitialiser.enregistrer');
+    Route::get('/inscription', [$E, 'inscription'])->name('espace.inscription');
+    Route::post('/inscription', [$E, 'inscrire'])->middleware('throttle:6,1')->name('espace.inscrire');
+    Route::get('/connexion', [$E, 'connexion'])->name('espace.connexion');
+    Route::get('/etat', [$E, 'etat'])->middleware('throttle:60,1')->name('espace.etat');
+    Route::post('/connexion', [$E, 'connecter'])->middleware('throttle:10,1')->name('espace.connecter');
+    Route::get('/mot-de-passe-oublie', [$E, 'oubli'])->name('espace.oubli');
+    Route::post('/mot-de-passe-oublie', [$E, 'envoyerLien'])->middleware('throttle:5,1')->name('espace.oubli.envoyer');
+    Route::get('/reinitialiser/{token}', [$E, 'reinitialisation'])->name('espace.reinitialiser');
+    Route::post('/reinitialiser', [$E, 'reinitialiser'])->middleware('throttle:10,1')->name('espace.reinitialiser.enregistrer');
 
     Route::middleware('auth:membre')->group(function () use ($E) {
-        Route::post('/deconnexion', [$E, 'deconnecter'])->name('.deconnexion');
-        Route::get('/profil', [$E, 'profil'])->name('.profil');
-        Route::post('/profil', [$E, 'majProfil']);
-        Route::post('/mot-de-passe', [$E, 'majMotDePasse'])->name('.mdp');
-        Route::get('/demandes', [$E, 'demandes'])->name('.demandes');
-        Route::get('/demandes/nouvelle', [$E, 'nouvelle'])->name('.nouvelle');
-        Route::post('/demandes', [$E, 'enregistrer'])->middleware('throttle:10,1');
-        Route::get('/demandes/{demande}', [$E, 'demande'])->name('.demande');
-        Route::post('/demandes/{demande}/annuler', [$E, 'annuler'])->name('.annuler');
+        Route::post('/deconnexion', [$E, 'deconnecter'])->name('espace.deconnexion');
+        Route::get('/profil', [$E, 'profil'])->name('espace.profil');
+        Route::post('/profil', [$E, 'majProfil'])->name('espace.profil.enregistrer');
+        Route::post('/mot-de-passe', [$E, 'majMotDePasse'])->name('espace.mdp');
+        Route::get('/demandes', [$E, 'demandes'])->name('espace.demandes');
+        Route::get('/demandes/nouvelle', [$E, 'nouvelle'])->name('espace.nouvelle');
+        Route::post('/demandes', [$E, 'enregistrer'])->middleware('throttle:10,1')->name('espace.demandes.enregistrer');
+        Route::get('/demandes/{demande}', [$E, 'demande'])->name('espace.demande');
+        Route::post('/demandes/{demande}/annuler', [$E, 'annuler'])->name('espace.annuler');
     });
 });
 Route::get('/espace', [\App\Http\Controllers\EspaceController::class, 'tableau'])->middleware('auth:membre')->name('espace');
