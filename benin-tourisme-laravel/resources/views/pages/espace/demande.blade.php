@@ -17,7 +17,11 @@
     @if (! empty($demande->details))
         <dl class="esp-details">
             @foreach ($demande->details as $cle => $val)
-                <div><dt>{{ $cle }}</dt><dd>{!! nl2br(e((string) $val)) !!}</dd></div>
+                @if ($cle === 'Photos')
+                    <div class="esp-details__photos"><dt>{{ $cle }}</dt><dd>@foreach (preg_split('/\R/', (string) $val) as $photo)<a href="{{ $photo }}" target="_blank" rel="noopener"><img src="{{ $photo }}" alt="" loading="lazy"></a>@endforeach</dd></div>
+                @else
+                    <div><dt>{{ $cle }}</dt><dd>{!! nl2br(e((string) $val)) !!}</dd></div>
+                @endif
             @endforeach
         </dl>
     @endif

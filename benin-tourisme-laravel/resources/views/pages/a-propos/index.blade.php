@@ -86,7 +86,8 @@
                     <p>Hébergeurs, restaurateurs, agences, transporteurs, organisateurs d'événements : le portail met en valeur les acteurs qui accueillent les visiteurs au Bénin, à travers l'écosystème et des espaces publicitaires dédiés.</p>
                 </div>
                 <div class="apo-btns">
-                    <a class="apo-btn apo-btn--plein" href="/sejourner/toutes-les-infos-pratiques/nous-contacter">Nous contacter</a>
+                    <a class="apo-btn apo-btn--plein" href="/espace/demandes/nouvelle?type=referencement">Référencer mon activité</a>
+                    <a class="apo-btn apo-btn--ligne" href="/sejourner/toutes-les-infos-pratiques/nous-contacter">Nous contacter</a>
                     <a class="apo-btn apo-btn--ligne" href="/regie-publicitaire">Régie publicitaire</a>
                 </div>
             </div>

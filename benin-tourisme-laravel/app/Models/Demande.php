@@ -16,6 +16,7 @@ class Demande extends Model
     public const TYPES = [
         'conseiller' => 'Conseiller voyage',
         'regie' => 'Espace publicitaire',
+        'referencement' => 'Référencement d’une activité',
     ];
 
     public const STATUTS = [

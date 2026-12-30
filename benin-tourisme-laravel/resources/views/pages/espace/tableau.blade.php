@@ -16,6 +16,12 @@
         <span class="esp-action__txt">Faites connaître votre activité auprès des voyageurs : choisissez vos pages et votre période.</span>
         <span class="esp-action__go">Réserver un espace</span>
     </a>
+    <a class="esp-action" href="{{ route('espace.nouvelle', ['type' => 'referencement']) }}">
+        <span class="esp-action__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg></span>
+        <span class="esp-action__titre">Référencer mon activité</span>
+        <span class="esp-action__txt">Agence, établissement, guide, chauffeur, artisan : faites figurer votre activité sur Bonne Arrivée, gratuitement.</span>
+        <span class="esp-action__go">Me référencer</span>
+    </a>
 </div>
 
 <div class="esp-duo esp-duo--bas">

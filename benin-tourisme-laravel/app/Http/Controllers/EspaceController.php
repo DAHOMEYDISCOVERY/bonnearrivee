@@ -41,6 +41,21 @@ final class EspaceController extends Controller
         'transfert' => 'Transfert aéroport', 'visa' => 'Visa / e-Visa', 'circuit' => 'Circuit organisé',
     ];
 
+    /** Activités qui peuvent demander leur référencement sur le site. */
+    public const ACTIVITES = [
+        'agence' => 'Agence de voyage ou réceptive', 'hebergement' => 'Hôtel, auberge, maison d’hôtes',
+        'restaurant' => 'Restaurant, maquis, café', 'sortie' => 'Bar, club, lieu de sortie',
+        'activite' => 'Activité, loisir, visite', 'transport' => 'Transport, location de véhicule',
+        'guide' => 'Guide touristique', 'artisan' => 'Artisan, boutique, marché',
+        'evenement' => 'Événementiel, festival', 'bien-etre' => 'Bien-être, sport',
+        'autre' => 'Autre activité liée au voyage',
+    ];
+
+    /** Forme : entreprise, professionnel indépendant ou particulier. */
+    public const FORMES = [
+        'entreprise' => 'Entreprise ou établissement', 'independant' => 'Professionnel indépendant', 'particulier' => 'Particulier',
+    ];
+
     public const BUDGETS = [
         'moins-500k' => 'Moins de 500 000 FCFA', '500k-1-5m' => '500 000 à 1 500 000 FCFA',
         '1-5m-3m' => '1 500 000 à 3 000 000 FCFA', 'plus-3m' => 'Plus de 3 000 000 FCFA', 'inconnu' => 'Je ne sais pas encore',
@@ -261,6 +276,7 @@ final class EspaceController extends Controller
 
         return $this->vue('nouvelle', Demande::TYPES[$type], [
             'type' => $type, 'interets' => self::INTERETS, 'besoins' => self::BESOINS, 'budgets' => self::BUDGETS,
+            'activites' => self::ACTIVITES, 'formes' => self::FORMES,
             'emplacements' => $emplacements, 'emplacementChoisi' => (string) $request->query('emplacement'),
         ]);
     }
@@ -290,6 +306,46 @@ final class EspaceController extends Controller
                 'Budget' => isset($data['budget']) ? self::BUDGETS[$data['budget']] : null,
             ];
             $sujet = 'Séjour au Bénin'.(! empty($data['arrivee']) ? ' à partir du '.\Illuminate\Support\Carbon::parse($data['arrivee'])->format('d/m/Y') : '');
+        } elseif ($type === 'referencement') {
+            $data = $request->validate([
+                'nom' => ['required', 'string', 'max:160'],
+                'activite' => ['required', 'in:'.implode(',', array_keys(self::ACTIVITES))],
+                'forme' => ['required', 'in:'.implode(',', array_keys(self::FORMES))],
+                'ville' => ['required', 'string', 'max:120'], 'adresse' => ['nullable', 'string', 'max:255'],
+                'telephone' => ['required', 'string', 'max:40'], 'whatsapp' => ['nullable', 'string', 'max:40'],
+                'email_pro' => ['nullable', 'email', 'max:190'], 'site' => ['nullable', 'string', 'max:255'],
+                'horaires' => ['nullable', 'string', 'max:255'], 'prix' => ['nullable', 'string', 'max:255'],
+                'agrement' => ['nullable', 'string', 'max:160'],
+                'message' => ['required', 'string', 'min:30', 'max:4000'],
+                'photos' => ['nullable', 'array', 'max:6'],
+                'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
+                'atteste' => ['accepted'],
+            ], [
+                'atteste.accepted' => 'Merci de confirmer que vous représentez cette activité et que les informations sont exactes.',
+                'photos.max' => 'Six photos au maximum.', 'photos.*.max' => 'Chaque photo doit peser moins de 8 Mo.',
+                'photos.*.image' => 'Les photos doivent être des images (JPG, PNG ou WebP).',
+                'message.min' => 'Présentez votre activité en quelques phrases (30 caractères au minimum).',
+            ], ['nom' => 'nom de l’activité', 'ville' => 'ville', 'telephone' => 'téléphone', 'message' => 'présentation']);
+
+            // Photos : enregistrées puis allégées (1920 px au plus), originaux conservés.
+            $photos = [];
+            foreach ((array) $request->file('photos', []) as $f) {
+                $chemin = $f->store('referencements/'.now()->format('Y/m'), 'public');
+                if ($chemin) {
+                    \App\Support\ImageOptimizer::optimiser(storage_path('app/public/'.$chemin));
+                    $photos[] = url('/storage/'.$chemin);
+                }
+            }
+            $details = [
+                'Activité' => self::ACTIVITES[$data['activite']], 'Forme' => self::FORMES[$data['forme']],
+                'Nom' => $data['nom'], 'Ville' => $data['ville'], 'Adresse' => $data['adresse'] ?? null,
+                'Téléphone' => $data['telephone'], 'WhatsApp' => $data['whatsapp'] ?? null,
+                'E-mail professionnel' => $data['email_pro'] ?? null, 'Site ou réseaux' => $data['site'] ?? null,
+                'Horaires' => $data['horaires'] ?? null, 'Prix indicatifs' => $data['prix'] ?? null,
+                'Agrément ou autorisation' => $data['agrement'] ?? null,
+                'Photos' => $photos ? implode("\n", $photos) : null,
+            ];
+            $sujet = 'Référencement : '.$data['nom'].' ('.$data['ville'].')';
         } else {
             $cles = array_keys(AdCampaign::emplacements());
             $data = $request->validate([
