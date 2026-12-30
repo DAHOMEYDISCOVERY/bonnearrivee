@@ -8,6 +8,48 @@
  */
 (function () {
     'use strict';
+
+    /* Bouton « œil » dans chaque champ mot de passe (panneau de l'en-tête et pages /espace) :
+       affiche le mot de passe en clair, puis le masque à nouveau. */
+    var styleOeil = document.createElement('style');
+    styleOeil.textContent =
+        '.ba-mdp{position:relative;display:block}' +
+        '.ba-mdp input{padding-right:48px!important}' +
+        '.ba-mdp__oeil{position:absolute;top:50%;right:6px;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:#0b3d2c;cursor:pointer;opacity:.7}' +
+        '.ba-mdp__oeil:hover{opacity:1;background:rgba(11,61,44,.08)}' +
+        '.ba-mdp__oeil:focus-visible{outline:2px solid #fcd116;opacity:1}' +
+        '.ba-mdp__oeil svg{width:20px;height:20px}' +
+        '.esp-cote .ba-mdp__oeil{color:#fff}' +
+        '.ba-mdp__oeil .barre{display:none}.ba-mdp__oeil[aria-pressed=true] .barre{display:inline}';
+    document.head.appendChild(styleOeil);
+    var OEIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="barre" d="M4 4l16 16"/></svg>';
+    function oeils(racine) {
+        (racine || document).querySelectorAll('.esp input[type=password], .ba-cpt input[type=password]').forEach(function (champ) {
+            if (champ.parentNode.classList.contains('ba-mdp')) return;
+            var boite = document.createElement('span');
+            boite.className = 'ba-mdp';
+            champ.parentNode.insertBefore(boite, champ);
+            boite.appendChild(champ);
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ba-mdp__oeil';
+            b.setAttribute('aria-label', 'Afficher le mot de passe');
+            b.setAttribute('aria-pressed', 'false');
+            b.innerHTML = OEIL;
+            b.addEventListener('click', function () {
+                var visible = champ.type === 'password';
+                champ.type = visible ? 'text' : 'password';
+                b.setAttribute('aria-pressed', visible ? 'true' : 'false');
+                b.setAttribute('aria-label', visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+                champ.focus({ preventScroll: true });
+            });
+            // Le mot de passe est toujours remasqué à l'envoi du formulaire.
+            if (champ.form) champ.form.addEventListener('submit', function () { champ.type = 'password'; });
+            boite.appendChild(b);
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { oeils(); }); else oeils();
+
     var lien = document.querySelector('.ba-compte');
     if (!lien || !window.fetch) return;
 
@@ -57,6 +99,7 @@
             '<p class="ba-cpt__oubli"><a href="/espace/mot-de-passe-oublie">Mot de passe oublié ?</a></p>' +
             '<p class="ba-cpt__creer">Pas encore de compte ? <a href="/espace/inscription">Créer mon espace</a></p>';
         document.body.appendChild(panneau);
+        oeils(panneau);
         panneau.querySelector('.ba-cpt__fermer').addEventListener('click', fermer);
         panneau.querySelector('form').addEventListener('submit', function (e) {
             var jeton = panneau.querySelector('input[name=_token]');

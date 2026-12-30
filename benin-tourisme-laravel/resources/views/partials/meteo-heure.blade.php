@@ -79,10 +79,19 @@
 .ba-compte.is-sombre{text-shadow:none}
 .ba-compte.is-sombre .ba-compte__ic{filter:none}
 .ba-compte-tool{margin-right:.6rem}
-@media (max-width:1023.98px){.ba-compte__txt{display:none}.ba-compte-tool{margin-right:.35rem}}
+/* Le texte « Mon espace » ne s'affiche que sur les grands écrans : en dessous, il ferait
+   déborder les outils sur le logo centré (icône seule). */
+@media (max-width:1439.98px){.ba-compte__txt{display:none}.ba-compte-tool{margin-right:.35rem}}
 @media (max-width:767.98px){.ba-compte{height:26px;padding:0 .2em}.ba-compte__ic{width:19px;height:19px}}
-/* Téléphones : pas la place à côté du logo, de la langue et de la recherche. */
-@media (max-width:479.98px){.ba-meteo-tool{display:none}}
+/* Téléphones et petites tablettes : pas la place à côté du logo, de la langue, du compte et de la recherche. */
+@media (max-width:699.98px){.ba-meteo-tool{display:none}}
+/* Petits téléphones : outils resserrés pour ne jamais toucher le logo. */
+@media (max-width:479.98px){
+  .woody-component-headnavs .tools .lang-tool{margin-right:6px!important;padding-right:6px!important}
+  .woody-component-headnavs .tools .lang-tool .ba-lang__caret{display:none}
+  .ba-compte-tool{margin-right:0}
+  .woody-component-headnavs .tools .esSearch-button{padding-left:4px!important;padding-right:4px!important}
+}
 </style>
 <script>
 (function () {
