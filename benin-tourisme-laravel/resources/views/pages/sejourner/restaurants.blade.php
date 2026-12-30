@@ -353,10 +353,15 @@
 .rs-ads__empty p{margin:0 auto 18px;max-width:56ch;color:#4b5550}
 .rs-ads__empty a{display:inline-block;background:#0b3d2c;color:#fff!important;text-decoration:none!important;font-weight:600;padding:.7em 1.5em;border-radius:999px}
 .rs-ads__lien{display:block;background:#294898}
-.rs-ads__lien .rs-ads__img{object-fit:contain}
+.rs-ads__lien .rs-ads__img{height:auto;aspect-ratio:16/5;object-fit:cover}
+.rs-ads__bas{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;padding:clamp(18px,2.6vw,28px) clamp(20px,3.2vw,40px);background:#0b3d2c;color:#fff}
+.rs-ads__bas-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rs-ads__bas .rs-ads__title{font-size:clamp(1.3rem,2.4vw,1.9rem)}
+.rs-ads__bas .rs-ads__desc{max-width:70ch;color:rgba(255,255,255,.78)}
+.rs-ads__bas .rs-ads__btn{flex:none;margin:0;align-self:center}
 .rs-ads__lien:focus-visible{outline:3px solid #fcd116;outline-offset:-3px}
 .rs-ads__sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:640px){.rs-ads__lien .rs-ads__img{height:auto;aspect-ratio:16/5}.rs-ads__panel{max-width:100%;padding-left:24px;padding-right:24px}.rs-ads__nav{display:none}}
+@media (max-width:640px){.rs-ads__bas{flex-direction:column;align-items:flex-start}.rs-ads__bas .rs-ads__btn{align-self:flex-start}.rs-ads__panel{max-width:100%;padding-left:24px;padding-right:24px}.rs-ads__nav{display:none}}
 @media (prefers-reduced-motion:reduce){.rs-ads__track{transition:none}}
 </style>@endverbatim
   {{-- ================= ESPACE PUBLICITAIRE (carrousel) ================= --}}
@@ -370,7 +375,15 @@
               <div class="rs-ads__slide" data-pub-id="{{ $c->id }}" role="group" aria-roledescription="diapositive" aria-label="{{ $k + 1 }} sur {{ $adCampaigns->count() }}">
                 @if (str_starts_with((string) $c->image_path, '/assets/img/partenaires/'))
                   {{-- Visuel complet fourni par le partenaire (texte déjà dans l'image) : affiché en entier, sans voile ni texte par-dessus. --}}
-                  <a class="rs-ads__lien" href="{{ $c->url ?: '#' }}" target="_blank" rel="noopener sponsored"><img class="rs-ads__img" src="{{ $c->image_url }}" alt="{{ $c->image_alt ?: $c->title }}" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async"><span class="rs-ads__sr">{{ $c->button_label ?: 'En savoir plus' }}</span></a>
+                  <a class="rs-ads__lien" tabindex="-1" aria-hidden="true" href="{{ $c->url ?: '#' }}" target="_blank" rel="noopener sponsored"><img class="rs-ads__img" src="{{ $c->image_url }}" alt="{{ $c->image_alt ?: $c->title }}" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async"></a>
+                  <div class="rs-ads__bas">
+                    <div class="rs-ads__bas-txt">
+                      @if ($c->advertiser)<p class="rs-ads__advertiser">{{ $c->advertiser }}</p>@endif
+                      <h3 class="rs-ads__title">{{ $c->title }}</h3>
+                      @if ($c->description)<p class="rs-ads__desc">{{ $c->description }}</p>@endif
+                    </div>
+                    @if ($c->url)<a class="rs-ads__btn" href="{{ $c->url }}" target="_blank" rel="noopener sponsored">{{ $c->button_label ?: 'En savoir plus' }}<span aria-hidden="true">&nbsp;&#8599;</span></a>@endif
+                  </div>
                 @else
                 <img class="rs-ads__img" src="{{ $c->image_url }}" alt="{{ $c->image_alt ?: $c->title }}" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async">
                 <div class="rs-ads__scrim"></div>
