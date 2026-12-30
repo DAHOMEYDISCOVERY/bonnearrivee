@@ -34,6 +34,8 @@
             // En défilant, l'en-tête devient une barre blanche fixe : la frise se retire (elle serait
             // coupée en deux entre la barre et la photo) et revient en haut de page.
             'body.is-scrolled .ba-frise,html.ba-frise-off .ba-frise{opacity:0;visibility:hidden;transition:none}' +
+            // Menu ouvert : ni guirlande ni vignette de vœux par-dessus la navigation.
+            'body.menu-is-open .ba-frise,body.menu-is-open .ba-frise-eclat{display:none!important}' +
             '.ba-frise svg{display:block;width:100%;height:100%;overflow:visible}' +
             '.ba-frise .halo{transition:opacity .12s linear}' +
             '.ba-frise-eclat{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:960}';

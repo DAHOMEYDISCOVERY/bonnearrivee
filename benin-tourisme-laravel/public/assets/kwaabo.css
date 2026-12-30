@@ -121,6 +121,8 @@ html.kw-open .kw-invite, html.ba-cookies-ouvert .kw-invite { display: none; }
     /* En haut de l'accueil (vignettes du diaporama), même hauteur que les autres boutons. */
     html.ba-flot-haut .kw-fab { bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); }
     html.kw-open .ba-eco { visibility: hidden; }
+    /* Tour de Kwaabo : la bulle de l'écosystème reste cachée, une seule bulle à la fois. */
+    html.kw-tour .ba-eco__bulle { opacity: 0 !important; visibility: hidden !important; }
 }
 
 /* ---------- Fenêtre ---------- */

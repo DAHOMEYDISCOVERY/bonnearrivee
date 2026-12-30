@@ -1,1 +1,1 @@
-<span class="esp-statut esp-statut--{{ $d->statut }}">{{ $d->libelleStatut() }}</span>
+<span class="esp-statut esp-statut--{{ $d->statut }}">{{ $t('statut_'.$d->statut) }}</span>

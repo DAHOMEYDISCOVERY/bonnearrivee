@@ -8,6 +8,8 @@ use App\Mail\EspaceMail;
 use App\Models\AdCampaign;
 use App\Models\Demande;
 use App\Models\Membre;
+use App\Support\EspaceTextes;
+use App\Support\RapportTextes;
 use App\Support\Regie;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
@@ -61,6 +63,38 @@ final class EspaceController extends Controller
         '1-5m-3m' => '1 500 000 à 3 000 000 FCFA', 'plus-3m' => 'Plus de 3 000 000 FCFA', 'inconnu' => 'Je ne sais pas encore',
     ];
 
+    /** Langue de la page en cours (fr, en, es, pt, zh), fixée par langue(). */
+    private string $l = 'fr';
+
+    /** Choisit la langue de la requête et la retient pour le membre connecté. */
+    private function langue(Request $request): string
+    {
+        $this->l = EspaceTextes::depuisRequete($request);
+        $m = $this->garde()->user();
+        if ($m instanceof Membre && $m->langue !== $this->l) {
+            try {
+                $m->forceFill(['langue' => $this->l])->saveQuietly();
+            } catch (\Throwable) {
+                // Sans conséquence pour la page.
+            }
+        }
+
+        return $this->l;
+    }
+
+    private function t(string $cle, array $vars = []): string
+    {
+        return EspaceTextes::t($this->l, $cle, $vars);
+    }
+
+    /** E-mail au membre, dans sa langue (bonjour, texte, bouton, phrase de fin). */
+    private function mailMembre(string $l, string $sujet, string $titre, array $paragraphes, string $bouton, string $lien): EspaceMail
+    {
+        $t = fn (string $c, array $v = []) => EspaceTextes::t($l, $c, $v);
+
+        return new EspaceMail($sujet, $titre, [...$paragraphes, $t('mail_question')], $bouton, $lien, [], $l);
+    }
+
     private function garde(): \Illuminate\Contracts\Auth\StatefulGuard
     {
         return Auth::guard('membre');
@@ -75,9 +109,20 @@ final class EspaceController extends Controller
     /** Données communes aux vues (titre de page, profil d'en-tête du site). */
     private function vue(string $vue, string $titre, array $donnees = []): View
     {
+        $l = $this->l;
+
         return view('pages.espace.'.$vue, $donnees + [
             'title' => $titre.' | Bonne Arrivée',
-            'description' => 'Votre espace Bonne Arrivée : demandes au conseiller voyage et à la régie publicitaire, suivi et réponses.',
+            'description' => EspaceTextes::t($l, 'page_desc'),
+            'langueEspace' => $l,
+            // Sélecteur de langue de l'en-tête : langue réelle de l'espace (adresse sans préfixe).
+            'baLocale' => $l,
+            't' => fn (string $cle, array $vars = []) => EspaceTextes::t($l, $cle, $vars),
+            'liste' => fn (string $nom) => EspaceTextes::liste($l, $nom),
+            'date' => fn ($d, bool $heure = false) => EspaceTextes::date($l, $d, $heure),
+            'sujet' => fn (Demande $d) => EspaceTextes::sujet($l, $d),
+            'libelleDetail' => fn (string $cle) => EspaceTextes::libelleDetail($l, $cle),
+            'valeurDetail' => fn (string $cle, $val) => EspaceTextes::valeurDetail($l, $cle, (string) $val),
             'activeMenu' => null,
             'headProfile' => 'standard',
             'customContent' => null,
@@ -90,13 +135,16 @@ final class EspaceController extends Controller
 
     /* ---------- Inscription et connexion ---------- */
 
-    public function inscription(): View|RedirectResponse
+    public function inscription(Request $request): View|RedirectResponse
     {
-        return $this->garde()->check() ? redirect()->route('espace') : $this->vue('inscription', 'Créer mon espace');
+        $this->langue($request);
+
+        return $this->garde()->check() ? redirect()->route('espace') : $this->vue('inscription', $this->t('page_inscription'));
     }
 
     public function inscrire(Request $request): RedirectResponse
     {
+        $l = $this->langue($request);
         if (filled($request->input('site_web'))) {
             return redirect()->route('espace.inscription'); // pot de miel : robot
         }
@@ -108,42 +156,44 @@ final class EspaceController extends Controller
             'password' => ['required', 'confirmed', RegleMdp::min(10)->letters()->numbers()],
             'accord' => ['accepted'],
         ], [
-            'email.unique' => 'Un espace existe déjà avec cette adresse : connectez-vous ou utilisez « Mot de passe oublié ».',
-            'accord.accepted' => 'Merci d’accepter les conditions d’utilisation de vos données.',
-        ], ['name' => 'nom', 'password' => 'mot de passe', 'telephone' => 'téléphone']);
+            'email.unique' => $this->t('err_email_pris'),
+            'accord.accepted' => $this->t('err_accord'),
+        ]);
 
         $membre = Membre::create([
             'name' => trim($data['name']), 'email' => mb_strtolower(trim($data['email'])), 'password' => $data['password'],
-            'telephone' => $data['telephone'] ?? null, 'pays' => $data['pays'] ?? null,
+            'telephone' => $data['telephone'] ?? null, 'pays' => $data['pays'] ?? null, 'langue' => $l,
         ]);
         $this->garde()->login($membre, true);
         $request->session()->regenerate();
         $membre->forceFill(['derniere_connexion' => now()])->save();
 
-        $this->envoyer($membre->email, new EspaceMail(
-            'Bienvenue dans votre espace Bonne Arrivée', 'Bienvenue, '.$membre->prenom().' !',
-            ['Votre espace Bonne Arrivée est prêt. Vous pouvez y demander l’aide de notre conseiller voyage pour préparer votre séjour au Bénin, réserver un espace publicitaire sur le site et suivre nos réponses.',
-             'Une question ? Répondez simplement à cet e-mail.'],
-            'Ouvrir mon espace', route('espace'),
+        $this->envoyer($membre->email, $this->mailMembre($l,
+            $this->t('mail_bienvenue_sujet'), $this->t('mail_bienvenue_titre', ['prenom' => $membre->prenom()]),
+            [$this->t('mail_bienvenue_txt')],
+            $this->t('mail_bienvenue_btn'), route('espace'),
         ));
 
-        return redirect()->route('espace')->with('espace_ok', 'Bienvenue ! Votre espace est créé.');
+        return redirect()->to(route('espace'))->with('espace_ok', $this->t('ok_bienvenue'));
     }
 
-    public function connexion(): View|RedirectResponse
+    public function connexion(Request $request): View|RedirectResponse
     {
-        return $this->garde()->check() ? redirect()->route('espace') : $this->vue('connexion', 'Connexion');
+        $this->langue($request);
+
+        return $this->garde()->check() ? redirect()->route('espace') : $this->vue('connexion', $this->t('page_connexion'));
     }
 
     public function connecter(Request $request): RedirectResponse
     {
+        $this->langue($request);
         $data = $request->validate(['email' => ['required', 'email'], 'password' => ['required', 'string']]);
         if (! $this->garde()->attempt(['email' => mb_strtolower(trim($data['email'])), 'password' => $data['password']], $request->boolean('souvenir'))) {
             // Formulaire de l'en-tête ou de la page : l'erreur s'affiche sur la page de connexion.
-            return redirect()->route('espace.connexion')->withInput($request->only('email'))->withErrors(['email' => 'Adresse ou mot de passe incorrect.']);
+            return redirect()->route('espace.connexion')->withInput($request->only('email'))->withErrors(['email' => $this->t('err_identifiants')]);
         }
         $request->session()->regenerate();
-        $this->membre()->forceFill(['derniere_connexion' => now()])->save();
+        $this->membre()->forceFill(['derniere_connexion' => now(), 'langue' => $this->l])->save();
 
         return redirect()->intended(route('espace'));
     }
@@ -165,43 +215,56 @@ final class EspaceController extends Controller
 
     public function deconnecter(Request $request): RedirectResponse
     {
+        $this->langue($request);
         $this->garde()->logout();
         $request->session()->regenerateToken();
 
-        return redirect()->route('espace.connexion')->with('espace_ok', 'Vous êtes déconnecté. À bientôt !');
+        return redirect()->route('espace.connexion')->with('espace_ok', $this->t('ok_deconnexion'));
     }
 
     /* ---------- Mot de passe oublié ---------- */
 
-    public function oubli(): View
+    public function oubli(Request $request): View
     {
-        return $this->vue('oubli', 'Mot de passe oublié');
+        $this->langue($request);
+
+        return $this->vue('oubli', $this->t('page_oubli'));
     }
 
     public function envoyerLien(Request $request): RedirectResponse
     {
+        $l = $this->langue($request);
         $request->validate(['email' => ['required', 'email']]);
         try {
-            Password::broker('membres')->sendResetLink(['email' => mb_strtolower(trim((string) $request->input('email')))]);
+            // E-mail dans la langue de la page où le lien est demandé.
+            Password::broker('membres')->sendResetLink(['email' => mb_strtolower(trim((string) $request->input('email')))], function (Membre $membre, string $jeton) use ($l): ?string {
+                $membre->forceFill(['langue' => $l])->saveQuietly();
+                $membre->sendPasswordResetNotification($jeton);
+
+                return null;
+            });
         } catch (\Throwable $e) {
             Log::error('Mon espace : envoi du lien de mot de passe impossible', ['erreur' => $e->getMessage()]);
         }
 
         // Même message que l'adresse existe ou non : rien n'indique qui est inscrit.
-        return back()->with('espace_ok', 'Si un espace existe avec cette adresse, un e-mail vient de vous être envoyé avec un lien pour choisir un nouveau mot de passe.');
+        return back()->with('espace_ok', $this->t('ok_lien'));
     }
 
     public function reinitialisation(Request $request, string $token): View
     {
-        return $this->vue('reinitialiser', 'Nouveau mot de passe', ['token' => $token, 'email' => (string) $request->query('email')]);
+        $this->langue($request);
+
+        return $this->vue('reinitialiser', $this->t('page_reinit'), ['token' => $token, 'email' => (string) $request->query('email')]);
     }
 
     public function reinitialiser(Request $request): RedirectResponse
     {
+        $this->langue($request);
         $request->validate([
             'token' => ['required'], 'email' => ['required', 'email'],
             'password' => ['required', 'confirmed', RegleMdp::min(10)->letters()->numbers()],
-        ], [], ['password' => 'mot de passe']);
+        ]);
 
         $statut = Password::broker('membres')->reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
@@ -212,24 +275,29 @@ final class EspaceController extends Controller
         );
 
         return $statut === Password::PASSWORD_RESET
-            ? redirect()->route('espace.connexion')->with('espace_ok', 'Mot de passe changé : vous pouvez vous connecter.')
-            : back()->withInput($request->only('email'))->withErrors(['email' => 'Ce lien n’est plus valable. Demandez-en un nouveau.']);
+            ? redirect()->route('espace.connexion')->with('espace_ok', $this->t('ok_mdp_change'))
+            : back()->withInput($request->only('email'))->withErrors(['email' => $this->t('err_lien')]);
     }
 
     /* ---------- Tableau de bord et profil ---------- */
 
-    public function tableau(): View
+    public function tableau(Request $request): View
     {
-        return $this->vue('tableau', 'Mon espace', ['demandes' => $this->membre()->demandes()->limit(5)->get()]);
+        $this->langue($request);
+
+        return $this->vue('tableau', $this->t('page_tableau'), ['demandes' => $this->membre()->demandes()->limit(5)->get()]);
     }
 
-    public function profil(): View
+    public function profil(Request $request): View
     {
-        return $this->vue('profil', 'Mon profil voyageur', ['interets' => self::INTERETS]);
+        $this->langue($request);
+
+        return $this->vue('profil', $this->t('page_profil'), ['interets' => self::INTERETS]);
     }
 
     public function majProfil(Request $request): RedirectResponse
     {
+        $this->langue($request);
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'telephone' => ['nullable', 'string', 'max:40'],
@@ -239,42 +307,50 @@ final class EspaceController extends Controller
             'voyageurs' => ['nullable', 'integer', 'min:1', 'max:200'],
             'interets' => ['nullable', 'array'],
             'interets.*' => ['in:'.implode(',', array_keys(self::INTERETS))],
-        ], [], ['name' => 'nom', 'arrivee' => 'date d’arrivée', 'depart' => 'date de départ']);
+        ]);
         $this->membre()->update($data + ['interets' => []]);
 
-        return back()->with('espace_ok', 'Profil enregistré.');
+        return back()->with('espace_ok', $this->t('ok_profil'));
     }
 
     public function majMotDePasse(Request $request): RedirectResponse
     {
+        $this->langue($request);
         $request->validate([
             'actuel' => ['required', 'current_password:membre'],
             'password' => ['required', 'confirmed', RegleMdp::min(10)->letters()->numbers()],
-        ], ['actuel.current_password' => 'Le mot de passe actuel est incorrect.'], ['password' => 'nouveau mot de passe']);
+        ], ['actuel.current_password' => $this->t('err_mdp_actuel')]);
         $this->membre()->forceFill(['password' => $request->input('password')])->save();
 
-        return back()->with('espace_ok', 'Mot de passe modifié.');
+        return back()->with('espace_ok', $this->t('ok_mdp'));
     }
 
     /* ---------- Demandes ---------- */
 
-    public function demandes(): View
+    public function demandes(Request $request): View
     {
-        return $this->vue('demandes', 'Mes demandes', ['demandes' => $this->membre()->demandes()->paginate(15)]);
+        $this->langue($request);
+
+        return $this->vue('demandes', $this->t('page_demandes'), ['demandes' => $this->membre()->demandes()->paginate(15)]);
     }
 
     public function nouvelle(Request $request): View
     {
+        $l = $this->langue($request);
         $type = array_key_exists((string) $request->query('type'), Demande::TYPES) ? (string) $request->query('type') : 'conseiller';
         $emplacements = [];
         foreach (AdCampaign::EMPLACEMENTS as $groupe => $liste) {
             foreach ($liste as $cle => $libelle) {
                 $prix = Regie::prix($cle);
-                $emplacements[str_replace('Organisez — ', '', $groupe)][$cle] = $libelle.($prix !== null ? ' · '.Regie::format($prix).' / mois' : '');
+                // Nom de la page et position traduits ; le français reste celui de la régie.
+                $page = $l === 'fr' ? str_replace('Organisez — ', '', $groupe) : RapportTextes::page($l, $cle);
+                $complet = $l === 'fr' ? $libelle : RapportTextes::emplacement($l, $cle);
+                $position = trim((string) preg_replace('/^'.preg_quote($page, '/').'\s*(—|·)\s*/u', '', $complet));
+                $emplacements[$page][$cle] = ($position !== '' ? $position : $complet).($prix !== null ? ' · '.Regie::format($prix).' '.$this->t('par_mois') : '');
             }
         }
 
-        return $this->vue('nouvelle', Demande::TYPES[$type], [
+        return $this->vue('nouvelle', $this->t('type_'.$type), [
             'type' => $type, 'interets' => self::INTERETS, 'besoins' => self::BESOINS, 'budgets' => self::BUDGETS,
             'activites' => self::ACTIVITES, 'formes' => self::FORMES,
             'emplacements' => $emplacements, 'emplacementChoisi' => (string) $request->query('emplacement'),
@@ -283,6 +359,7 @@ final class EspaceController extends Controller
 
     public function enregistrer(Request $request): RedirectResponse
     {
+        $l = $this->langue($request);
         if (filled($request->input('site_web'))) {
             return redirect()->route('espace.demandes');
         }
@@ -297,7 +374,7 @@ final class EspaceController extends Controller
                 'besoins' => ['nullable', 'array'], 'besoins.*' => ['in:'.implode(',', array_keys(self::BESOINS))],
                 'budget' => ['nullable', 'in:'.implode(',', array_keys(self::BUDGETS))],
                 'message' => ['required', 'string', 'min:10', 'max:4000'],
-            ], [], ['arrivee' => 'date d’arrivée', 'depart' => 'date de départ']);
+            ]);
             $details = [
                 'Arrivée' => $data['arrivee'] ?? null, 'Départ' => $data['depart'] ?? null, 'Voyageurs' => $data['voyageurs'] ?? null,
                 'Villes ou régions' => $data['villes'] ?? null,
@@ -306,6 +383,9 @@ final class EspaceController extends Controller
                 'Budget' => isset($data['budget']) ? self::BUDGETS[$data['budget']] : null,
             ];
             $sujet = 'Séjour au Bénin'.(! empty($data['arrivee']) ? ' à partir du '.\Illuminate\Support\Carbon::parse($data['arrivee'])->format('d/m/Y') : '');
+            $sujetCle = ! empty($data['arrivee'])
+                ? ['cle' => 'sujet_conseiller_date', 'vars' => ['date' => \Illuminate\Support\Carbon::parse($data['arrivee'])->format('Y-m-d')]]
+                : ['cle' => 'sujet_conseiller', 'vars' => []];
         } elseif ($type === 'referencement') {
             $data = $request->validate([
                 'nom' => ['required', 'string', 'max:160'],
@@ -321,11 +401,14 @@ final class EspaceController extends Controller
                 'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
                 'atteste' => ['accepted'],
             ], [
-                'atteste.accepted' => 'Merci de confirmer que vous représentez cette activité et que les informations sont exactes.',
-                'photos.max' => 'Six photos au maximum.', 'photos.*.max' => 'Chaque photo doit peser moins de 8 Mo.',
-                'photos.*.image' => 'Les photos doivent être des images (JPG, PNG ou WebP).',
-                'message.min' => 'Présentez votre activité en quelques phrases (30 caractères au minimum).',
-            ], ['nom' => 'nom de l’activité', 'ville' => 'ville', 'telephone' => 'téléphone', 'message' => 'présentation']);
+                'atteste.accepted' => $this->t('err_atteste'),
+                'photos.max' => $this->t('err_photos_max'), 'photos.*.max' => $this->t('err_photo_poids'),
+                'photos.*.image' => $this->t('err_photo_type'), 'photos.*.mimes' => $this->t('err_photo_type'),
+                'message.min' => $this->t('err_presentation'),
+            ], [
+                'nom' => EspaceTextes::t($l, 'champ_nom_activite'), 'ville' => EspaceTextes::t($l, 'champ_ville'),
+                'telephone' => EspaceTextes::t($l, 'champ_telephone'), 'message' => EspaceTextes::t($l, 'champ_presentation'),
+            ]);
 
             // Photos : enregistrées puis allégées (1920 px au plus), originaux conservés.
             $photos = [];
@@ -346,6 +429,7 @@ final class EspaceController extends Controller
                 'Photos' => $photos ? implode("\n", $photos) : null,
             ];
             $sujet = 'Référencement : '.$data['nom'].' ('.$data['ville'].')';
+            $sujetCle = ['cle' => 'sujet_referencement', 'vars' => ['nom' => $data['nom'], 'ville' => $data['ville']]];
         } else {
             $cles = array_keys(AdCampaign::emplacements());
             $data = $request->validate([
@@ -353,44 +437,52 @@ final class EspaceController extends Controller
                 'emplacements' => ['required', 'array', 'min:1'], 'emplacements.*' => ['in:'.implode(',', $cles)],
                 'debut' => ['nullable', 'date'], 'duree' => ['nullable', 'integer', 'min:1', 'max:24'],
                 'message' => ['required', 'string', 'min:10', 'max:4000'],
-            ], ['emplacements.required' => 'Choisissez au moins un emplacement.']);
+            ], ['emplacements.required' => $this->t('err_emplacements'), 'emplacements.min' => $this->t('err_emplacements')]);
             $details = [
                 'Entreprise' => $data['entreprise'], 'Site web' => $data['site'] ?? null,
                 'Emplacements' => implode("\n", array_map(fn ($k) => AdCampaign::libelleEmplacement($k), $data['emplacements'])),
                 'Début souhaité' => $data['debut'] ?? null, 'Durée' => ! empty($data['duree']) ? $data['duree'].' mois' : null,
             ];
             $sujet = 'Espace publicitaire : '.$data['entreprise'];
+            $sujetCle = ['cle' => 'sujet_regie', 'vars' => ['nom' => $data['entreprise']]];
         }
         $details = array_filter($details, fn ($v) => filled($v));
+        $detailsEquipe = $details;
+        // Clé technique (non affichée) : permet de montrer le sujet dans la langue du visiteur.
+        $details['_sujet'] = $sujetCle;
 
         $demande = $this->membre()->demandes()->create([
             'type' => $type, 'statut' => 'nouvelle', 'sujet' => $sujet, 'details' => $details, 'message' => trim($data['message']),
         ])->refresh();
         $m = $this->membre();
 
-        $this->envoyer($m->email, new EspaceMail(
-            'Demande reçue : '.$demande->reference, 'Nous avons bien reçu votre demande',
-            ['Bonjour '.$m->prenom().',', 'Merci ! Votre demande « '.$demande->sujet.' » est bien enregistrée sous la référence '.$demande->reference.'. Notre équipe vous répond en général sous 24 à 48 heures ouvrées. Vous serez prévenu par e-mail et retrouverez la réponse dans votre espace.'],
-            'Suivre ma demande', route('espace.demande', $demande),
+        $this->envoyer($m->email, $this->mailMembre($l,
+            $this->t('mail_recue_sujet', ['ref' => $demande->reference]), $this->t('mail_recue_titre'),
+            [$this->t('mail_bonjour', ['prenom' => $m->prenom()]), $this->t('mail_recue_txt', ['sujet' => EspaceTextes::sujet($l, $demande), 'ref' => $demande->reference])],
+            $this->t('mail_recue_btn'), route('espace.demande', $demande),
         ));
         $this->envoyer(self::EQUIPE, new EspaceMail(
             'Nouvelle demande '.$demande->reference.' ('.$demande->libelleType().')', 'Nouvelle demande : '.$demande->libelleType(),
             [$m->name.' ('.$m->email.($m->telephone ? ', '.$m->telephone : '').') a envoyé une demande depuis Mon espace.', 'Message : '.$demande->message],
-            'Traiter dans l’admin', $this->lienAdmin($demande), $details,
+            'Traiter dans l’admin', $this->lienAdmin($demande), $detailsEquipe,
         ));
 
-        return redirect()->route('espace.demande', $demande)->with('espace_ok', 'Demande envoyée. Référence : '.$demande->reference.'.');
+        return redirect()->route('espace.demande', $demande)->with('espace_ok', $this->t('ok_demande', ['ref' => $demande->reference]));
     }
 
-    public function demande(Demande $demande): View
+    public function demande(Request $request, Demande $demande): View
     {
+        $this->langue($request);
         abort_unless($demande->membre_id === $this->membre()->id, 404);
 
-        return $this->vue('demande', 'Demande '.$demande->reference, ['demande' => $demande]);
+        return $this->vue('demande', $this->t('page_demande', ['ref' => $demande->reference]), [
+            'demande' => $demande, 'details' => EspaceTextes::details($demande),
+        ]);
     }
 
-    public function annuler(Demande $demande): RedirectResponse
+    public function annuler(Request $request, Demande $demande): RedirectResponse
     {
+        $this->langue($request);
         abort_unless($demande->membre_id === $this->membre()->id, 404);
         if ($demande->annulable()) {
             $demande->update(['statut' => 'annulee']);
@@ -398,7 +490,7 @@ final class EspaceController extends Controller
                 [$this->membre()->name.' a annulé sa demande « '.$demande->sujet.' ».'], 'Voir dans l’admin', $this->lienAdmin($demande)));
         }
 
-        return back()->with('espace_ok', 'Demande annulée.');
+        return back()->with('espace_ok', $this->t('ok_annulee'));
     }
 
     /** Lien de la demande dans le back-office (sous-domaine d'administration compris). */

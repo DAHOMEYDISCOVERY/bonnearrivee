@@ -47,16 +47,21 @@ class Membre extends Authenticatable
     public function sendPasswordResetNotification($token): void
     {
         $lien = route('espace.reinitialiser', ['token' => $token, 'email' => $this->email]);
+        // Dans la langue du membre (celle de la page où il a demandé le lien).
+        $l = \App\Support\EspaceTextes::valide($this->langue);
+        $t = fn (string $c, array $v = []) => \App\Support\EspaceTextes::t($l, $c, $v);
         Mail::to($this->email)->send(new EspaceMail(
-            'Réinitialisez votre mot de passe',
-            'Mot de passe oublié',
+            $t('mail_mdp_sujet'),
+            $t('mail_mdp_titre'),
             [
-                'Bonjour '.$this->prenom().',',
-                'Vous avez demandé à changer le mot de passe de votre espace Bonne Arrivée. Cliquez sur le bouton ci-dessous pour en choisir un nouveau. Ce lien est valable 60 minutes.',
-                'Si vous n’êtes pas à l’origine de cette demande, ignorez simplement cet e-mail : votre mot de passe reste inchangé.',
+                $t('mail_bonjour', ['prenom' => $this->prenom()]),
+                $t('mail_mdp_txt'),
+                $t('mail_mdp_ignorer'),
             ],
-            'Choisir un nouveau mot de passe',
+            $t('mail_mdp_btn'),
             $lien,
+            [],
+            $l,
         ));
     }
 }

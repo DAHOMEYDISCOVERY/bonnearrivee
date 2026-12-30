@@ -51,7 +51,8 @@ class SetLocale
         'api', 'sanctum', 'up', 'mes-restos', 'restaurants',
         // Régie : mesure d'audience (POST, jamais redirigée) et rapport annonceur (langue choisie par ?lang=).
         'pub',
-        // Mon espace : comptes et demandes, en français (formulaires et sessions jamais redirigés).
+        // Mon espace : adresses sans préfixe (formulaires et sessions jamais redirigés), textes dans
+        // la langue choisie par le visiteur (cookie), voir App\Support\EspaceTextes.
         'espace',
         'sitemap.xml', 'robots.txt', 'favicon.ico',
     ];
@@ -113,7 +114,12 @@ class SetLocale
                 return redirect(Locales::path($pref, $path).($qs ? '?'.$qs : ''), 302);
             }
 
-            Cookie::queue(self::COOKIE, 'fr', self::COOKIE_MIN);
+            // Visite d'une page française : on retient le français. Jamais sur les envois
+            // (mesure d'audience, formulaires) ni sur les zones sans préfixe (Mon espace,
+            // régie…), qui ne doivent pas effacer la langue choisie par le visiteur.
+            if ($request->isMethod('GET') && ! $this->isSkipped($path)) {
+                Cookie::queue(self::COOKIE, 'fr', self::COOKIE_MIN);
+            }
 
             // Fiche /offres : l'adresse sans identifiant sert la page ; l'ancienne
             // adresse (avec identifiant) y renvoie définitivement.

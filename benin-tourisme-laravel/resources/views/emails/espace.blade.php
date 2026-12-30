@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="{{ $langueMail ?? 'fr' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -22,7 +22,7 @@
     <tr><td class="cadre" align="center" style="padding:32px 16px">
     <table role="presentation" class="carte" width="580" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:580px;background:#ffffff;border-radius:14px;overflow:hidden">
         <tr><td class="entete" style="background:#0b3d2c;padding:26px 32px;color:#ffffff">
-            <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#fcd116">Bonne Arrivée · Mon espace</div>
+            <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#fcd116">{{ $marque ?? 'Bonne Arrivée · Mon espace' }}</div>
             <div class="titre" style="font-size:24px;font-weight:800;margin-top:8px;line-height:1.25;color:#ffffff">{{ $titreMail }}</div>
         </td></tr>
         <tr><td class="corps" style="padding:32px">

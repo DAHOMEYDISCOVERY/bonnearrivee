@@ -9,6 +9,17 @@
 (function () {
     'use strict';
 
+    /* Textes du panneau et du bouton « œil » dans la langue de la page (fr, en, es, pt, zh). */
+    var TEXTES = {
+        fr: { espace: 'Mon espace', titreLien: 'Mon espace : se connecter ou créer un compte', titre: 'Connexion à mon espace', fermer: 'Fermer', email: 'Adresse e-mail', mdp: 'Mot de passe', rester: 'Rester connecté', btn: 'Se connecter', oubli: 'Mot de passe oublié ?', pas: 'Pas encore de compte ?', creer: 'Créer mon espace', voir: 'Afficher le mot de passe', cacher: 'Masquer le mot de passe' },
+        en: { espace: 'My account', titreLien: 'My account: log in or create an account', titre: 'Log in to my account', fermer: 'Close', email: 'Email address', mdp: 'Password', rester: 'Keep me logged in', btn: 'Log in', oubli: 'Forgot your password?', pas: 'No account yet?', creer: 'Create my account', voir: 'Show password', cacher: 'Hide password' },
+        es: { espace: 'Mi espacio', titreLien: 'Mi espacio: iniciar sesión o crear una cuenta', titre: 'Acceder a mi espacio', fermer: 'Cerrar', email: 'Correo electrónico', mdp: 'Contraseña', rester: 'Mantener la sesión iniciada', btn: 'Iniciar sesión', oubli: '¿Ha olvidado su contraseña?', pas: '¿Aún no tiene cuenta?', creer: 'Crear mi espacio', voir: 'Mostrar la contraseña', cacher: 'Ocultar la contraseña' },
+        pt: { espace: 'Meu espaço', titreLien: 'Meu espaço: entrar ou criar uma conta', titre: 'Entrar no meu espaço', fermer: 'Fechar', email: 'E-mail', mdp: 'Senha', rester: 'Manter conectado', btn: 'Entrar', oubli: 'Esqueceu a senha?', pas: 'Ainda não tem conta?', creer: 'Criar meu espaço', voir: 'Mostrar a senha', cacher: 'Ocultar a senha' },
+        zh: { espace: '我的空间', titreLien: '我的空间：登录或创建账户', titre: '登录我的空间', fermer: '关闭', email: '电子邮箱', mdp: '密码', rester: '保持登录', btn: '登录', oubli: '忘记密码？', pas: '还没有账户？', creer: '创建我的空间', voir: '显示密码', cacher: '隐藏密码' }
+    };
+    var LANGUE = (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase();
+    var T = TEXTES[LANGUE] || TEXTES.fr;
+
     /* Bouton « œil » dans chaque champ mot de passe (panneau de l'en-tête et pages /espace) :
        affiche le mot de passe en clair, puis le masque à nouveau. */
     var styleOeil = document.createElement('style');
@@ -33,14 +44,14 @@
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'ba-mdp__oeil';
-            b.setAttribute('aria-label', 'Afficher le mot de passe');
+            b.setAttribute('aria-label', T.voir);
             b.setAttribute('aria-pressed', 'false');
             b.innerHTML = OEIL;
             b.addEventListener('click', function () {
                 var visible = champ.type === 'password';
                 champ.type = visible ? 'text' : 'password';
                 b.setAttribute('aria-pressed', visible ? 'true' : 'false');
-                b.setAttribute('aria-label', visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+                b.setAttribute('aria-label', visible ? T.cacher : T.voir);
                 champ.focus({ preventScroll: true });
             });
             // Le mot de passe est toujours remasqué à l'envoi du formulaire.
@@ -52,6 +63,13 @@
 
     var lien = document.querySelector('.ba-compte');
     if (!lien || !window.fetch) return;
+    if (T !== TEXTES.fr) {
+        lien.setAttribute('title', T.titreLien);
+        lien.setAttribute('aria-label', T.titreLien);
+        var txt = lien.querySelector('.ba-compte__txt');
+        if (txt) txt.textContent = T.espace;
+    }
+    function e(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
     var panneau = null, etat = null, ouvert = false;
 
@@ -83,21 +101,21 @@
         panneau = document.createElement('div');
         panneau.className = 'ba-cpt';
         panneau.setAttribute('role', 'dialog');
-        panneau.setAttribute('aria-label', 'Connexion à mon espace');
+        panneau.setAttribute('aria-label', T.titre);
         panneau.setAttribute('data-ba-just', 'non');
         panneau.innerHTML =
             '<span class="ba-cpt__fleche" aria-hidden="true"></span>' +
-            '<button type="button" class="ba-cpt__fermer" aria-label="Fermer">×</button>' +
-            '<p class="ba-cpt__titre">Connexion à mon espace</p>' +
+            '<button type="button" class="ba-cpt__fermer" aria-label="' + e(T.fermer) + '">×</button>' +
+            '<p class="ba-cpt__titre">' + e(T.titre) + '</p>' +
             '<form method="post" action="/espace/connexion">' +
             '<input type="hidden" name="_token" value="">' +
-            '<label>Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>' +
-            '<label>Mot de passe<input type="password" name="password" autocomplete="current-password" required></label>' +
-            '<label class="ba-cpt__case"><input type="checkbox" name="souvenir" value="1" checked>Rester connecté</label>' +
-            '<button type="submit" class="ba-cpt__btn">Se connecter</button>' +
+            '<label>' + e(T.email) + '<input type="email" name="email" autocomplete="email" required></label>' +
+            '<label>' + e(T.mdp) + '<input type="password" name="password" autocomplete="current-password" required></label>' +
+            '<label class="ba-cpt__case"><input type="checkbox" name="souvenir" value="1" checked>' + e(T.rester) + '</label>' +
+            '<button type="submit" class="ba-cpt__btn">' + e(T.btn) + '</button>' +
             '</form>' +
-            '<p class="ba-cpt__oubli"><a href="/espace/mot-de-passe-oublie">Mot de passe oublié ?</a></p>' +
-            '<p class="ba-cpt__creer">Pas encore de compte ? <a href="/espace/inscription">Créer mon espace</a></p>';
+            '<p class="ba-cpt__oubli"><a href="/espace/mot-de-passe-oublie">' + e(T.oubli) + '</a></p>' +
+            '<p class="ba-cpt__creer">' + e(T.pas) + ' <a href="/espace/inscription">' + e(T.creer) + '</a></p>';
         document.body.appendChild(panneau);
         oeils(panneau);
         panneau.querySelector('.ba-cpt__fermer').addEventListener('click', fermer);

@@ -27,6 +27,7 @@ final class EspaceMail extends Mailable
         public ?string $bouton = null,
         public ?string $lien = null,
         public array $lignes = [],
+        public string $langue = 'fr',
     ) {
     }
 
@@ -39,6 +40,8 @@ final class EspaceMail extends Mailable
     {
         return new Content(view: 'emails.espace', with: [
             'titreMail' => $this->titre, 'paras' => $this->paragraphes, 'libelleBouton' => $this->bouton, 'url' => $this->lien, 'infos' => $this->lignes,
+            'langueMail' => \App\Support\EspaceTextes::valide($this->langue),
+            'marque' => \App\Support\EspaceTextes::t($this->langue, 'mail_marque'),
         ]);
     }
 }

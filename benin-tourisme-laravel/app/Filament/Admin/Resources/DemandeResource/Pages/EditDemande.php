@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\DemandeResource\Pages;
 use App\Filament\Admin\Resources\DemandeResource;
 use App\Mail\EspaceMail;
 use App\Models\Demande;
+use App\Support\EspaceTextes;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Support\Facades\Log;
@@ -53,12 +54,17 @@ class EditDemande extends EditRecord
             return;
         }
         try {
+            // E-mail dans la langue du visiteur (celle de son espace) ; la réponse reste telle qu'écrite.
+            $l = EspaceTextes::valide($d->membre->langue);
+            $t = fn (string $c, array $v = []) => EspaceTextes::t($l, $c, $v);
             Mail::to($d->membre->email)->send(new EspaceMail(
-                'Réponse à votre demande '.$d->reference,
-                'Nous avons répondu à votre demande',
-                ['Bonjour '.$d->membre->prenom().',', 'Voici notre réponse à votre demande « '.$d->sujet.' » :', $reponse, 'Vous la retrouvez aussi dans votre espace. Pour nous répondre, répondez simplement à cet e-mail.'],
-                'Voir dans mon espace',
+                $t('mail_reponse_sujet', ['ref' => $d->reference]),
+                $t('mail_reponse_titre'),
+                [$t('mail_bonjour', ['prenom' => $d->membre->prenom()]), $t('mail_reponse_intro', ['sujet' => EspaceTextes::sujet($l, $d)]), $reponse, $t('mail_reponse_fin')],
+                $t('mail_reponse_btn'),
                 route('espace.demande', $d),
+                [],
+                $l,
             ));
             Notification::make()->title('Réponse envoyée')->body('Le visiteur a reçu la réponse par e-mail.')->success()->send();
         } catch (\Throwable $e) {

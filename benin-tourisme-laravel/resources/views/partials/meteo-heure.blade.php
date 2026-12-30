@@ -78,10 +78,14 @@
 .ba-compte__ic{width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
 .ba-compte.is-sombre{text-shadow:none}
 .ba-compte.is-sombre .ba-compte__ic{filter:none}
-.ba-compte-tool{margin-right:.6rem}
+.woody-component-headnavs .tools .ba-compte-tool{margin-right:12px;padding-right:12px;border-right:1px solid rgba(255,255,255,.4)}
+@media (max-width:1023.98px){.woody-component-headnavs .tools .ba-compte-tool{margin-right:6px;padding-right:6px}}
+/* Trait de séparation entre « Mon espace » et la recherche, comme après le sélecteur de langue. */
 /* Le texte « Mon espace » ne s'affiche que sur les grands écrans : en dessous, il ferait
    déborder les outils sur le logo centré (icône seule). */
-@media (max-width:1439.98px){.ba-compte__txt{display:none}.ba-compte-tool{margin-right:.35rem}}
+@media (max-width:1439.98px){.ba-compte__txt{display:none}}
+@media (max-width:767.98px){.woody-component-headnavs .tools .ba-compte-tool{margin-right:10px;padding-right:10px}}
+@media (max-width:359.98px){.woody-component-headnavs .tools .ba-compte-tool{margin-right:4px!important;padding-right:4px!important}}
 @media (max-width:767.98px){.ba-compte{height:26px;padding:0 .2em}.ba-compte__ic{width:19px;height:19px}}
 /* Téléphones et petites tablettes : pas la place à côté du logo, de la langue, du compte et de la recherche. */
 @media (max-width:699.98px){.ba-meteo-tool{display:none}}
@@ -89,7 +93,7 @@
 @media (max-width:479.98px){
   .woody-component-headnavs .tools .lang-tool{margin-right:6px!important;padding-right:6px!important}
   .woody-component-headnavs .tools .lang-tool .ba-lang__caret{display:none}
-  .ba-compte-tool{margin-right:0}
+  .woody-component-headnavs .tools .ba-compte-tool{margin-right:6px;padding-right:6px}
   .woody-component-headnavs .tools .esSearch-button{padding-left:4px!important;padding-right:4px!important}
 }
 </style>
@@ -124,6 +128,10 @@
     // L'accès « Mon espace » aussi.
     var ac = document.querySelector('.woody-component-headnavs .ba-compte');
     if (ac) { ac.style.color = c; ac.classList.toggle('is-sombre', sombre); }
+    // Traits de séparation : même couleur que les icônes, atténuée (visibles aussi sur l'en-tête blanc).
+    var trait = m ? 'rgba(' + m[0] + ',' + m[1] + ',' + m[2] + ',.4)' : '';
+    if (ac && ac.parentNode) ac.parentNode.style.borderRightColor = trait;
+    if (lg) lg.style.borderRightColor = trait;
   }
   teinte();
   document.addEventListener('DOMContentLoaded', teinte);

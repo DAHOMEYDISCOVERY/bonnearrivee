@@ -374,8 +374,20 @@
     }
     var eco = document.querySelector('[data-ba-eco]');
     if (eco && window.MutationObserver) {
-        new MutationObserver(function () { montrerInvite(eco.classList.contains('is-bulle')); })
-            .observe(eco, { attributes: true, attributeFilter: ['class'] });
+        // Sur mobile, les deux bulles ne s'affichent jamais ensemble (elles se chevauchaient) :
+        // une fois celle de l'écosystème, une fois celle de Kwaabo.
+        var mobile = window.matchMedia('(max-width: 767.98px)'), tour = 0, html = document.documentElement;
+        new MutationObserver(function () {
+            var bulle = eco.classList.contains('is-bulle');
+            if (!mobile.matches) { html.classList.remove('kw-tour'); montrerInvite(bulle); return; }
+            if (bulle) {
+                var aKwaabo = tour++ % 2 === 1;
+                html.classList.toggle('kw-tour', aKwaabo);
+                montrerInvite(aKwaabo);
+            } else {
+                montrerInvite(false);
+            }
+        }).observe(eco, { attributes: true, attributeFilter: ['class'] });
     } else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         (function cycle() {
             setTimeout(function () {

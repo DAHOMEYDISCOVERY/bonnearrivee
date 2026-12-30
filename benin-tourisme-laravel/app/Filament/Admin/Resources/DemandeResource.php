@@ -47,7 +47,7 @@ class DemandeResource extends Resource
                 Forms\Components\Placeholder::make('envoyee')->label('Envoyée le')->content(fn (?Demande $record) => $record?->created_at?->format('d/m/Y à H:i')),
                 Forms\Components\Placeholder::make('sujetLib')->label('Sujet')->content(fn (?Demande $record) => $record?->sujet)->columnSpanFull(),
                 Forms\Components\Placeholder::make('detailsLib')->label('Détails')->columnSpanFull()
-                    ->content(fn (?Demande $record) => new HtmlString(collect($record?->details ?? [])->map(fn ($v, $k) => $k === 'Photos'
+                    ->content(fn (?Demande $record) => new HtmlString(collect($record?->details ?? [])->reject(fn ($v, $k) => str_starts_with((string) $k, '_'))->map(fn ($v, $k) => $k === 'Photos'
                         ? '<strong>Photos</strong> :<br><span style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">'.collect(preg_split('/\R/', (string) $v))->map(fn ($p) => '<a href="'.e($p).'" target="_blank" rel="noopener"><img src="'.e($p).'" alt="" style="width:120px;height:90px;object-fit:cover;border-radius:8px"></a>')->implode('').'</span>'
                         : '<strong>'.e($k).'</strong> : '.nl2br(e((string) $v)))->implode('<br>') ?: '—')),
                 Forms\Components\Placeholder::make('messageLib')->label('Message du visiteur')->columnSpanFull()
