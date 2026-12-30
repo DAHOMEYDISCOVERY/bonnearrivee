@@ -150,7 +150,7 @@
                     <span class="ba-air-ads__tag">Publicité</span>
                     <div class="ba-air-ads__viewport"><div class="ba-air-ads__track">
                         @foreach ($__airAds as $c)
-                        <div class="ba-air-ads__slide">
+                        <div class="ba-air-ads__slide" data-pub-id="{{ $c->id }}">
                             <div class="ba-air-ads__media"><img src="{{ $c->image_url }}" alt="{{ $c->image_alt ?: $c->title }}" loading="lazy" decoding="async"></div>
                             <div class="ba-air-ads__body">
                                 @if ($c->advertiser)<p class="ba-air-ads__advertiser">{{ $c->advertiser }}</p>@endif

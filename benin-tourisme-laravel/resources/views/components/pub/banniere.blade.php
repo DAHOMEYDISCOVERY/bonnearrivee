@@ -20,7 +20,7 @@
         @if($n)
             <div class="pub-piste" @if($n > 1) data-pub-rotation @endif>
                 @foreach($campagnes as $c)
-                    <article class="pub-annonce" @if(! $loop->first) hidden @endif>
+                    <article class="pub-annonce" data-pub-id="{{ $c->id }}" @if(! $loop->first) hidden @endif>
                         <figure class="pub-visuel"><img src="{{ $c->image_url }}" alt="{{ $c->image_alt ?: $c->title }}" loading="lazy" decoding="async"></figure>
                         <div class="pub-texte">
                             @if($c->advertiser)<p class="pub-annonceur">{{ $c->advertiser }}</p>@endif

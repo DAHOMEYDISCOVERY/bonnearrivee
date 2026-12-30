@@ -110,6 +110,41 @@ final class AdCampaign extends Model
             ->orderByDesc('id');
     }
 
+    /** Compteurs d'audience (affichages et clics, par jour et par page). */
+    public function stats(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(AdStat::class, 'ad_campaign_id');
+    }
+
+    /**
+     * Jeton du rapport privé d'un annonceur (lien /pub/rapport/{jeton}) : dérivé de son nom
+     * et de la clé de l'application, il ne se devine pas et n'a rien à stocker.
+     */
+    public static function jetonRapport(string $annonceur): string
+    {
+        return substr(hash_hmac('sha256', 'rapport-annonceur|'.mb_strtolower(trim($annonceur)), (string) config('app.key')), 0, 24);
+    }
+
+    public static function lienRapport(string $annonceur): string
+    {
+        return rtrim((string) config('app.url'), '/').'/pub/rapport/'.self::jetonRapport($annonceur);
+    }
+
+    /** Annonceur correspondant à un jeton de rapport, ou null. */
+    public static function annonceurDuJeton(string $jeton): ?string
+    {
+        if (! preg_match('/^[a-f0-9]{24}$/', $jeton)) {
+            return null;
+        }
+        foreach (self::query()->whereNotNull('advertiser')->where('advertiser', '!=', '')->distinct()->pluck('advertiser') as $a) {
+            if (hash_equals(self::jetonRapport((string) $a), $jeton)) {
+                return (string) $a;
+            }
+        }
+
+        return null;
+    }
+
     /** URL publique de l'image (disque public lié via storage:link). */
     public function getImageUrlAttribute(): string
     {

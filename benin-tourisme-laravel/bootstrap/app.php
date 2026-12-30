@@ -54,7 +54,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Protégée par pot de miel, limite de débit et double confirmation par
         // e-mail ; le jeton CSRF d'une page en cache ne serait pas celui du visiteur.
         // Même raison pour le chat KWAABO (protégé par même origine, pot de miel et limites).
-        $middleware->validateCsrfTokens(except: ['lettre/inscription', 'kwaabo/question']);
+        $middleware->validateCsrfTokens(except: ['lettre/inscription', 'kwaabo/question', 'pub/mesure']);
 
         // Une seule version, calculée, pour les CSS/JS du projet sur toutes les
         // pages (voir VersionProjectAssets).

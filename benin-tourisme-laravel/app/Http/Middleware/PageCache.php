@@ -37,7 +37,7 @@ final class PageCache
     /** Débuts de chemins jamais mis en cache. */
     private const EXCLUS = [
         '/admin', '/livewire', '/filament', '/recherche', '/lettre', '/langue',
-        '/restaurants', '/mes-restos', '/api', '/up', '/storage', '/build',
+        '/restaurants', '/mes-restos', '/api', '/up', '/storage', '/build', '/pub',
     ];
 
     public function handle(Request $request, Closure $next): Response

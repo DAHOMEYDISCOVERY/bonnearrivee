@@ -372,6 +372,13 @@ Route::get('/langue/{loc}', function (string $loc) {
 Route::post('/kwaabo/question', [\App\Http\Controllers\KwaaboController::class, 'question'])
     ->middleware('throttle:20,1')->name('kwaabo.question');
 
+// Régie : mesure des affichages et des clics des annonces (voir PubStatsController et
+// /assets/ba-pub-stats.js), et rapport privé de chaque annonceur (lien secret, non indexé).
+Route::post('/pub/mesure', [\App\Http\Controllers\PubStatsController::class, 'mesure'])
+    ->middleware('throttle:120,1')->name('pub.mesure');
+Route::get('/pub/rapport/{jeton}', [\App\Http\Controllers\PubStatsController::class, 'rapport'])
+    ->middleware('throttle:30,1')->name('pub.rapport');
+
 // Lettre mensuelle : inscription (POST), confirmation et désinscription par lien.
 Route::post('/lettre/inscription', [\App\Http\Controllers\NewsletterController::class, 'inscrire'])
     ->middleware('throttle:6,1')->name('lettre.inscription');

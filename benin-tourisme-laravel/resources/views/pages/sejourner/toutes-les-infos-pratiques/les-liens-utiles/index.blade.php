@@ -281,7 +281,7 @@
       <div class="ba-ads__viewport">
         <div class="ba-ads__track">
           @foreach ($adCampaigns as $k => $c)
-            <div class="ba-ads__slide" role="group" aria-roledescription="diapositive" aria-label="{{ $k + 1 }} sur {{ $adCampaigns->count() }}">
+            <div class="ba-ads__slide" data-pub-id="{{ $c->id }}" role="group" aria-roledescription="diapositive" aria-label="{{ $k + 1 }} sur {{ $adCampaigns->count() }}">
               <img class="ba-ads__img" src="{{ $c->image_url }}" alt="{{ $c->image_alt ?: $c->title }}" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async">
               <div class="ba-ads__scrim"></div>
               <div class="ba-ads__panel">

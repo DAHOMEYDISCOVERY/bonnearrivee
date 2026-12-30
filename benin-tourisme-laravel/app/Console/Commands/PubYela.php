@@ -37,6 +37,8 @@ final class PubYela extends Command
     /** Anciens emplacements de la campagne : suspendus (jamais supprimés) pour éviter un doublon sur la même page. */
     private const ANCIENS = ['ou-manger-bas'];
 
+    private const ANNONCEUR = 'Yela Travel eSIM';
+
     private const TITRE = 'Voyagez connecté au Bénin';
 
     public function handle(): int
@@ -59,7 +61,7 @@ final class PubYela extends Command
             AdCampaign::query()->updateOrCreate(
                 ['placement' => $emplacement, 'title' => self::TITRE],
                 [
-                    'advertiser' => 'Yela Travel eSIM',
+                    'advertiser' => self::ANNONCEUR,
                     'image_path' => '/assets/img/partenaires/yela-esim-1600x500.webp',
                     'image_alt' => 'Yela Travel eSIM : voyagez connecté, internet dès l’atterrissage dans plus de 200 pays, à partir de 2 700 FCFA',
                     'description' => 'Internet dès l’atterrissage au Bénin et dans plus de 200 pays, sans SIM physique ni Wi-Fi à chercher. À partir de 2 700 FCFA.',
@@ -74,6 +76,7 @@ final class PubYela extends Command
             $this->line('  ✓ '.AdCampaign::libelleEmplacement($emplacement));
         }
         AdCampaign::query()->where('title', self::TITRE)->whereIn('placement', self::ANCIENS)->update(['is_active' => false]);
+        $this->line('Rapport privé de l’annonceur (à transmettre à Yela) : '.AdCampaign::lienRapport(self::ANNONCEUR));
         $this->info('Campagne Yela diffusée sur '.count(self::EMPLACEMENTS).' pages Organisez (lien : '.$url.').');
 
         return self::SUCCESS;

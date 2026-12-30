@@ -87,6 +87,11 @@ class AdCampaignResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            // Audience des 30 derniers jours (affichages et clics mesurés sur le site).
+            ->modifyQueryUsing(fn (\Illuminate\Database\Eloquent\Builder $q) => \Illuminate\Support\Facades\Schema::hasTable('ad_stats')
+                ? $q->withSum(['stats as vues_30' => fn ($s) => $s->where('jour', '>=', now()->subDays(29)->toDateString())], 'vues')
+                    ->withSum(['stats as clics_30' => fn ($s) => $s->where('jour', '>=', now()->subDays(29)->toDateString())], 'clics')
+                : $q)
             ->columns([
                 Tables\Columns\ImageColumn::make('image_path')->label('Visuel')->disk('public'),
                 Tables\Columns\TextColumn::make('title')->label('Titre')->searchable()->sortable()->wrap(),
@@ -98,6 +103,12 @@ class AdCampaignResource extends Resource
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('starts_at')->label('Début')->date('d/m/Y')->placeholder('—'),
                 Tables\Columns\TextColumn::make('ends_at')->label('Fin')->date('d/m/Y')->placeholder('—'),
+                Tables\Columns\TextColumn::make('vues_30')->label('Affichages (30 j)')
+                    ->numeric(thousandsSeparator: ' ')->default(0)->sortable()->alignEnd(),
+                Tables\Columns\TextColumn::make('clics_30')->label('Clics (30 j)')
+                    ->numeric(thousandsSeparator: ' ')->default(0)->sortable()->alignEnd(),
+                Tables\Columns\TextColumn::make('taux_30')->label('Taux de clic')->alignEnd()->toggleable()
+                    ->state(fn (AdCampaign $r): string => (int) $r->vues_30 > 0 ? number_format((int) $r->clics_30 * 100 / (int) $r->vues_30, 1, ',', '').' %' : '—'),
                 Tables\Columns\IconColumn::make('is_active')->label('Active')->boolean(),
                 Tables\Columns\TextColumn::make('sort_order')->label('Ordre')->sortable(),
             ])
@@ -108,6 +119,18 @@ class AdCampaignResource extends Resource
                 Tables\Filters\TernaryFilter::make('is_active')->label('Active'),
             ])
             ->actions([
+                Tables\Actions\Action::make('rapport')
+                    ->label('Rapport annonceur')->icon('heroicon-o-chart-bar')->color('gray')
+                    ->visible(fn (AdCampaign $r): bool => filled($r->advertiser))
+                    ->modalHeading(fn (AdCampaign $r): string => 'Rapport de diffusion : '.$r->advertiser)
+                    ->modalDescription('Lien privé à transmettre à l’annonceur : affichages, clics et taux de clic de toutes ses campagnes, jour par jour et par emplacement. La page n’est pas référencée par les moteurs de recherche.')
+                    ->form(fn (AdCampaign $r): array => [
+                        Forms\Components\TextInput::make('lien')->label('Lien du rapport')
+                            ->default(AdCampaign::lienRapport((string) $r->advertiser))->readOnly()
+                            ->suffixAction(Forms\Components\Actions\Action::make('ouvrir')->icon('heroicon-o-arrow-top-right-on-square')
+                                ->url(AdCampaign::lienRapport((string) $r->advertiser), shouldOpenInNewTab: true)),
+                    ])
+                    ->modalSubmitAction(false)->modalCancelActionLabel('Fermer'),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])

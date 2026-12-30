@@ -367,7 +367,7 @@
         <div class="rs-ads__viewport">
           <div class="rs-ads__track">
             @foreach ($adCampaigns as $k => $c)
-              <div class="rs-ads__slide" role="group" aria-roledescription="diapositive" aria-label="{{ $k + 1 }} sur {{ $adCampaigns->count() }}">
+              <div class="rs-ads__slide" data-pub-id="{{ $c->id }}" role="group" aria-roledescription="diapositive" aria-label="{{ $k + 1 }} sur {{ $adCampaigns->count() }}">
                 @if (str_starts_with((string) $c->image_path, '/assets/img/partenaires/'))
                   {{-- Visuel complet fourni par le partenaire (texte déjà dans l'image) : affiché en entier, sans voile ni texte par-dessus. --}}
                   <a class="rs-ads__lien" href="{{ $c->url ?: '#' }}" target="_blank" rel="noopener sponsored"><img class="rs-ads__img" src="{{ $c->image_url }}" alt="{{ $c->image_alt ?: $c->title }}" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async"><span class="rs-ads__sr">{{ $c->button_label ?: 'En savoir plus' }}</span></a>

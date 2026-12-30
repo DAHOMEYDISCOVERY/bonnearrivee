@@ -142,6 +142,7 @@
     @include('partials.pwa')
     {{-- Décor des fêtes : actif du 15 décembre au 10 janvier seulement (le script vérifie la date). --}}
     <script src="/assets/ba-fetes.js?v={{ @filemtime(public_path('assets/ba-fetes.js')) }}" defer></script>
+    <script src="/assets/ba-pub-stats.js?v={{ @filemtime(public_path('assets/ba-pub-stats.js')) }}" defer></script>
     {{-- Textes justifiés sur tout le site, mobile compris. Chaque bloc de texte de plusieurs lignes
          passe en justifié, y compris ceux que des styles plus anciens forçaient à gauche. Pour limiter
          les blancs entre les mots, la césure française (ba-cesure.js) ajoute des points de coupure
