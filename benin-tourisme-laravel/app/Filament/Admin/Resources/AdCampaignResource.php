@@ -88,10 +88,15 @@ class AdCampaignResource extends Resource
     {
         return $table
             // Audience des 30 derniers jours (affichages et clics mesurés sur le site).
-            ->modifyQueryUsing(fn (\Illuminate\Database\Eloquent\Builder $q) => \Illuminate\Support\Facades\Schema::hasTable('ad_stats')
-                ? $q->withSum(['stats as vues_30' => fn ($s) => $s->where('jour', '>=', now()->subDays(29)->toDateString())], 'vues')
-                    ->withSum(['stats as clics_30' => fn ($s) => $s->where('jour', '>=', now()->subDays(29)->toDateString())], 'clics')
-                : $q)
+            // Sous-requêtes simples (sans passer par la relation) : compatibles avec les onglets et le tri.
+            ->modifyQueryUsing(fn (\Illuminate\Database\Eloquent\Builder $query) => \Illuminate\Support\Facades\Schema::hasTable('ad_stats')
+                ? $query->addSelect([
+                    'vues_30' => \Illuminate\Support\Facades\DB::table('ad_stats')->selectRaw('COALESCE(SUM(vues), 0)')
+                        ->whereColumn('ad_stats.ad_campaign_id', 'ad_campaigns.id')->where('jour', '>=', now()->subDays(29)->toDateString()),
+                    'clics_30' => \Illuminate\Support\Facades\DB::table('ad_stats')->selectRaw('COALESCE(SUM(clics), 0)')
+                        ->whereColumn('ad_stats.ad_campaign_id', 'ad_campaigns.id')->where('jour', '>=', now()->subDays(29)->toDateString()),
+                ])
+                : $query)
             ->columns([
                 Tables\Columns\ImageColumn::make('image_path')->label('Visuel')->disk('public'),
                 Tables\Columns\TextColumn::make('title')->label('Titre')->searchable()->sortable()->wrap(),
