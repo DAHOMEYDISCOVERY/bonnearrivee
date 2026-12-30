@@ -51,6 +51,8 @@ class SetLocale
         'api', 'sanctum', 'up', 'mes-restos', 'restaurants',
         // Régie : mesure d'audience (POST, jamais redirigée) et rapport annonceur (langue choisie par ?lang=).
         'pub',
+        // Mon espace : comptes et demandes, en français (formulaires et sessions jamais redirigés).
+        'espace',
         'sitemap.xml', 'robots.txt', 'favicon.ico',
     ];
 

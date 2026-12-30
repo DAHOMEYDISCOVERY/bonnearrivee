@@ -71,6 +71,16 @@
   .ba-meteo__sep,.ba-meteo__heure{display:none}
   .ba-meteo:not(:has(.ba-meteo__temp)) .ba-meteo__heure{display:inline}
 }
+/* Accès « Mon espace » (partials.headnavs) : même style que la météo. */
+.ba-compte{display:inline-flex;align-items:center;gap:.45em;height:29px;padding:0 .3em;color:#fff;font:600 15px/1 Montserrat,Helvetica,sans-serif;white-space:nowrap;text-decoration:none!important;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.ba-compte:hover{opacity:.8}
+.ba-compte:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+.ba-compte__ic{width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.ba-compte.is-sombre{text-shadow:none}
+.ba-compte.is-sombre .ba-compte__ic{filter:none}
+.ba-compte-tool{margin-right:.6rem}
+@media (max-width:1023.98px){.ba-compte__txt{display:none}.ba-compte-tool{margin-right:.35rem}}
+@media (max-width:767.98px){.ba-compte{height:26px;padding:0 .2em}.ba-compte__ic{width:19px;height:19px}}
 /* Téléphones : pas la place à côté du logo, de la langue et de la recherche. */
 @media (max-width:479.98px){.ba-meteo-tool{display:none}}
 </style>
@@ -102,6 +112,9 @@
     // Le sélecteur de langue voisin suit la même couleur.
     var lg = document.querySelector('.woody-component-headnavs .lang-tool');
     if (lg) { lg.style.color = c; lg.classList.toggle('is-sombre', sombre); }
+    // L'accès « Mon espace » aussi.
+    var ac = document.querySelector('.woody-component-headnavs .ba-compte');
+    if (ac) { ac.style.color = c; ac.classList.toggle('is-sombre', sombre); }
   }
   teinte();
   document.addEventListener('DOMContentLoaded', teinte);

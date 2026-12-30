@@ -246,6 +246,7 @@
                     <label for="rg-demande">Votre demande<textarea id="rg-demande" rows="7" data-rg-demande></textarea></label>
                     <div class="rg-form-btns">
                         <button class="rg-btn" type="submit">Envoyer sur WhatsApp</button>
+                        <a class="rg-btn rg-btn-2" href="/espace/demandes/nouvelle?type=regie">Réserver depuis mon espace</a>
                         <a class="rg-btn rg-btn-2" href="mailto:contact@bonnearrivee.bj" data-rg-mail>Envoyer par mail</a>
                     </div>
                     <p class="rg-msg" data-rg-msg aria-live="polite"></p>

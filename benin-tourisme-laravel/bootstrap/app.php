@@ -25,7 +25,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // Sans cette redirection, une visite non authentifiée sur /admin lève
         // AuthenticationException que Laravel tente de rediriger vers route('login')
         // — laquelle n'existe pas ici, d'où un 500. On redirige vers /admin/login.
-        $middleware->redirectGuestsTo(fn () => route('filament.admin.auth.login'));
+        // Visiteur non connecté : « Mon espace » renvoie vers sa propre page de connexion,
+        // le reste (back-office) vers celle de l'administration.
+        $middleware->redirectGuestsTo(fn (\Illuminate\Http\Request $request) => $request->is('espace', 'espace/*')
+            ? route('espace.connexion')
+            : route('filament.admin.auth.login'));
 
         // Administration sur son sous-domaine (si ADMIN_DOMAIN est renseigné) :
         // /admin du site y renvoie, et le sous-domaine ne sert pas le site public.

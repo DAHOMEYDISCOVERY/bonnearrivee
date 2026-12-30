@@ -42,6 +42,12 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // « Mon espace » : comptes des visiteurs, séparés du back-office.
+        'membre' => [
+            'driver' => 'session',
+            'provider' => 'membres',
+        ],
     ],
 
     /*
@@ -65,6 +71,11 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        'membres' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Membre::class,
         ],
 
         // 'users' => [
@@ -96,6 +107,13 @@ return [
         'users' => [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+
+        'membres' => [
+            'provider' => 'membres',
+            'table' => 'membre_password_resets',
             'expire' => 60,
             'throttle' => 60,
         ],

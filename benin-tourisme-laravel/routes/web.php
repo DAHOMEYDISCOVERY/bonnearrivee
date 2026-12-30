@@ -372,6 +372,34 @@ Route::get('/langue/{loc}', function (string $loc) {
 Route::post('/kwaabo/question', [\App\Http\Controllers\KwaaboController::class, 'question'])
     ->middleware('throttle:20,1')->name('kwaabo.question');
 
+// « Mon espace » : comptes visiteurs (garde « membre »), profil voyageur et demandes
+// (conseiller voyage, espace publicitaire) traitées dans le back-office. Voir EspaceController.
+Route::prefix('espace')->name('espace')->group(function () {
+    $E = \App\Http\Controllers\EspaceController::class;
+    Route::get('/inscription', [$E, 'inscription'])->name('.inscription');
+    Route::post('/inscription', [$E, 'inscrire'])->middleware('throttle:6,1');
+    Route::get('/connexion', [$E, 'connexion'])->name('.connexion');
+    Route::get('/etat', [$E, 'etat'])->middleware('throttle:60,1')->name('.etat');
+    Route::post('/connexion', [$E, 'connecter'])->middleware('throttle:10,1');
+    Route::get('/mot-de-passe-oublie', [$E, 'oubli'])->name('.oubli');
+    Route::post('/mot-de-passe-oublie', [$E, 'envoyerLien'])->middleware('throttle:5,1');
+    Route::get('/reinitialiser/{token}', [$E, 'reinitialisation'])->name('.reinitialiser');
+    Route::post('/reinitialiser', [$E, 'reinitialiser'])->middleware('throttle:10,1')->name('.reinitialiser.enregistrer');
+
+    Route::middleware('auth:membre')->group(function () use ($E) {
+        Route::post('/deconnexion', [$E, 'deconnecter'])->name('.deconnexion');
+        Route::get('/profil', [$E, 'profil'])->name('.profil');
+        Route::post('/profil', [$E, 'majProfil']);
+        Route::post('/mot-de-passe', [$E, 'majMotDePasse'])->name('.mdp');
+        Route::get('/demandes', [$E, 'demandes'])->name('.demandes');
+        Route::get('/demandes/nouvelle', [$E, 'nouvelle'])->name('.nouvelle');
+        Route::post('/demandes', [$E, 'enregistrer'])->middleware('throttle:10,1');
+        Route::get('/demandes/{demande}', [$E, 'demande'])->name('.demande');
+        Route::post('/demandes/{demande}/annuler', [$E, 'annuler'])->name('.annuler');
+    });
+});
+Route::get('/espace', [\App\Http\Controllers\EspaceController::class, 'tableau'])->middleware('auth:membre')->name('espace');
+
 // Régie : mesure des affichages et des clics des annonces (voir PubStatsController et
 // /assets/ba-pub-stats.js), et rapport privé de chaque annonceur (lien secret, non indexé).
 Route::post('/pub/mesure', [\App\Http\Controllers\PubStatsController::class, 'mesure'])
