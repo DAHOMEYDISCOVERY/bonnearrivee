@@ -1192,5 +1192,24 @@ return [
 <p>Sur une enseigne, une plaque de rue ou une carte de visite, ces noms sont partout dans le sud du Bénin. Savoir qu’ils portent souvent une histoire religieuse ou familiale ouvre la conversation : demander à quelqu’un ce que signifie son nom est généralement bien reçu, et la réponse en dit long sur sa lignée et sa région.</p>
 <p>Cet article s’appuie sur les travaux de <strong>Tédougbé Alain Aimé Agbomahenan</strong>, professeur certifié de sciences naturelles, planificateur de projets d’alphabétisation fonctionnelle, consultant en traduction et communication bilingue français-fongbé. Pour aller plus loin sur le culte, lisez notre page <a href="/explorez/terre-de-traditions/le-vodun">Le vodun</a>.</p>',
         ],
+        'guides-de-tourisme-professionnalisation-2027' => [
+            'n' => 45,
+            'date' => '2026-12-31',
+            'auteur' => 'La rédaction',
+            'titre' => 'Bénin Tourisme 2027 : le métier de guide entre dans l’ère de la professionnalisation',
+            'seo' => 'Guides de tourisme au Bénin : autorisation obligatoire et formation en 2027',
+            'description' => 'Recensement national, 696 dossiers validés, autorisation obligatoire depuis le 15 décembre 2026, formation dès mai 2027 : ce qui change pour les guides et pour les voyageurs.',
+            'theme' => 'evenements',
+            'image' => 'cv-guide-obligatoire',
+            'ref' => '/conseils-voyage/guide-obligatoire',
+            'ref_label' => 'Faut-il un guide au Bénin ?',
+            'minutes' => 3,
+            'sommaire' => [],
+            'chapo' => 'Quand on arrive au Bénin, la première personne que l’on rencontre sur un site, devant un palais, sur une lagune ou dans un musée, c’est souvent un guide. Il fait la visite, mais il fait surtout l’image du pays. Cette évidence, le Gouvernement vient d’en tirer les conséquences.',
+            'html' => '<p>Le 30 septembre 2026, Bénin Tourisme a annoncé le recensement national des guides, ouvert du 1er au 31 octobre sur la plateforme <a href="https://recensementguide.bj" target="_blank" rel="noopener">recensementguide.bj</a>. Il s’appuie sur le décret n° 2025-668 du 29 octobre 2025, qui encadre pour la première fois la profession. Le recensement a enregistré 1 029 inscriptions, et 696 dossiers ont été validés. Leurs titulaires reçoivent par voie électronique une autorisation provisoire d’exercice, obligatoire pour exercer depuis le 15 décembre 2026. Un programme national de formation suivra à partir de mai 2027, pour mener les guides vers la certification et la carte professionnelle définitive.</p>
+<p>C’est d’abord une bonne nouvelle pour le visiteur. Il saura que la personne qui l’accompagne est identifiée et reconnue, et qu’il ne tombe plus au hasard sur un interlocuteur plus ou moins préparé. Il pourra même vérifier l’autorisation de son guide grâce au numéro de suivi ou au code QR qui figure sur la carte. C’est aussi une bonne nouvelle pour les guides eux-mêmes. Beaucoup travaillent depuis des années, parfois depuis l’enfance sur leur site, et leur savoir ne figurait dans aucun registre. Le recensement le reconnaît, et la formation viendra le compléter.</p>
+<p>La démarche a un autre mérite : elle s’est faite entièrement en ligne, sans déplacement ni file d’attente. Un guide installé dans le nord du pays a eu les mêmes chances que celui de Cotonou. Cela rejoint ce que le Bénin fait depuis quelques années en matière de services numériques.</p>
+<p>La qualité d’un séjour tient rarement aux monuments seuls. Elle tient à ce que quelqu’un a su en raconter, à l’heure dite, avec justesse et avec le sourire. En structurant le métier, le Bénin se donne les moyens de tenir cette promesse partout. Pour qui prépare un voyage, c’est une raison de plus de venir, et de demander à son agence qui sera son guide. Pour savoir quand un guide est utile et ce que l’on peut visiter seul, lisez notre article <a href="/conseils-voyage/guide-obligatoire">Faut-il obligatoirement un guide pour visiter le Bénin ?</a></p>',
+        ],
     ],
 ];
